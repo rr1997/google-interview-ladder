@@ -1,0 +1,2165 @@
+{
+ "start": "2026-12-04",
+ "created": "2026-12-03T22:07:11",
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-12-04",
+   "week": 1,
+   "dsa": {
+    "module": "validfirst",
+    "spares": [],
+    "pick": {
+     "kind": "preset"
+    },
+    "alts": [],
+    "sheet_day": 1,
+    "sheet_kind": "study",
+    "label": "Arrays & Hashing, Two Pointers",
+    "patterns": [
+     "P01",
+     "P02"
+    ]
+   },
+   "design": {
+    "module": "sd_ratelimiter",
+    "track": "HLD",
+    "topic": "Design a rate limiter",
+    "difficulty": "E",
+    "count": 10,
+    "companies": [
+     "Amazon",
+     "Walmart",
+     "Teradata",
+     "Atlassian",
+     "Oracle",
+     "Flipkart"
+    ],
+    "post_ids": [
+     8317368,
+     8426283,
+     8428653,
+     8477884,
+     8519174,
+     8537336,
+     8585621,
+     8617905
+    ],
+    "patterns": [],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 2,
+   "date": "2026-12-05",
+   "week": 1,
+   "dsa": {
+    "module": "transform",
+    "spares": [
+     "signals"
+    ],
+    "pick": {
+     "kind": "preset"
+    },
+    "alts": [],
+    "sheet_day": 2,
+    "sheet_kind": "study",
+    "label": "Two Pointers, Sliding Window, Prefix Sum",
+    "patterns": [
+     "P02",
+     "P03",
+     "P04"
+    ]
+   },
+   "design": {
+    "module": "sd_lrucache",
+    "track": "LLD",
+    "topic": "Design an LRU/LFU cache (LLD)",
+    "difficulty": "E",
+    "count": 11,
+    "companies": [
+     "Amazon",
+     "Microsoft",
+     "LotusFlare",
+     "Salesforce",
+     "LinkedIn",
+     "Adobe"
+    ],
+    "post_ids": [
+     8376181,
+     8426715,
+     8428653,
+     8457154,
+     8470010,
+     8477383,
+     8513597,
+     8514030,
+     8612509,
+     8618120,
+     8623926
+    ],
+    "patterns": [
+     "Strategy",
+     "Factory",
+     "Decorator",
+     "Observer",
+     "Composition over inheritance",
+     "SOLID"
+    ],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 3,
+   "date": "2026-12-06",
+   "week": 1,
+   "dsa": {
+    "module": "dsa03",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "check-if-word-can-be-placed-in-crossword",
+     "title": "Check if Word Can Be Placed In Crossword",
+     "difficulty": "Medium",
+     "pattern": "P05",
+     "rating": 1930,
+     "google_posts": [
+      5776588,
+      5387760
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "group-shifted-strings",
+      "title": "Group Shifted Strings",
+      "difficulty": "Medium",
+      "pattern": "P05",
+      "rating": 1575,
+      "google_posts": [
+       6841172,
+       6672725,
+       555682
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "bulls-and-cows",
+      "title": "Bulls and Cows",
+      "difficulty": "Medium",
+      "pattern": "P05",
+      "rating": 1686,
+      "google_posts": [
+       659320,
+       555682
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Expand %NAME% placeholders in a string from a replacement map whose values may reference other names, resolving recursively and detecting cyclic references.",
+      "post": 6708654,
+      "date": "2025-05-02",
+      "level": "L4",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P05",
+      "similar": "evaluate-the-bracket-pairs-of-a-string",
+      "similar_title": "Evaluate the Bracket Pairs of a String"
+     }
+    ],
+    "sheet_day": 3,
+    "sheet_kind": "study",
+    "label": "Strings, Matrix & Simulation",
+    "patterns": [
+     "P05"
+    ]
+   },
+   "design": {
+    "module": "sd_aiagent",
+    "track": "GenAI",
+    "topic": "Design an AI agent with tools",
+    "difficulty": "M",
+    "count": 5,
+    "companies": [
+     "Atlassian",
+     "Google",
+     "Hallmark Global Technologies",
+     "Solytics Partners",
+     "Tekion"
+    ],
+    "post_ids": [
+     8438763,
+     8542635,
+     8584474,
+     8617166,
+     8622649
+    ],
+    "patterns": [],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 4,
+   "date": "2026-12-07",
+   "week": 1,
+   "dsa": {
+    "module": "dsa04",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Evaluate a nested function-call expression like add(1, mult(2, div(4, 2))) handling edge cases; follow-ups include functions with multiple integer arguments.",
+     "post": 6814472,
+     "date": "2025-06-05",
+     "level": "L4",
+     "round": "onsite",
+     "difficulty": "Medium",
+     "pattern": "P06",
+     "similar": "parsing-a-boolean-expression",
+     "similar_title": "Parsing A Boolean Expression"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "simplify-path",
+      "title": "Simplify Path",
+      "difficulty": "Medium",
+      "pattern": "P06",
+      "rating": 1696,
+      "google_posts": [
+       6862446,
+       6492044
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "basic-calculator-ii",
+      "title": "Basic Calculator II",
+      "difficulty": "Medium",
+      "pattern": "P06",
+      "rating": 1730,
+      "google_posts": [
+       6596001
+      ]
+     }
+    ],
+    "sheet_day": 4,
+    "sheet_kind": "study",
+    "label": "Strings, Matrix & Simulation, Stack & Monotonic Stack",
+    "patterns": [
+     "P05",
+     "P06"
+    ]
+   },
+   "design": {
+    "module": "sd_recsys",
+    "track": "MLSD",
+    "topic": "Design a recommendation system",
+    "difficulty": "M",
+    "count": 6,
+    "companies": [
+     "LinkedIn",
+     "eBay",
+     "Amazon",
+     "Atlassian",
+     "Meta"
+    ],
+    "post_ids": [
+     7405614,
+     7413972,
+     7505865,
+     7638107,
+     8325645
+    ],
+    "patterns": [],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 5,
+   "date": "2026-12-08",
+   "week": 1,
+   "dsa": {
+    "module": "dsa05",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "search-suggestions-system",
+     "title": "Search Suggestions System",
+     "difficulty": "Medium",
+     "pattern": "P07",
+     "rating": 1573,
+     "google_posts": [
+      2674559,
+      2020208
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "special-array-ii",
+      "title": "Special Array II",
+      "difficulty": "Medium",
+      "pattern": "P07",
+      "rating": 1523,
+      "google_posts": [
+       7701662
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "search-a-2d-matrix-ii",
+      "title": "Search a 2D Matrix II",
+      "difficulty": "Medium",
+      "pattern": "P07",
+      "rating": 1647,
+      "google_posts": [
+       6492044
+      ]
+     }
+    ],
+    "sheet_day": 5,
+    "sheet_kind": "study",
+    "label": "Stack & Monotonic Stack, Binary Search",
+    "patterns": [
+     "P06",
+     "P07"
+    ]
+   },
+   "design": {
+    "module": "sd_notification",
+    "track": "HLD",
+    "topic": "Design a notification system",
+    "difficulty": "M",
+    "count": 9,
+    "companies": [
+     "Salesforce",
+     "Zomato",
+     "Microsoft",
+     "Razorpay",
+     "Amazon",
+     "Oracle"
+    ],
+    "post_ids": [
+     8372399,
+     8377019,
+     8385519,
+     8428080,
+     8428653,
+     8457154,
+     8467184,
+     8477884
+    ],
+    "patterns": [],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 6,
+   "date": "2026-12-09",
+   "week": 1,
+   "dsa": {
+    "module": "dsa06",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Given non-overlapping axis-aligned rectangles, find the x-coordinate of a vertical line that splits their total area into two equal halves.",
+     "post": 6826135,
+     "date": "2025-06-09",
+     "level": "L4",
+     "round": "onsite",
+     "difficulty": "Medium",
+     "pattern": "P07",
+     "similar": "separate-squares-i",
+     "similar_title": "Separate Squares I"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "random-pick-with-weight",
+      "title": "Random Pick with Weight",
+      "difficulty": "Medium",
+      "pattern": "P07",
+      "rating": 1715,
+      "google_posts": [
+       5387760,
+       874111
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "separate-squares-i",
+      "title": "Separate Squares I",
+      "difficulty": "Medium",
+      "pattern": "P07",
+      "rating": 1735,
+      "google_posts": [
+       6752754,
+       6676167,
+       6341225
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Schedule tasks on CPUs to minimise completion time; follow-up: find the minimum number of CPUs needed to achieve the best possible time.",
+      "post": 8325811,
+      "date": "2026-06-10",
+      "level": "L4",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P07",
+      "similar": "process-tasks-using-servers",
+      "similar_title": "Process Tasks Using Servers"
+     }
+    ],
+    "sheet_day": 6,
+    "sheet_kind": "study",
+    "label": "Binary Search, Linked List",
+    "patterns": [
+     "P07",
+     "P08"
+    ]
+   },
+   "design": {
+    "module": "sd_ratelimiter_lld",
+    "track": "LLD",
+    "topic": "Design a rate limiter (LLD)",
+    "difficulty": "E",
+    "count": 11,
+    "companies": [
+     "Amazon",
+     "LotusFlare",
+     "Atlassian",
+     "Uber",
+     "PhonePe",
+     "Adobe"
+    ],
+    "post_ids": [
+     8377019,
+     8382736,
+     8464434,
+     8475477,
+     8483965,
+     8512004,
+     8521767,
+     8535500,
+     8549567,
+     8585621,
+     8612509
+    ],
+    "patterns": [
+     "Strategy",
+     "Factory",
+     "Proxy",
+     "Singleton (and why to avoid it)"
+    ],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 7,
+   "date": "2026-12-10",
+   "week": 1,
+   "dsa": {
+    "module": "dsa07",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "the-latest-time-to-catch-a-bus",
+     "title": "The Latest Time to Catch a Bus",
+     "difficulty": "Medium",
+     "pattern": "P07",
+     "rating": 1841,
+     "google_posts": [
+      6724090
+     ]
+    },
+    "alts": [
+     {
+      "kind": "orig",
+      "q": "A well-known Google sparse bit array problem (linked post) solved by binary-search style splitting, where sparsity (few 1s) keeps the cost near O(log M); plus a follow-up.",
+      "post": 7365000,
+      "date": "2025-11-21",
+      "level": "L4",
+      "round": "other",
+      "difficulty": "Medium",
+      "pattern": "P07",
+      "similar": "find-the-index-of-the-large-integer",
+      "similar_title": "Find the Index of the Large Integer"
+     }
+    ],
+    "sheet_day": 7,
+    "sheet_kind": "review",
+    "label": "Review: mixed week 1 patterns",
+    "patterns": [
+     "P07",
+     "P05"
+    ]
+   },
+   "design": {
+    "module": "sd_bookmyshow",
+    "track": "HLD",
+    "topic": "Design ticket booking (BookMyShow)",
+    "difficulty": "M",
+    "count": 6,
+    "companies": [
+     "Amazon",
+     "Apple",
+     "Zomato"
+    ],
+    "post_ids": [
+     8331559,
+     8423184,
+     8504935,
+     8600739,
+     8601845,
+     8624146
+    ],
+    "patterns": [],
+    "style": "Learn"
+   }
+  },
+  {
+   "day": 8,
+   "date": "2026-12-11",
+   "week": 2,
+   "dsa": {
+    "module": "dsa08",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "house-robber-iii",
+     "title": "House Robber III",
+     "difficulty": "Medium",
+     "pattern": "P09",
+     "rating": 1661,
+     "google_posts": [
+      6749364
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "find-leaves-of-binary-tree",
+      "title": "Find Leaves of Binary Tree",
+      "difficulty": "Medium",
+      "pattern": "P09",
+      "rating": 1473,
+      "google_posts": [
+       3199858,
+       2327406,
+       2006734,
+       1840850
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "flip-equivalent-binary-trees",
+      "title": "Flip Equivalent Binary Trees",
+      "difficulty": "Medium",
+      "pattern": "P09",
+      "rating": 1477,
+      "google_posts": [
+       749536,
+       666660,
+       436039
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "delete-nodes-and-return-forest",
+      "title": "Delete Nodes And Return Forest",
+      "difficulty": "Medium",
+      "pattern": "P09",
+      "rating": 1511,
+      "google_posts": [
+       1943225,
+       741384,
+       519532
+      ]
+     }
+    ],
+    "sheet_day": 8,
+    "sheet_kind": "study",
+    "label": "Trees (DFS/BFS/BST)",
+    "patterns": [
+     "P09"
+    ]
+   },
+   "design": {
+    "module": "sd_ragchatbot",
+    "track": "GenAI",
+    "topic": "Design a RAG document chatbot",
+    "difficulty": "M",
+    "count": 5,
+    "companies": [
+     "Teradata",
+     "Adobe",
+     "Hallmark Global Technologies",
+     "Nike"
+    ],
+    "post_ids": [
+     8317558,
+     8454639,
+     8559932,
+     8617905,
+     8622649
+    ],
+    "patterns": [],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 9,
+   "date": "2026-12-12",
+   "week": 2,
+   "dsa": {
+    "module": "dsa09",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "top-k-frequent-words",
+     "title": "Top K Frequent Words",
+     "difficulty": "Medium",
+     "pattern": "P10",
+     "rating": 1628,
+     "google_posts": [
+      6743081,
+      6634286,
+      6526906,
+      751450
+     ]
+    },
+    "alts": [
+     {
+      "kind": "orig",
+      "q": "In a tree with max degree 3, find a root that makes it a binary tree; follow-up: node colours must alternate by depth, solved in O(N).",
+      "post": 8525983,
+      "date": "2026-09-17",
+      "level": "L4",
+      "round": "other",
+      "difficulty": "Medium",
+      "pattern": "P09",
+      "similar": "minimum-height-trees",
+      "similar_title": "Minimum Height Trees"
+     },
+     {
+      "kind": "orig",
+      "q": "Given a tree whose nodes hold town counts, delete one edge to minimise the absolute difference between the two components' total towns.",
+      "post": 7435801,
+      "date": "2025-12-24",
+      "level": "L4",
+      "round": "oa",
+      "difficulty": "Medium",
+      "pattern": "P09",
+      "similar": "maximum-product-of-splitted-binary-tree",
+      "similar_title": "Maximum Product of Splitted Binary Tree"
+     },
+     {
+      "kind": "lc",
+      "slug": "throne-inheritance",
+      "title": "Throne Inheritance",
+      "difficulty": "Medium",
+      "pattern": "P09",
+      "rating": 1769,
+      "google_posts": [
+       402632,
+       353490,
+       350352
+      ]
+     }
+    ],
+    "sheet_day": 9,
+    "sheet_kind": "study",
+    "label": "Trees (DFS/BFS/BST), Heap / Priority Queue",
+    "patterns": [
+     "P09",
+     "P10"
+    ]
+   },
+   "design": {
+    "module": "sd_notification_lld",
+    "track": "LLD",
+    "topic": "Design a notification service (LLD)",
+    "difficulty": "M",
+    "count": 10,
+    "companies": [
+     "Amazon",
+     "Salesforce",
+     "Project44",
+     "Microsoft",
+     "PhonePe",
+     "Adobe"
+    ],
+    "post_ids": [
+     8315111,
+     8317558,
+     8382058,
+     8423184,
+     8462091,
+     8536211,
+     8537336,
+     8584198,
+     8612260,
+     8617812
+    ],
+    "patterns": [
+     "Observer",
+     "Builder",
+     "Adapter",
+     "Template Method"
+    ],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 10,
+   "date": "2026-12-13",
+   "week": 2,
+   "dsa": {
+    "module": "dsa10",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "furthest-building-you-can-reach",
+     "title": "Furthest Building You Can Reach",
+     "difficulty": "Medium",
+     "pattern": "P10",
+     "rating": 1962,
+     "google_posts": [
+      2015753,
+      1233715,
+      1233485
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "single-threaded-cpu",
+      "title": "Single-Threaded CPU",
+      "difficulty": "Medium",
+      "pattern": "P10",
+      "rating": 1798,
+      "google_posts": [
+       4992844,
+       1233715,
+       1233485
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "stock-price-fluctuation",
+      "title": "Stock Price Fluctuation ",
+      "difficulty": "Medium",
+      "pattern": "P10",
+      "rating": 1832,
+      "google_posts": [
+       2444474,
+       1975574,
+       1900084
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "interval-list-intersections",
+      "title": "Interval List Intersections",
+      "difficulty": "Medium",
+      "pattern": "P11",
+      "rating": 1542,
+      "google_posts": [
+       805582
+      ]
+     }
+    ],
+    "sheet_day": 10,
+    "sheet_kind": "study",
+    "label": "Heap / Priority Queue, Intervals & Sweep Line",
+    "patterns": [
+     "P10",
+     "P11"
+    ]
+   },
+   "design": {
+    "module": "sd_videostreaming",
+    "track": "HLD",
+    "topic": "Design video streaming (YouTube/Netflix)",
+    "difficulty": "M",
+    "count": 5,
+    "companies": [
+     "Amazon"
+    ],
+    "post_ids": [
+     8315111,
+     8438344,
+     8468910,
+     8479719,
+     8631352
+    ],
+    "patterns": [],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 11,
+   "date": "2026-12-14",
+   "week": 2,
+   "dsa": {
+    "module": "dsa11",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Given each person's blocked inclusive day ranges, count days in 1..D when everyone is free; follow-up: count days when at least P people are free.",
+     "post": 5685968,
+     "date": "2024-08-24",
+     "level": "L4",
+     "round": "phone",
+     "difficulty": "Medium",
+     "pattern": "P11",
+     "similar": "count-days-without-meetings",
+     "similar_title": "Count Days Without Meetings"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "meeting-rooms-ii",
+      "title": "Meeting Rooms II",
+      "difficulty": "Medium",
+      "pattern": "P11",
+      "rating": 1688,
+      "google_posts": [
+       7701662
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Compute the set difference a - b of two sorted lists of disjoint floating-point intervals with open/closed endpoints; follow-up: handle unsorted, overlapping input lists.",
+      "post": 6538567,
+      "date": "2025-03-15",
+      "level": "L4",
+      "round": "other",
+      "difficulty": "Medium",
+      "pattern": "P11",
+      "similar": "remove-interval",
+      "similar_title": "Remove Interval"
+     },
+     {
+      "kind": "orig",
+      "q": "Given on-call shifts {name, start, end}, output the on-call schedule as consecutive time segments listing everyone on call during each.",
+      "post": 6968844,
+      "date": "2025-07-17",
+      "level": "L4/L5",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P11",
+      "similar": "describe-the-painting",
+      "similar_title": "Describe the Painting"
+     }
+    ],
+    "sheet_day": 11,
+    "sheet_kind": "study",
+    "label": "Intervals & Sweep Line",
+    "patterns": [
+     "P11"
+    ]
+   },
+   "design": {
+    "module": "sd_searchranking",
+    "track": "MLSD",
+    "topic": "Design search ranking",
+    "difficulty": "M",
+    "count": 2,
+    "companies": [
+     "eBay",
+     "Microsoft"
+    ],
+    "post_ids": [
+     7748215,
+     8325645
+    ],
+    "patterns": [],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 12,
+   "date": "2026-12-15",
+   "week": 2,
+   "dsa": {
+    "module": "dsa12",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "find-original-array-from-doubled-array",
+     "title": "Find Original Array From Doubled Array",
+     "difficulty": "Medium",
+     "pattern": "P12",
+     "rating": 1557,
+     "google_posts": [
+      1586994,
+      1461079
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "hand-of-straights",
+      "title": "Hand of Straights",
+      "difficulty": "Medium",
+      "pattern": "P12",
+      "rating": 1565,
+      "google_posts": [
+       8096071,
+       655525,
+       619322
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Play a sequence of piano keys with one hand spanning five keys; find the minimum number of hand raises; follow-up: return the thumb positions used for each segment.",
+      "post": 6743081,
+      "date": "2025-05-14",
+      "level": "L4/L5",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P12",
+      "similar": "partition-array-such-that-maximum-difference-is-k",
+      "similar_title": "Partition Array Such That Maximum Difference Is K"
+     },
+     {
+      "kind": "lc",
+      "slug": "subsets",
+      "title": "Subsets",
+      "difficulty": "Medium",
+      "pattern": "P13",
+      "rating": 1461,
+      "google_posts": [
+       4586672
+      ]
+     }
+    ],
+    "sheet_day": 12,
+    "sheet_kind": "study",
+    "label": "Intervals & Sweep Line, Greedy, Backtracking",
+    "patterns": [
+     "P11",
+     "P12",
+     "P13"
+    ]
+   },
+   "design": {
+    "module": "sd_calendar",
+    "track": "HLD",
+    "topic": "Design a calendar and meeting scheduler",
+    "difficulty": "M",
+    "count": 4,
+    "companies": [
+     "LinkedIn",
+     "Uber",
+     "Zomato"
+    ],
+    "post_ids": [
+     8359475,
+     8454718,
+     8513597,
+     8617718
+    ],
+    "patterns": [],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 13,
+   "date": "2026-12-16",
+   "week": 2,
+   "dsa": {
+    "module": "dsa13",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Implement registerHandler/getHandler for API routes whose segments may be {param} placeholders, returning the registered pattern that matches a concrete path (trie with wildcard nodes).",
+     "post": 8624494,
+     "date": "2026-11-25",
+     "level": "L4",
+     "round": "other",
+     "difficulty": "Medium",
+     "pattern": "P14",
+     "similar": "design-add-and-search-words-data-structure",
+     "similar_title": "Design Add and Search Words Data Structure"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "implement-magic-dictionary",
+      "title": "Implement Magic Dictionary",
+      "difficulty": "Medium",
+      "pattern": "P14",
+      "rating": 1647,
+      "google_posts": [
+       920913
+      ]
+     }
+    ],
+    "sheet_day": 13,
+    "sheet_kind": "study",
+    "label": "Backtracking, Tries",
+    "patterns": [
+     "P13",
+     "P14"
+    ]
+   },
+   "design": {
+    "module": "sd_taskscheduler_lld",
+    "track": "LLD",
+    "topic": "Design a task scheduler (LLD)",
+    "difficulty": "M",
+    "count": 9,
+    "companies": [
+     "Amazon",
+     "Microsoft",
+     "Rippling",
+     "Salesforce",
+     "Razorpay",
+     "Walmart"
+    ],
+    "post_ids": [
+     8310700,
+     8334514,
+     8363946,
+     8382736,
+     8426715,
+     8452606,
+     8477383,
+     8477884,
+     8593377
+    ],
+    "patterns": [
+     "Command",
+     "State",
+     "Strategy",
+     "Producer-consumer (thread pool)"
+    ],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 14,
+   "date": "2026-12-17",
+   "week": 2,
+   "dsa": {
+    "module": "dsa14",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Problem close to Find Leaves of Binary Tree on a general (not necessarily binary) tree via post-order DFS, plus a harder unspecified follow-up.",
+     "post": 6819963,
+     "date": "2025-06-07",
+     "level": "L4",
+     "round": "onsite",
+     "difficulty": "Medium",
+     "pattern": "P09",
+     "similar": "find-leaves-of-binary-tree",
+     "similar_title": "Find Leaves of Binary Tree"
+    },
+    "alts": [],
+    "sheet_day": 14,
+    "sheet_kind": "review",
+    "label": "Review: mixed week 2 patterns",
+    "patterns": [
+     "P09",
+     "P11"
+    ]
+   },
+   "design": {
+    "module": "sd_llmeval",
+    "track": "GenAI",
+    "topic": "Design an LLM evaluation system",
+    "difficulty": "M",
+    "count": 3,
+    "companies": [
+     "Quantum Capital AI Labs",
+     "Tekion"
+    ],
+    "post_ids": [
+     8337180,
+     8542635
+    ],
+    "patterns": [],
+    "style": "Guided"
+   }
+  },
+  {
+   "day": 15,
+   "date": "2026-12-18",
+   "week": 3,
+   "dsa": {
+    "module": "dsa15",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "number-of-islands",
+     "title": "Number of Islands",
+     "difficulty": "Medium",
+     "pattern": "P15",
+     "rating": 1593,
+     "google_posts": [
+      1490881,
+      921052,
+      454771
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow",
+      "difficulty": "Medium",
+      "pattern": "P15",
+      "rating": 1622,
+      "google_posts": [
+       6492044
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "number-of-closed-islands",
+      "title": "Number of Closed Islands",
+      "difficulty": "Medium",
+      "pattern": "P15",
+      "rating": 1659,
+      "google_posts": [
+       6477469
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "course-schedule-ii",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "pattern": "P15",
+      "rating": 1660,
+      "google_posts": [
+       8265899,
+       4206463,
+       468480
+      ]
+     }
+    ],
+    "sheet_day": 15,
+    "sheet_kind": "study",
+    "label": "Graphs: BFS/DFS & Grids",
+    "patterns": [
+     "P15"
+    ]
+   },
+   "design": {
+    "module": "sd_jobscheduler",
+    "track": "HLD",
+    "topic": "Design a distributed job scheduler",
+    "difficulty": "M",
+    "count": 4,
+    "companies": [
+     "Amazon",
+     "Oracle",
+     "PhonePe"
+    ],
+    "post_ids": [
+     8382058,
+     8477884,
+     8554896,
+     8584198
+    ],
+    "patterns": [],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 16,
+   "date": "2026-12-19",
+   "week": 3,
+   "dsa": {
+    "module": "ranks",
+    "spares": [],
+    "pick": {
+     "kind": "preset"
+    },
+    "alts": [],
+    "sheet_day": 16,
+    "sheet_kind": "study",
+    "label": "Graphs: BFS/DFS & Grids",
+    "patterns": [
+     "P15"
+    ]
+   },
+   "design": {
+    "module": "sd_parkinglot",
+    "track": "LLD",
+    "topic": "Design a parking lot",
+    "difficulty": "E",
+    "count": 5,
+    "companies": [
+     "Amazon",
+     "Walmart",
+     "PhonePe",
+     "Uber"
+    ],
+    "post_ids": [
+     8423796,
+     8521767,
+     8525216,
+     8537336,
+     8568929
+    ],
+    "patterns": [
+     "Factory",
+     "Strategy",
+     "State",
+     "Facade"
+    ],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 17,
+   "date": "2026-12-20",
+   "week": 3,
+   "dsa": {
+    "module": "paint",
+    "spares": [],
+    "pick": {
+     "kind": "preset"
+    },
+    "alts": [],
+    "sheet_day": 17,
+    "sheet_kind": "study",
+    "label": "Graphs: BFS/DFS & Grids, Union-Find, Topological Sort",
+    "patterns": [
+     "P15",
+     "P16",
+     "P17"
+    ]
+   },
+   "design": {
+    "module": "sd_urlshortener",
+    "track": "HLD",
+    "topic": "Design a URL shortener",
+    "difficulty": "M",
+    "count": 3,
+    "companies": [
+     "Uber",
+     "Adobe"
+    ],
+    "post_ids": [
+     8473417,
+     8473431,
+     8483965
+    ],
+    "patterns": [],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 18,
+   "date": "2026-12-21",
+   "week": 3,
+   "dsa": {
+    "module": "dsa18",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Grid with water cells: check whether S can reach T, then find an S-to-T path maximising the minimum Manhattan distance to the cat cell C.",
+     "post": 8525983,
+     "date": "2026-09-17",
+     "level": "L4",
+     "round": "other",
+     "difficulty": "Medium",
+     "pattern": "P18",
+     "similar": "find-the-safest-path-in-a-grid",
+     "similar_title": "Find the Safest Path in a Grid"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "parallel-courses",
+      "title": "Parallel Courses",
+      "difficulty": "Medium",
+      "pattern": "P17",
+      "rating": 1710,
+      "google_posts": [
+       4422440,
+       2915881
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Resolve dependencies among items into a valid processing order using topological sort.",
+      "post": 8355549,
+      "date": "2026-06-24",
+      "level": "L4",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P17",
+      "similar": "course-schedule-ii",
+      "similar_title": "Course Schedule II"
+     },
+     {
+      "kind": "orig",
+      "q": "From time-sorted log lines of (runner, checkpoint), where runners may skip checkpoints, reconstruct a valid overall order of the checkpoints.",
+      "post": 6719511,
+      "date": "2025-05-06",
+      "level": "L4",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P17",
+      "similar": "alien-dictionary",
+      "similar_title": "Alien Dictionary"
+     }
+    ],
+    "sheet_day": 18,
+    "sheet_kind": "study",
+    "label": "Topological Sort, Shortest Paths & Advanced Graphs",
+    "patterns": [
+     "P17",
+     "P18"
+    ]
+   },
+   "design": {
+    "module": "sd_feedranking",
+    "track": "MLSD",
+    "topic": "Design feed ranking",
+    "difficulty": "H",
+    "count": 1,
+    "companies": [
+     "LinkedIn"
+    ],
+    "post_ids": [
+     7421217
+    ],
+    "patterns": [],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 19,
+   "date": "2026-12-22",
+   "week": 3,
+   "dsa": {
+    "module": "zombies",
+    "spares": [],
+    "pick": {
+     "kind": "preset"
+    },
+    "alts": [],
+    "sheet_day": 19,
+    "sheet_kind": "study",
+    "label": "Shortest Paths & Advanced Graphs, DP I: 1-D",
+    "patterns": [
+     "P18",
+     "P19"
+    ]
+   },
+   "design": {
+    "module": "sd_pubsub_lld",
+    "track": "LLD",
+    "topic": "Design a pub-sub system (LLD)",
+    "difficulty": "M",
+    "count": 5,
+    "companies": [
+     "Amazon",
+     "Tekion",
+     "Adobe",
+     "Uber"
+    ],
+    "post_ids": [
+     8351633,
+     8430934,
+     8513742,
+     8519174,
+     8537336
+    ],
+    "patterns": [
+     "Observer",
+     "Mediator",
+     "Iterator"
+    ],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 20,
+   "date": "2026-12-23",
+   "week": 3,
+   "dsa": {
+    "module": "dsa20",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "maximal-square",
+     "title": "Maximal Square",
+     "difficulty": "Medium",
+     "pattern": "P20",
+     "rating": 1701,
+     "google_posts": [
+      6477469,
+      5804713
+     ]
+    },
+    "alts": [
+     {
+      "kind": "orig",
+      "q": "Find the longest dictionary word reducible one letter at a time, every intermediate being a dictionary word, down to a single letter.",
+      "post": 2049667,
+      "date": "2022-05-18",
+      "level": "L4",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P19",
+      "similar": "longest-string-chain",
+      "similar_title": "Longest String Chain"
+     },
+     {
+      "kind": "orig",
+      "q": "Maximum subarray sum with Kadane's algorithm, followed by a follow-up needing a hash-map based optimisation.",
+      "post": 8319665,
+      "date": "2026-06-07",
+      "level": "L4",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P19",
+      "similar": "maximum-subarray",
+      "similar_title": "Maximum Subarray"
+     },
+     {
+      "kind": "lc",
+      "slug": "check-if-there-is-a-path-with-equal-number-of-0s-and-1s",
+      "title": "Check if There is a Path With Equal Number of 0's And 1's",
+      "difficulty": "Medium",
+      "pattern": "P20",
+      "rating": 1695,
+      "google_posts": [
+       6294987
+      ]
+     }
+    ],
+    "sheet_day": 20,
+    "sheet_kind": "study",
+    "label": "DP I: 1-D, DP II: 2-D, Strings & Knapsack",
+    "patterns": [
+     "P19",
+     "P20"
+    ]
+   },
+   "design": {
+    "module": "sd_metrics",
+    "track": "HLD",
+    "topic": "Design a metrics and logging system",
+    "difficulty": "M",
+    "count": 2,
+    "companies": [
+     "LinkedIn",
+     "Apple"
+    ],
+    "post_ids": [
+     8354843,
+     8617718
+    ],
+    "patterns": [],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 21,
+   "date": "2026-12-24",
+   "week": 3,
+   "dsa": {
+    "module": "dsa21",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Encode and decode (serialize/deserialize) a directed acyclic graph; follow-up: extend the encoding to graphs containing cycles.",
+     "post": 7392327,
+     "date": "2025-12-04",
+     "level": "L4",
+     "round": "phone",
+     "difficulty": "Medium",
+     "pattern": "P15",
+     "similar": "serialize-and-deserialize-binary-tree",
+     "similar_title": "Serialize and Deserialize Binary Tree"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "number-of-restricted-paths-from-first-to-last-node",
+      "title": "Number of Restricted Paths From First to Last Node",
+      "difficulty": "Medium",
+      "pattern": "P18",
+      "rating": 2079,
+      "google_posts": [
+       1461079
+      ]
+     }
+    ],
+    "sheet_day": 21,
+    "sheet_kind": "review",
+    "label": "Review: mixed week 3 patterns",
+    "patterns": [
+     "P15",
+     "P18"
+    ]
+   },
+   "design": {
+    "module": "sd_chatgpt",
+    "track": "GenAI",
+    "topic": "Design a ChatGPT-style chat app",
+    "difficulty": "H",
+    "count": 2,
+    "companies": [
+     "Uber",
+     "Tekion"
+    ],
+    "post_ids": [
+     8509983,
+     8542635
+    ],
+    "patterns": [],
+    "style": "Lead"
+   }
+  },
+  {
+   "day": 22,
+   "date": "2026-12-25",
+   "week": 4,
+   "dsa": {
+    "module": "dsa22",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "In a binary tree with weighted edges, find the minimum total cost of cutting edges so that every leaf is disconnected from the root.",
+     "post": 6477469,
+     "date": "2025-02-28",
+     "level": "L4",
+     "round": "phone",
+     "difficulty": "Medium",
+     "pattern": "P21",
+     "similar": "house-robber-iii",
+     "similar_title": "House Robber III"
+    },
+    "alts": [],
+    "sheet_day": 22,
+    "sheet_kind": "study",
+    "label": "DP III: Advanced, Design & OOP",
+    "patterns": [
+     "P21",
+     "P22"
+    ]
+   },
+   "design": {
+    "module": "sd_dropbox",
+    "track": "HLD",
+    "topic": "Design file storage and sync (Dropbox)",
+    "difficulty": "M",
+    "count": 2,
+    "companies": [
+     "Amazon",
+     "Walmart"
+    ],
+    "post_ids": [
+     8428653,
+     8617905
+    ],
+    "patterns": [],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 23,
+   "date": "2026-12-26",
+   "week": 4,
+   "dsa": {
+    "module": "dsa23",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Implement event(time_s) that records an event and returns whether more than max_count events occurred in the last period_s seconds; two further follow-ups were coded.",
+     "post": 7268507,
+     "date": "2025-10-12",
+     "level": "L4",
+     "round": "phone",
+     "difficulty": "Medium",
+     "pattern": "P22",
+     "similar": "number-of-recent-calls",
+     "similar_title": "Number of Recent Calls"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "design-circular-queue",
+      "title": "Design Circular Queue",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "rating": 1665,
+      "google_posts": [
+       5676384
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "lru-cache",
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "rating": 1722,
+      "google_posts": [
+       7685567,
+       6749364,
+       6492044,
+       2352261
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Implement a parking lot with per-vehicle-type slot counts and per-minute rates: onEnter(plate) returns success, onExit(plate) returns the fee or -1; also write unit tests.",
+      "post": 7392327,
+      "date": "2025-12-04",
+      "level": "L4",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "similar": "design-parking-system",
+      "similar_title": "Design Parking System"
+     }
+    ],
+    "sheet_day": 23,
+    "sheet_kind": "study",
+    "label": "Design & OOP",
+    "patterns": [
+     "P22"
+    ]
+   },
+   "design": {
+    "module": "sd_logging_lld",
+    "track": "LLD",
+    "topic": "Design a logging framework",
+    "difficulty": "M",
+    "count": 5,
+    "companies": [
+     "Amazon",
+     "PhonePe",
+     "Razorpay"
+    ],
+    "post_ids": [
+     8430457,
+     8467184,
+     8523912,
+     8538192,
+     8567817
+    ],
+    "patterns": [
+     "Chain of Responsibility",
+     "Composite",
+     "Decorator",
+     "Singleton"
+    ],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 24,
+   "date": "2026-12-27",
+   "week": 4,
+   "dsa": {
+    "module": "dsa24",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Implement getTotalCount(numDocs) summing word counts fetched via a slow per-document web API where each worker runs one call at a time; follow-up: only numWorkers workers.",
+     "post": 6934898,
+     "date": "2025-07-08",
+     "level": "L4/L5",
+     "round": "phone",
+     "difficulty": "Medium",
+     "pattern": "P22",
+     "similar": "web-crawler-multithreaded",
+     "similar_title": "Web Crawler Multithreaded"
+    },
+    "alts": [
+     {
+      "kind": "orig",
+      "q": "Design a MatchMaker class whose addPlayer immediately starts a game when a waiting player's rating is within a fixed maximum difference (inclusive).",
+      "post": 6934898,
+      "date": "2025-07-08",
+      "level": "L4/L5",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "similar": "contains-duplicate-iii",
+      "similar_title": "Contains Duplicate III"
+     },
+     {
+      "kind": "orig",
+      "q": "Implement indexed insert for a deque built from fixed-capacity circular-array blocks; follow-ups: insert cost as a function of block capacity C and size n, and the optimal C.",
+      "post": 6793213,
+      "date": "2025-05-29",
+      "level": "L4",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "similar": "design-circular-deque",
+      "similar_title": "Design Circular Deque"
+     },
+     {
+      "kind": "orig",
+      "q": "Design a latency tracker whose ping() records a latency and returns the average of the latest k values; follow-up: exclude the top 5% largest values from that average.",
+      "post": 6701285,
+      "date": "2025-04-30",
+      "level": "L4",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "similar": "finding-mk-average",
+      "similar_title": "Finding MK Average"
+     }
+    ],
+    "sheet_day": 24,
+    "sheet_kind": "study",
+    "label": "Design & OOP",
+    "patterns": [
+     "P22"
+    ]
+   },
+   "design": {
+    "module": "sd_ecommerce",
+    "track": "HLD",
+    "topic": "Design an e-commerce platform (Amazon)",
+    "difficulty": "M",
+    "count": 2,
+    "companies": [
+     "Walmart",
+     "Microsoft"
+    ],
+    "post_ids": [
+     8453723,
+     8537336
+    ],
+    "patterns": [],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 25,
+   "date": "2026-12-28",
+   "week": 4,
+   "dsa": {
+    "module": "dsa25",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Given 2D points, find the maximum area of a rectangle formed by four of them, with sides not necessarily axis-parallel.",
+     "post": 8522716,
+     "date": "2026-09-15",
+     "level": "L4",
+     "round": "onsite",
+     "difficulty": "Medium",
+     "pattern": "P23",
+     "similar": "minimum-area-rectangle-ii",
+     "similar_title": "Minimum Area Rectangle II"
+    },
+    "alts": [
+     {
+      "kind": "orig",
+      "q": "Count outcomes of rolling two n-faced dice where one die shows a higher value than the other; follow-up: generalise efficiently to k dice.",
+      "post": 7164554,
+      "date": "2025-09-07",
+      "level": "L4",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P23",
+      "similar": "number-of-dice-rolls-with-target-sum",
+      "similar_title": "Number of Dice Rolls With Target Sum"
+     },
+     {
+      "kind": "lc",
+      "slug": "minimum-area-rectangle",
+      "title": "Minimum Area Rectangle",
+      "difficulty": "Medium",
+      "pattern": "P23",
+      "rating": 1752,
+      "google_posts": [
+       6507002,
+       5479618
+      ]
+     },
+     {
+      "kind": "lc",
+      "slug": "detect-squares",
+      "title": "Detect Squares",
+      "difficulty": "Medium",
+      "pattern": "P23",
+      "rating": 1841,
+      "google_posts": [
+       6814472,
+       5160156
+      ]
+     }
+    ],
+    "sheet_day": 25,
+    "sheet_kind": "study",
+    "label": "Design & OOP, Math, Geometry & Game Theory",
+    "patterns": [
+     "P22",
+     "P23"
+    ]
+   },
+   "design": {
+    "module": "sd_embeddings",
+    "track": "MLSD",
+    "topic": "Design a content embedding platform",
+    "difficulty": "H",
+    "count": 1,
+    "companies": [
+     "Meta"
+    ],
+    "post_ids": [
+     7413972
+    ],
+    "patterns": [],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 26,
+   "date": "2026-12-29",
+   "week": 4,
+   "dsa": {
+    "module": "dsa26",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "minimum-area-rectangle-ii",
+     "title": "Minimum Area Rectangle II",
+     "difficulty": "Medium",
+     "pattern": "P23",
+     "rating": 1991,
+     "google_posts": [
+      8525983
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "fraction-to-recurring-decimal",
+      "title": "Fraction to Recurring Decimal",
+      "difficulty": "Medium",
+      "pattern": "P23",
+      "rating": 1848,
+      "google_posts": [
+       558705,
+       436039
+      ]
+     }
+    ],
+    "sheet_day": 26,
+    "sheet_kind": "study",
+    "label": "Math, Geometry & Game Theory",
+    "patterns": [
+     "P23"
+    ]
+   },
+   "design": {
+    "module": "sd_splitwise",
+    "track": "LLD",
+    "topic": "Design Splitwise",
+    "difficulty": "M",
+    "count": 4,
+    "companies": [
+     "Swiggy",
+     "Rippling",
+     "Salesforce",
+     "Walmart"
+    ],
+    "post_ids": [
+     8310700,
+     8461169,
+     8593377,
+     8604140
+    ],
+    "patterns": [
+     "Strategy",
+     "Factory",
+     "Command",
+     "Memento (undo)"
+    ],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 27,
+   "date": "2026-12-30",
+   "week": 4,
+   "dsa": {
+    "module": "dsa27",
+    "spares": [],
+    "pick": {
+     "kind": "orig",
+     "q": "Merge two h x w screenshots of a scrolled page by dropping the overlap where screen1's bottom rows equal screen2's top rows; optimize beyond brute force (row hashing/KMP).",
+     "post": 6927378,
+     "date": "2025-07-06",
+     "level": "L4",
+     "round": "phone",
+     "difficulty": "Medium",
+     "pattern": "P25",
+     "similar": "longest-happy-prefix",
+     "similar_title": "Longest Happy Prefix"
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "number-of-distinct-islands",
+      "title": "Number of Distinct Islands",
+      "difficulty": "Medium",
+      "pattern": "P25",
+      "rating": 1611,
+      "google_posts": [
+       6207174,
+       921052
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "Process an integer stream online: insert each number and, whenever three stored numbers have max minus min at most d, remove and return that triplet.",
+      "post": 7145354,
+      "date": "2025-09-01",
+      "level": "L4",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P25",
+      "similar": "divide-array-into-arrays-with-max-difference",
+      "similar_title": "Divide Array Into Arrays With Max Difference"
+     }
+    ],
+    "sheet_day": 27,
+    "sheet_kind": "study",
+    "label": "Bit Manipulation, Advanced DS & String Algorithms",
+    "patterns": [
+     "P24",
+     "P25"
+    ]
+   },
+   "design": {
+    "module": "sd_llmserving",
+    "track": "GenAI",
+    "topic": "Design LLM serving at scale",
+    "difficulty": "H",
+    "count": 1,
+    "companies": [
+     "Amazon"
+    ],
+    "post_ids": [
+     8523912
+    ],
+    "patterns": [],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 28,
+   "date": "2026-12-31",
+   "week": 4,
+   "dsa": {
+    "module": "dsa28",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "find-the-divisibility-array-of-a-string",
+     "title": "Find the Divisibility Array of a String",
+     "difficulty": "Medium",
+     "pattern": "P23",
+     "rating": 1541,
+     "google_posts": [
+      6592887
+     ]
+    },
+    "alts": [
+     {
+      "kind": "orig",
+      "q": "Class design round: design and implement a Task Scheduler class.",
+      "post": 6225823,
+      "date": "2025-01-03",
+      "level": "L4",
+      "round": "onsite",
+      "difficulty": "Medium",
+      "pattern": "P22",
+      "similar": "design-task-manager",
+      "similar_title": "Design Task Manager"
+     }
+    ],
+    "sheet_day": 28,
+    "sheet_kind": "review",
+    "label": "Review: mixed week 4 patterns",
+    "patterns": [
+     "P23",
+     "P25",
+     "P22"
+    ]
+   },
+   "design": {
+    "module": "sd_webcrawler",
+    "track": "HLD",
+    "topic": "Design a web crawler",
+    "difficulty": "M",
+    "count": 2,
+    "companies": [
+     "Microsoft",
+     "Amazon"
+    ],
+    "post_ids": [
+     8363946,
+     8477884
+    ],
+    "patterns": [],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 29,
+   "date": "2027-01-01",
+   "week": 5,
+   "dsa": {
+    "module": "dsa29",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "house-robber",
+     "title": "House Robber",
+     "difficulty": "Medium",
+     "pattern": "P19",
+     "rating": 1682,
+     "google_posts": [
+      7701662
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "swap-adjacent-in-lr-string",
+      "title": "Swap Adjacent in LR String",
+      "difficulty": "Medium",
+      "pattern": "P02",
+      "rating": 1939,
+      "google_posts": [
+       6968844,
+       6634286
+      ]
+     },
+     {
+      "kind": "orig",
+      "q": "A faulty keyboard repeats some characters; given a dictionary and the typed string, return all words the user could have intended (trie plus backtracking).",
+      "post": 7855988,
+      "date": "2026-04-10",
+      "level": "L5",
+      "round": "phone",
+      "difficulty": "Medium",
+      "pattern": "P14",
+      "similar": "expressive-words",
+      "similar_title": "Expressive Words"
+     }
+    ],
+    "sheet_day": 29,
+    "sheet_kind": "final",
+    "label": "Final loop A: mixed patterns",
+    "patterns": [
+     "P02",
+     "P03",
+     "P19",
+     "P14"
+    ]
+   },
+   "design": {
+    "module": "sd_foodorder_lld",
+    "track": "LLD",
+    "topic": "Design food ordering (LLD)",
+    "difficulty": "M",
+    "count": 4,
+    "companies": [
+     "Flipkart",
+     "Amazon",
+     "Zomato"
+    ],
+    "post_ids": [
+     8411392,
+     8477884,
+     8586085,
+     8631352
+    ],
+    "patterns": [
+     "State",
+     "Observer",
+     "Strategy",
+     "Facade (review of all patterns)"
+    ],
+    "style": "Mock"
+   }
+  },
+  {
+   "day": 30,
+   "date": "2027-01-02",
+   "week": 5,
+   "dsa": {
+    "module": "dsa30",
+    "spares": [],
+    "pick": {
+     "kind": "lc",
+     "slug": "android-unlock-patterns",
+     "title": "Android Unlock Patterns",
+     "difficulty": "Medium",
+     "pattern": "P21",
+     "rating": 1678,
+     "google_posts": [
+      8525983
+     ]
+    },
+    "alts": [
+     {
+      "kind": "lc",
+      "slug": "apply-substitutions",
+      "title": "Apply Substitutions",
+      "difficulty": "Medium",
+      "pattern": "P17",
+      "rating": 1499,
+      "google_posts": [
+       8218498
+      ]
+     }
+    ],
+    "sheet_day": 30,
+    "sheet_kind": "final",
+    "label": "Final loop B: mixed patterns",
+    "patterns": [
+     "P19",
+     "P17",
+     "P21",
+     "P16"
+    ]
+   },
+   "design": {
+    "module": "sd_autocomplete",
+    "track": "HLD",
+    "topic": "Design search autocomplete",
+    "difficulty": "M",
+    "count": 2,
+    "companies": [
+     "Oracle",
+     "Adobe"
+    ],
+    "post_ids": [
+     8317368,
+     8428653
+    ],
+    "patterns": [],
+    "style": "Mock"
+   }
+  }
+ ],
+ "progress": {
+  "dsa": {},
+  "design": {}
+ }
+}

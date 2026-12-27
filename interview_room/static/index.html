@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock interview · Google coding round</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot g"></span><span class="dot o"></span><span class="dot y"></span><span class="dot b"></span>
+    <b>Mock interview</b><span class="sub" id="roleLabel">Google coding round</span></div>
+  <div class="right">
+    <span id="status" class="status idle">Not started</span>
+    <span id="timer" class="timer">45:00</span>
+    <button id="ccBtn" class="ghost" title="Show or hide captions">CC</button>
+    <button id="muteBtn" class="ghost" disabled>Mute</button>
+    <button id="endBtn" class="danger" disabled>End interview</button>
+  </div>
+</header>
+<main>
+  <section class="docpane">
+    <div id="board" class="board" hidden>
+      <div class="boardbar"><span class="blive">&#9679; Live board</span><span id="boardTitle" class="btitle"></span>
+        <span class="bnav"><button id="boardPrev" class="mini" title="Earlier diagram" disabled>&#9664;</button><span id="boardPos">0 / 0</span><button id="boardNext" class="mini" title="Later diagram" disabled>&#9654;</button><button id="boardZoom" class="mini" title="Switch between fit-to-panel and full size">Zoom</button></span></div>
+      <div id="boardView" class="boardview fit"><div class="bempty">Diagrams appear here as we talk. Drag the bottom edge to resize.</div></div>
+    </div>
+    <div class="docbar"><span>Shared doc</span><span class="hint">Like Google's interview doc: no autocomplete, no running code. Tab = 4 spaces.</span></div>
+    <div class="editor">
+      <pre id="gutter" aria-hidden="true">1</pre>
+      <textarea id="doc" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="The interviewer will paste the problem here."></textarea>
+    </div>
+  </section>
+  <aside class="call">
+    <div class="tile them"><div class="avatar" id="themAvatar">G</div><div class="name" id="themName">Interviewer · Google</div></div>
+    <div class="tile you"><div class="avatar you">R</div><div class="name">You <span id="micState"></span></div>
+      <div class="meter"><i id="meter"></i></div></div>
+    <div class="captions" id="captions"></div>
+  </aside>
+</main>
+
+<div id="lobby" class="overlay">
+  <div class="card">
+    <h1 id="lobbyTitle">Google coding interview · live mock</h1>
+    <p class="lead" id="lobbyLead">A real-time voice interview with a Google engineer. 45 minutes: intros, one real Google question in the
+      shared doc, hard grilling on edge cases and complexity, follow-ups, then your questions. At the end you get a written
+      hiring recommendation, from Strong No Hire to Strong Hire.</p>
+    <div class="pick">
+      <label>Session
+        <select id="kindSel">
+          <option value="coding">Coding interview · 45 min</option>
+          <option value="learn">System design / AI learning session · 2 hours</option>
+        </select></label>
+      <label>Level
+        <select id="levelSel">
+          <option value="L4">L4 · Software Engineer III</option>
+          <option value="L5">L5 · Senior Software Engineer</option>
+        </select></label>
+      <label>Question
+        <select id="probSel"><option value="surprise">Surprise me (one you haven't done)</option></select></label>
+      <label>Interviewer
+        <select id="engineSel"><option value="agent">Copilot in your terminal · free</option></select></label>
+    </div>
+    <ul class="checks">
+      <li><b>Use headphones</b> so the interviewer doesn't hear herself.</li>
+      <li>Quiet room, Chrome, and allow microphone access when asked.</li>
+      <li>Think out loud. Write your code in the doc on the left; the interviewer reads it and may paste test cases into it.</li>
+      <li id="privacyNote">The transcript and your code are saved on this Mac for grading.</li>
+    </ul>
+    <p id="btWarn" class="muted" hidden></p>
+    <div class="miccheck"><span>Mic check</span><div class="meter big"><i id="lobbyMeter"></i></div><span id="micMsg" class="muted">Click "Test mic" and say something.</span></div>
+    <div class="actions"><button id="testMic" class="ghost">Test mic</button><button id="joinBtn" class="primary">Join interview</button></div>
+    <p id="lobbyErr" class="err"></p>
+  </div>
+</div>
+
+<div id="endscreen" class="overlay" hidden>
+  <div class="card wide">
+    <div id="fbLoading">
+      <h1>Interview finished</h1>
+      <p class="lead">Writing the interviewer's feedback: running hidden tests on your code and scoring you against Google's
+        rubric. This takes about a minute.</p>
+      <div class="spinner"></div>
+    </div>
+    <div id="fbBody" hidden></div>
+    <div id="dbCaption" class="dbcap" hidden></div>
+    <p id="fbErr" class="err"></p>
+    <div class="actions" id="fbActions" hidden>
+      <button id="retryBtn" class="ghost" hidden>Retry grading</button>
+      <button id="debriefBtn" class="primary">Talk it through with <span id="dbName">the interviewer</span></button>
+      <button id="endDebriefBtn" class="danger" hidden>End debrief</button>
+    </div>
+    <p class="muted" id="savedMsg"></p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
