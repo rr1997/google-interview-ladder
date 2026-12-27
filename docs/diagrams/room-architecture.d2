@@ -1,0 +1,28 @@
+...@_style
+direction: down
+
+mic: "1 · Mic -> speech recognition\nyour words as text" {class: step}
+doc: "1 · Shared doc\nyour code / notes" {class: step}
+api: "2 · Room server (server.py)\n/api/turn · /api/save · /api/evaluate" {class: step}
+sessions: "sessions/\ntranscripts · notes · verdicts" {class: store}
+bridge: "Agent bridge\nholds your turn until\nthe helper replies" {class: step}
+problems: "problems/\nbrief, solution, hints" {class: file}
+copilot: "3 · Copilot helper (agent.py)\nClaude Opus 5.5 · thinks, replies" {class: ai}
+tests: "Hidden tests\ncpp_runner.py (C++)" {class: done}
+voice: "4 · Kokoro voice\nfree, on this Mac" {class: data}
+d2: "4 · d2\ndraws diagrams" {class: data}
+speaker: "5 · You hear\nthe interviewer" {class: step}
+board: "5 · You see\nthe live board" {class: step}
+
+mic -> api: "what you said"
+doc -> api: "your code"
+api -> sessions: "saved"
+api -> bridge
+bridge -> copilot: "your turn"
+problems -> copilot: "brief"
+api -> tests: "at the end"
+tests -> copilot: "results"
+copilot -> voice: "reply text"
+copilot -> d2: "board .d2"
+voice -> speaker: "audio"
+d2 -> board: "SVG"

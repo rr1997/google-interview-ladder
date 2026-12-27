@@ -1,0 +1,54 @@
+# layout: dagre
+...@_style
+direction: down
+
+w1: "Week 1 · Foundations (days 1-7) · 42 problems, 18 original Google questions" {
+  grid-rows: 2
+  grid-columns: 4
+  style: {fill: "#e8f0fe"; stroke: "#5f6368"}
+  p01: "Arrays & Hashing  ·  8" {class: step}
+  p02: "Two Pointers  ·  2" {class: step}
+  p03: "Sliding Window  ·  3" {class: step}
+  p04: "Prefix Sum  ·  2" {class: step}
+  p05: "Strings, Matrix & Simulation  ·  9" {class: step}
+  p06: "Stack & Monotonic Stack  ·  6" {class: step}
+  p07: "Binary Search  ·  11" {class: step}
+  p08: "Linked List  ·  1" {class: step}
+}
+w2: "Week 2 · Core structures (days 8-14) · 42 problems, 18 original Google questions" {
+  grid-rows: 2
+  grid-columns: 4
+  style: {fill: "#e6f4ea"; stroke: "#5f6368"}
+  p09: "Trees (DFS/BFS/BST)  ·  12" {class: step}
+  p10: "Heap / Priority Queue  ·  8" {class: step}
+  p11: "Intervals & Sweep Line  ·  11" {class: step}
+  p12: "Greedy  ·  4" {class: step}
+  p13: "Backtracking  ·  3" {class: step}
+  p14: "Tries  ·  4" {class: step}
+}
+w3: "Week 3 · Graphs and DP (days 15-21) · 42 problems, 18 original Google questions" {
+  grid-rows: 2
+  grid-columns: 4
+  style: {fill: "#fef7e0"; stroke: "#5f6368"}
+  p15: "Graphs: BFS/DFS & Grids  ·  16" {class: step}
+  p16: "Union-Find  ·  3" {class: step}
+  p17: "Topological Sort  ·  5" {class: step}
+  p18: "Shortest Paths & Advanced Graphs  ·  8" {class: step}
+  p19: "DP I: 1-D  ·  6" {class: step}
+  p20: "DP II: 2-D, Strings & Knapsack  ·  4" {class: step}
+}
+w4: "Week 4 · Design, advanced DP and math (days 22-28) · 42 problems, 24 original Google questions" {
+  grid-rows: 2
+  grid-columns: 4
+  style: {fill: "#fce8e6"; stroke: "#5f6368"}
+  p21: "DP III: Advanced  ·  5" {class: step}
+  p22: "Design & OOP  ·  19" {class: step}
+  p23: "Math, Geometry & Game Theory  ·  11" {class: step}
+  p24: "Bit Manipulation  ·  1" {class: step}
+  p25: "Advanced DS & String Algorithms  ·  6" {class: step}
+}
+final: "Days 29-30\nfinal mock loops\n(mixed patterns)" {class: done}
+w1 -> w2: "harder"
+w2 -> w3: "harder"
+w3 -> w4: "harder"
+w4 -> final

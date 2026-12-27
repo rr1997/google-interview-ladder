@@ -1,0 +1,18 @@
+shape: sequence_diagram
+you: "You"
+chrome: "Chrome tab"
+server: "Room server"
+copilot: "Copilot helper\n(Claude Opus)"
+voice: "Kokoro voice"
+
+you -> chrome: "\"How does Redis work?\""
+chrome -> server: "POST /api/turn"
+server -> copilot: "your turn (agent.py)"
+copilot -> copilot: "writes the reply\n+ a diagram"
+copilot -> server: "say \"...\" --board b.d2"
+server -> chrome: "reply + diagram (SVG)"
+chrome -> server: "POST /api/tts"
+server -> voice: "phonemes"
+voice -> server: "audio"
+server -> chrome: "audio, sentence by sentence"
+chrome -> you: "you hear it; the board updates"

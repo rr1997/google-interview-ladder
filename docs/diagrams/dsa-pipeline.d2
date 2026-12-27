@@ -1,0 +1,23 @@
+...@_style
+direction: down
+
+tags: "LeetCode company tags\nGoogle: all time, 6 months,\n3 months, 30 days" {class: data}
+ratings: "zerotrac ratings\n(difficulty numbers)" {class: data}
+patterns: "Pattern lists\n(NeetCode, LC patterns)" {class: data}
+posts: "3,659 Google interview\nposts (LeetCode Discuss)" {class: data}
+model: "model.py\n26 patterns · rating · Google frequency" {class: step}
+discuss: "discuss_prep.py + AI extraction\n+ discuss_merge.py\nquestions asked, by pattern" {class: step}
+render: "render.py" {class: step}
+month: "month_plan.py\n168 problems in 30 days\n78 are original Google questions" {class: step}
+ladder: "Google_L4_L5_LeetCode_Ladder.pdf\neasy -> hard per pattern" {class: file}
+sheet: "Google_30_Day_Interview_Sheet.pdf" {class: file}
+daily: "daily.py\n1 hidden question per day\nfor the mock interview" {class: ai}
+
+tags -> model
+ratings -> model
+patterns -> model
+posts -> discuss
+model -> render -> ladder
+model -> month
+discuss -> month -> sheet
+month -> daily: "day N patterns"

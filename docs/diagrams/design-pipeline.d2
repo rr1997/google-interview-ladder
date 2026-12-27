@@ -1,0 +1,17 @@
+...@_style
+direction: down
+
+lc: "LeetCode Discuss\n(GraphQL, no login)" {class: data}
+c1: "collect.py\n24 companies · 6 months\n1,154 posts" {class: step}
+c2: "collect_ml.py\nML / AI roles · 12 months\n134 posts" {class: step}
+prep: "prep.py\n344 posts with design content -> batches" {class: step}
+ai: "AI extraction\n13 sub-agents read every post" {class: ai}
+merge: "merge.py\n448 questions · 191 topics\ncompany, level, follow-ups" {class: step}
+ladder: "ladder.py\n30 days: HLD 12 · LLD 9 · GenAI 5 · MLSD 4" {class: step}
+pdf: "System_Design_AI_Ladder.pdf" {class: file}
+mods: "problems/sd_*.py\n2-hour sessions built\nfrom the real follow-ups" {class: done}
+
+lc -> c1 -> prep
+lc -> c2 -> prep
+prep -> ai -> merge -> ladder -> pdf
+ladder -> mods

@@ -1,0 +1,29 @@
+...@_style
+direction: down
+grid-columns: 3
+grid-gap: 40
+
+coding: "Coding mock · about 60 min" {
+  a: "You say:\n\"start google interview\"" {class: say}
+  b: "daily.py start dsa\nnext day + a hidden real\nGoogle question" {class: step}
+  c: "Copilot interviewer joins\n(Claude Opus)" {class: ai}
+  d: "45-min voice interview\nyou code in C++\nin the shared doc" {class: step}
+  e: "Hidden C++ tests\n+ Google-style verdict" {class: done}
+  f: "daily.py done dsa" {class: step}
+  a -> b -> c -> d -> e -> f
+}
+design: "Design session · 2 hours" {
+  a: "You say:\n\"start system design interview\"" {class: say}
+  b: "daily.py start design\nnext topic (continues if\nlast time was cut short)" {class: step}
+  c: "Copilot mentor joins\n(Claude Opus)" {class: ai}
+  d: "scenario -> your idea ->\ndiagram -> real answer -> check" {class: step}
+  e: "Study notes\n+ every diagram" {class: done}
+  f: "daily.py done design" {class: step}
+  a -> b -> c -> d -> e -> f
+}
+practice: "Practice · about 2 hours" {
+  a: "Sheet day N of\nGoogle_30_Day_Interview_Sheet.pdf" {class: file}
+  b: "Solve under a timer,\ntalk out loud" {class: step}
+  c: "Tick it off in the\nprogress log" {class: done}
+  a -> b -> c
+}

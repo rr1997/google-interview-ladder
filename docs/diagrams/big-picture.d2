@@ -1,0 +1,33 @@
+...@_style
+direction: down
+
+tags: "1 · LeetCode company tags\nGoogle problems + ratings" {class: data}
+google: "1 · LeetCode Discuss\n3,659 Google interview posts" {class: data}
+bigtech: "1 · LeetCode Discuss\n1,288 big-tech + AI posts" {class: data}
+dsa: "2 · dsa_ladder/\n25 patterns, easy -> hard" {class: step}
+design: "2 · sysdesign/\n448 real design questions" {class: step}
+ladder: "Google L4/L5\nLeetCode ladder (PDF)" {class: file}
+month: "30-day coding\nsheet (PDF)" {class: file}
+sd: "System design\n+ AI ladder (PDF)" {class: file}
+daily: "3 · daily.py\nyour 30-day plan + progress" {class: step}
+plan: "30-day interview\nplan (PDF)" {class: file}
+you: "You" {class: me}
+room: "4 · Interview room\nvoice · shared doc · live board" {class: step}
+copilot: "Copilot helper\nClaude Opus" {class: ai}
+result: "5 · Verdict + hidden C++ tests\nor study notes + diagrams" {class: done}
+
+tags -> dsa
+google -> dsa
+bigtech -> design
+dsa -> ladder
+dsa -> month
+design -> sd
+dsa -> daily: "coding day N"
+design -> daily: "design day N"
+daily -> plan
+you -> daily: "\"start google interview\""
+daily -> room: "opens the\nnext session"
+you <-> room: "talk + code"
+copilot <-> room: "replies +\ndiagrams"
+room -> result
+result -> daily: "day done" {style.stroke-dash: 3}

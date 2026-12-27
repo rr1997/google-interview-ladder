@@ -1,0 +1,71 @@
+# layout: dagre
+direction: down
+classes: {
+  hld: {style: {fill: "#e8f0fe"; stroke: "#0b57d0"; border-radius: 6}}
+  lld: {style: {fill: "#e6f4ea"; stroke: "#137333"; border-radius: 6}}
+  genai: {style: {fill: "#f3e8fd"; stroke: "#8e24aa"; border-radius: 6}}
+  mlsd: {style: {fill: "#fef7e0"; stroke: "#b06000"; border-radius: 6}}
+}
+
+legend: "Tracks" {
+  grid-columns: 4
+  hld: "HLD · High-level design" {class: hld}
+  lld: "LLD · Low-level design + patterns" {class: lld}
+  genai: "GenAI · GenAI / LLM systems" {class: genai}
+  mlsd: "MLSD · ML system design" {class: mlsd}
+}
+g1: "Week 1 · Learn (days 1-7)" {
+  grid-rows: 2
+  grid-columns: 4
+  d1: "1 · Rate limiter\nasked 10x" {class: hld}
+  d2: "2 · LRU/LFU cache (LLD)\nasked 11x" {class: lld}
+  d3: "3 · AI agent with tools\nasked 5x" {class: genai}
+  d4: "4 · Recommendation system\nasked 6x" {class: mlsd}
+  d5: "5 · Notification system\nasked 9x" {class: hld}
+  d6: "6 · Rate limiter (LLD)\nasked 11x" {class: lld}
+  d7: "7 · Ticket booking (BookMyShow)\nasked 6x" {class: hld}
+}
+g2: "Week 2 · Guided (days 8-14)" {
+  grid-rows: 2
+  grid-columns: 4
+  d8: "8 · RAG document chatbot\nasked 5x" {class: genai}
+  d9: "9 · Notification service (LLD)\nasked 10x" {class: lld}
+  d10: "10 · Video streaming (YouTube/Netflix)\nasked 5x" {class: hld}
+  d11: "11 · Search ranking\nasked 2x" {class: mlsd}
+  d12: "12 · Calendar and meeting scheduler\nasked 4x" {class: hld}
+  d13: "13 · Task scheduler (LLD)\nasked 9x" {class: lld}
+  d14: "14 · LLM evaluation system\nasked 3x" {class: genai}
+}
+g3: "Week 3 · Lead (days 15-21)" {
+  grid-rows: 2
+  grid-columns: 4
+  d15: "15 · Distributed job scheduler\nasked 4x" {class: hld}
+  d16: "16 · Parking lot\nasked 5x" {class: lld}
+  d17: "17 · URL shortener\nasked 3x" {class: hld}
+  d18: "18 · Feed ranking\nasked 1x" {class: mlsd}
+  d19: "19 · Pub-sub system (LLD)\nasked 5x" {class: lld}
+  d20: "20 · Metrics and logging system\nasked 2x" {class: hld}
+  d21: "21 · ChatGPT-style chat app\nasked 2x" {class: genai}
+}
+g4: "Week 4 · Mock (days 22-28)" {
+  grid-rows: 2
+  grid-columns: 4
+  d22: "22 · File storage and sync (Dropbox)\nasked 2x" {class: hld}
+  d23: "23 · Logging framework\nasked 5x" {class: lld}
+  d24: "24 · E-commerce platform (Amazon)\nasked 2x" {class: hld}
+  d25: "25 · Content embedding platform\nasked 1x" {class: mlsd}
+  d26: "26 · Splitwise\nasked 4x" {class: lld}
+  d27: "27 · LLM serving at scale\nasked 1x" {class: genai}
+  d28: "28 · Web crawler\nasked 2x" {class: hld}
+}
+g5: "Final · Mock (days 29-30)" {
+  grid-rows: 1
+  grid-columns: 4
+  d29: "29 · Food ordering (LLD)\nasked 4x" {class: lld}
+  d30: "30 · Search autocomplete\nasked 2x" {class: hld}
+}
+legend -> g1: {style.opacity: 0}
+g1 -> g2
+g2 -> g3
+g3 -> g4
+g4 -> g5
