@@ -1,0 +1,978 @@
+<!doctype html><html><head><meta charset="utf-8"><title>System Design and AI Ladder</title><style>
+      body { font: 11px/1.4 -apple-system, Helvetica, Arial, sans-serif; color: #1d1d1f; margin: 28px; }
+      h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 22px 0 8px; page-break-after: avoid; }
+      .muted { color: #6e6e73; } .sm { font-size: 10px; margin-top: 2px; } .c { text-align: center; }
+      table { border-collapse: collapse; width: 100%; } th, td { border-bottom: 1px solid #e5e5ea; padding: 5px 6px; vertical-align: top; }
+      th { text-align: left; background: #f5f5f7; font-size: 10px; } tr { page-break-inside: avoid; }
+      .tag { font-size: 9px; padding: 1px 5px; border-radius: 4px; color: #fff; }
+      .HLD { background: #0a84ff; } .LLD { background: #30a14e; } .MLSD { background: #bf5af2; } .GenAI { background: #ff9f0a; }
+      a { color: #0a66c2; text-decoration: none; } .box { background: #f5f5f7; padding: 10px 12px; border-radius: 8px; }
+    </style></head><body>
+    <h1>System design and AI interview ladder</h1>
+    <div class="muted">Real questions from 321 LeetCode Discuss interview reports at the 24 target companies,
+      2026-06-03 to 2026-12-02, plus 134 ML/AI-role reports from any company over the last 12 months
+      (used only for the ML system design and GenAI tracks, which the 6-month set barely covered) ·
+      448 design/AI questions · 191 topics</div>
+    <p class="box">Companies (posts): Amazon 129, Google 53, Salesforce 28, Microsoft 27, Adobe 15, Uber 13, Flipkart 12, Apple 12, LinkedIn 11, Atlassian 9, Zomato 9, Walmart 9, PhonePe 8, Rippling 7, Meta 5, Razorpay 5, Swiggy 4, Stripe 3, Databricks 2, CRED 2, Netflix 1, Airbnb 1, Anthropic 1.<br>
+      Each day is one 2-hour voice learning session in the interview room: a mentor and you build the design together,
+      step by step, then you get study notes. Ladders go from basic to advanced inside each track; the plan interleaves
+      tracks (HLD 12, LLD 9, MLSD 4, GenAI 5 sessions).</p>
+    <h2>30-day plan (one session a day, starting Fri 04 Dec 2026)</h2>
+    <table><thead><tr><th>Day</th><th>Session: topic, where it was asked, what interviewers probed</th><th>Done</th></tr></thead>
+    <tbody><tr><td class="c">1<br><span class="muted">Fri 04 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a rate limiter</b> <span class="muted">· E</span>
+          <div class="muted">Asked 10x: Amazon (3), Walmart (2), Teradata, Atlassian, Oracle, Flipkart +1 more</div>
+          <div class="sm"><b>Interviewers probed:</b> rate limiter placement; config storage; rate limiting algorithms; trade-offs; fixed window; sliding window; token bucket</div>
+          <div class="sm"><b>Real follow-ups:</b> Where will you place the rate limiter? | Where will the config files be stored? | What if you want to avoid the network latency of calling a Redis cluster?</div>
+          <div class="sm"><b>As asked:</b> Teradata HLD round for a Senior Cloud Engineer role: design a rate limiter and answer the interviewer&#x27;s follow-ups. <span class="muted">(Teradata, 2026-11-19)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">2<br><span class="muted">Sat 05 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design an LRU/LFU cache (LLD)</b> <span class="muted">· E</span>
+          <div class="muted">Asked 11x: Amazon (5), Microsoft (2), LotusFlare, Salesforce, LinkedIn, Adobe</div>
+          <div class="sm"><b>Interviewers probed:</b> lru eviction; dependency tracking; topological sort; strategy pattern; evictor interface; lru and lfu eviction; class and interface design</div>
+          <div class="sm"><b>Real follow-ups:</b> How would you support a TTL on entries? | Extend the design to an LFU cache | Must a moved node be deleted and recreated, or can it be repositioned?</div>
+          <div class="sm"><b>As asked:</b> Turn the LRU cache problem into an object-oriented design: interfaces plus an Evictor with LRU and LFU implementations via the strategy pattern, in 30 minutes. <span class="muted">(Amazon, 2026-11-24)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">3<br><span class="muted">Sun 06 Dec</span></td>
+          <td><span class="tag GenAI">GenAI</span> <b>Design an AI agent with tools</b> <span class="muted">· M</span>
+          <div class="muted">Asked 5x: Atlassian, Google, Hallmark Global Technologies, Solytics Partners, Tekion</div>
+          <div class="sm"><b>Interviewers probed:</b> multi-source enterprise retrieval; agentic reasoning over retrieved context; reliable, useful answers; blocker and dependency detection; production genai use cases; agentic workflow design; google ads automation</div>
+          <div class="sm"><b>Real follow-ups:</b> What agents would you create, and how many? | How would you orchestrate the agents? | What would the overall architecture look like?</div>
+          <div class="sm"><b>As asked:</b> Design a LangGraph multi-agent healthcare management system covering appointments, prescriptions, billing, patient records and insurance eligibility verification. <span class="muted">(Hallmark Global Technologies, 2026-11-23)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">4<br><span class="muted">Mon 07 Dec</span></td>
+          <td><span class="tag MLSD">MLSD</span> <b>Design a recommendation system</b> <span class="muted">· M</span>
+          <div class="muted">Asked 6x: LinkedIn (2), eBay, Amazon, Atlassian, Meta</div>
+          <div class="sm"><b>Interviewers probed:</b> co-purchase associations from order history; order events to aggregation pipeline; precomputed recommendation store; caching; scalable storage (nosql/elasticsearch); clarifying requirements before fr/nfr; depth on each component via side questions</div>
+          
+          <div class="sm"><b>As asked:</b> In the managerial round, explain how you would improve eBay&#x27;s recommendation system. <span class="muted">(eBay, 2026-06-10)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">5<br><span class="muted">Tue 08 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a notification system</b> <span class="muted">· M</span>
+          <div class="muted">Asked 9x: Salesforce (3), Zomato (2), Microsoft, Razorpay, Amazon, Oracle</div>
+          <div class="sm"><b>Interviewers probed:</b> scalability; duplicate prevention; priority levels; templates; user preferences; do-not-disturb; resilience</div>
+          <div class="sm"><b>Real follow-ups:</b> Why MySQL vs PostgreSQL for this design? | What happens if a poison message enters the stream, and how do you debug and fix it? | Where would you add a circuit breaker?</div>
+          <div class="sm"><b>As asked:</b> Salesforce onsite R2: design a notification service with high/low priority, templates, user preferences and do-not-disturb, plus an in-depth Kafka discussion. <span class="muted">(Salesforce, 2026-08-23)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">6<br><span class="muted">Wed 09 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design a rate limiter (LLD)</b> <span class="muted">· E</span>
+          <div class="muted">Asked 11x: Amazon (3), LotusFlare, Atlassian, Uber, PhonePe, Adobe +3 more</div>
+          <div class="sm"><b>Interviewers probed:</b> sliding window; token bucket; fixed window; running code; test cases; object-oriented code; single-client rate limiting</div>
+          <div class="sm"><b>Real follow-ups:</b> How would you rate-limit multiple clients? | What happens when concurrent requests arrive at the same instant? | How do you rate limit across multiple application instances?</div>
+          <div class="sm"><b>As asked:</b> LotusFlare onsite: implement a rate limiter with running test cases, followed by an in-depth resume discussion. <span class="muted">(LotusFlare, 2026-11-14)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">7<br><span class="muted">Thu 10 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design ticket booking (BookMyShow)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 6x: Amazon (4), Apple, Zomato</div>
+          <div class="sm"><b>Interviewers probed:</b> functional and non-functional requirements; services and responsibilities; apis and data models; database choice; concurrent bookings with limited seats; caching; scaling for traffic spikes</div>
+          <div class="sm"><b>Real follow-ups:</b> How does the architecture handle sudden traffic spikes? | How would you improve booking UX for a high-traffic popular event? | How does the system handle two customers selecting the same seat at the same time?</div>
+          <div class="sm"><b>As asked:</b> Design an event management system with ticket booking that handles concurrent bookings for limited seats and sudden traffic spikes. <span class="muted">(Amazon, 2026-11-25)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">8<br><span class="muted">Fri 11 Dec</span></td>
+          <td><span class="tag GenAI">GenAI</span> <b>Design a RAG document chatbot</b> <span class="muted">· M</span>
+          <div class="muted">Asked 5x: Teradata (2), Adobe, Hallmark Global Technologies, Nike</div>
+          <div class="sm"><b>Interviewers probed:</b> company document knowledge base; retrieval-augmented generation; chunking strategy; embedding model and vector db; cross-encoder re-ranking; multi-tenant namespace isolation; hallucination mitigation</div>
+          <div class="sm"><b>Real follow-ups:</b> Which tools and technologies would you choose, and why?</div>
+          <div class="sm"><b>As asked:</b> Act as architect and design an end-to-end RAG system over one million documents of about 50 MB each, justifying every tool and technology choice. <span class="muted">(Hallmark Global Technologies, 2026-11-23)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">9<br><span class="muted">Sat 12 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design a notification service (LLD)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 10x: Amazon (5), Salesforce, Project44, Microsoft, PhonePe, Adobe</div>
+          <div class="sm"><b>Interviewers probed:</b> extensibility; factory pattern; strategy pattern; singleton pattern; key classes, fields and methods; news ingestion; user preferences</div>
+          <div class="sm"><b>Real follow-ups:</b> If a user changes preferences, which services or components are affected? | How would you support new notification types in future? | How would you add more delivery channels?</div>
+          <div class="sm"><b>As asked:</b> Design classes for a news alert and subscription system covering news ingestion, user preferences, matching news to preferences and notification delivery. <span class="muted">(Salesforce, 2026-11-19)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">10<br><span class="muted">Sun 13 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design video streaming (YouTube/Netflix)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 5x: Amazon (5)</div>
+          <div class="sm"><b>Interviewers probed:</b> s3 presigned urls; blob storage; video post-processing; multiple video qualities; manifest files; elasticsearch search; chunked uploads</div>
+          <div class="sm"><b>Real follow-ups:</b> How would you scale it?</div>
+          <div class="sm"><b>As asked:</b> Design a TikTok-like short-video watching platform. <span class="muted">(Amazon, 2026-12-02)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">11<br><span class="muted">Mon 14 Dec</span></td>
+          <td><span class="tag MLSD">MLSD</span> <b>Design search ranking</b> <span class="muted">· M</span>
+          <div class="muted">Asked 2x: eBay, Microsoft</div>
+          <div class="sm"><b>Interviewers probed:</b> ingestion and indexing; inverted index plus geo index; semantic matching; hybrid retrieval (bm25 + embeddings); ranking; personalization signals</div>
+          
+          <div class="sm"><b>As asked:</b> Director-round discussion on designing search and ranking for eBay&#x27;s marketplace. <span class="muted">(eBay, 2026-06-10)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">12<br><span class="muted">Tue 15 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a calendar and meeting scheduler</b> <span class="muted">· M</span>
+          <div class="muted">Asked 4x: LinkedIn (2), Uber, Zomato</div>
+          <div class="sm"><b>Interviewers probed:</b> architecture; scalability; ap vs cp trade-off; exactly-once vs at-least-once delivery; email invitations; free/busy lookup; justifying each design decision</div>
+          <div class="sm"><b>Real follow-ups:</b> What if a user can create events under multiple calendars (work, personal)?</div>
+          <div class="sm"><b>As asked:</b> Design a calendaring website where users register, create events, invite others by email and see free/busy information of registered invitees. <span class="muted">(LinkedIn, 2026-11-19)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">13<br><span class="muted">Wed 16 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design a task scheduler (LLD)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 9x: Amazon (3), Microsoft (2), Rippling, Salesforce, Razorpay, Walmart</div>
+          <div class="sm"><b>Interviewers probed:</b> priority-based execution; data structure choice; time complexity optimization; equal-priority tie-breaking; scaling to millions of tasks; delay-based triggering instead of polling; priority-based scheduling</div>
+          <div class="sm"><b>Real follow-ups:</b> How do you handle tasks with equal priority? | Can you optimize the time complexity? | How would this work for millions of tasks?</div>
+          <div class="sm"><b>As asked:</b> Design an in-memory task scheduler supporting task insertion, deletion and priority-based execution, scaling to millions of tasks. <span class="muted">(Rippling, 2026-10-29)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">14<br><span class="muted">Thu 17 Dec</span></td>
+          <td><span class="tag GenAI">GenAI</span> <b>Design an LLM evaluation system</b> <span class="muted">· M</span>
+          <div class="muted">Asked 3x: Quantum Capital AI Labs (2), Tekion</div>
+          <div class="sm"><b>Interviewers probed:</b> testing strategy for ai products; functional and non-functional testing; quality and reliability validation; usability; rag testing; llm validation points; ai testing challenges</div>
+          
+          <div class="sm"><b>As asked:</b> Build an evaluation (eval) pipeline to measure the quality of a RAG system. <span class="muted">(Tekion, 2026-09-27)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">15<br><span class="muted">Fri 18 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a distributed job scheduler</b> <span class="muted">· M</span>
+          <div class="muted">Asked 4x: Amazon (2), Oracle, PhonePe</div>
+          <div class="sm"><b>Interviewers probed:</b> scalability; data schema and tables; mongodb vs dynamodb; queue vs in-memory scheduling; kafka integration; error handling; defending choices under pushback</div>
+          <div class="sm"><b>Real follow-ups:</b> Why MongoDB vs DynamoDB? | Queue-based system or in-memory system? | How do you handle errors in the Kafka integration?</div>
+          <div class="sm"><b>As asked:</b> Design a scalable job scheduler for one-time and periodic jobs, covering schema, database choice, queueing and Kafka error handling. <span class="muted">(Amazon, 2026-10-22)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">16<br><span class="muted">Sat 19 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design a parking lot</b> <span class="muted">· E</span>
+          <div class="muted">Asked 5x: Amazon (2), Walmart, PhonePe, Uber</div>
+          <div class="sm"><b>Interviewers probed:</b> optimal spot allocation by vehicle size; availability tracking; data structure choice; ticket and receipt generation; extensibility for new features; peak vs off-peak pricing (missed by candidate); slot allocation strategy</div>
+          <div class="sm"><b>Real follow-ups:</b> Add new functionality to the basic design | Two cars arrive at once with one compact slot left: what happens? | Where exactly would you add synchronized?</div>
+          <div class="sm"><b>As asked:</b> Design a parking lot that returns the optimal spot for vehicles of different sizes while tracking spot availability. <span class="muted">(Amazon, 2026-10-12)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">17<br><span class="muted">Sun 20 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a URL shortener</b> <span class="muted">· M</span>
+          <div class="muted">Asked 3x: Uber (2), Adobe</div>
+          <div class="sm"><b>Interviewers probed:</b> collision handling; url expiration; shorten and redirect apis; unique code generation; database selection; caching for heavy reads; sharding</div>
+          
+          <div class="sm"><b>As asked:</b> Design a URL shortener at a high level in the last 15 minutes of the hiring manager round. <span class="muted">(Adobe, 2026-08-26)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">18<br><span class="muted">Mon 21 Dec</span></td>
+          <td><span class="tag MLSD">MLSD</span> <b>Design feed ranking</b> <span class="muted">· H</span>
+          <div class="muted">Asked 1x: LinkedIn</div>
+          <div class="sm"><b>Interviewers probed:</b> ranking vs retrieval model choice; dlrm / wide &amp; deep for ranking; two-tower suits retrieval, not ranking; multi-task heads (like, comment, share); multi-label sigmoid vs softmax loss; no pre-existing embeddings</div>
+          
+          <div class="sm"><b>As asked:</b> Design a second-pass ranker for LinkedIn&#x27;s feed serving billions of users, with no pre-existing embeddings available. <span class="muted">(LinkedIn, 2025-12-18)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">19<br><span class="muted">Tue 22 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design a pub-sub system (LLD)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 5x: Amazon (2), Tekion, Adobe, Uber</div>
+          <div class="sm"><b>Interviewers probed:</b> event-type based routing; subscribe/unsubscribe; react context api; eventbus subscribe/unsubscribe/emit; pub/sub pattern; context api as dependency injection; redux as pub/sub internally</div>
+          <div class="sm"><b>Real follow-ups:</b> Extend it to work across multiple monorepos | How does pub/sub differ from the observable pattern?</div>
+          <div class="sm"><b>As asked:</b> Tekion LLD round: design a pub/sub system. <span class="muted">(Tekion, 2026-09-24)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">20<br><span class="muted">Wed 23 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a metrics and logging system</b> <span class="muted">· M</span>
+          <div class="muted">Asked 2x: LinkedIn, Apple</div>
+          <div class="sm"><b>Interviewers probed:</b> -</div>
+          
+          <div class="sm"><b>As asked:</b> Design a metrics monitoring system, asked in the hiring manager round after a project deep-dive. <span class="muted">(LinkedIn, 2026-11-19)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">21<br><span class="muted">Thu 24 Dec</span></td>
+          <td><span class="tag GenAI">GenAI</span> <b>Design a ChatGPT-style chat app</b> <span class="muted">· H</span>
+          <div class="muted">Asked 2x: Uber, Tekion</div>
+          <div class="sm"><b>Interviewers probed:</b> new chat sessions; resuming previous chats; conversation history; token-by-token streaming; multi-tenant data isolation; conversation persistence; search across chat history</div>
+          
+          <div class="sm"><b>As asked:</b> Design a multi-tenant ChatGPT-style platform where AI responses stream token by token, conversations persist, users can edit messages and search their chat history. <span class="muted">(Tekion, 2026-09-27)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">22<br><span class="muted">Fri 25 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design file storage and sync (Dropbox)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 2x: Amazon, Walmart</div>
+          <div class="sm"><b>Interviewers probed:</b> -</div>
+          
+          <div class="sm"><b>As asked:</b> Amazon OpenSearch team HLD round: design a file storage system like Google Drive. <span class="muted">(Amazon, 2026-11-19)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">23<br><span class="muted">Sat 26 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design a logging framework</b> <span class="muted">· M</span>
+          <div class="muted">Asked 5x: Amazon (3), PhonePe, Razorpay</div>
+          <div class="sm"><b>Interviewers probed:</b> class structure; in-memory log buffering; flushing to flash; fixed 96 kb capacity; multiple producer modules; class structure and responsibilities; design decisions</div>
+          <div class="sm"><b>Real follow-ups:</b> Incorporate the interviewer&#x27;s suggested improvements into the code</div>
+          <div class="sm"><b>As asked:</b> Design an in-memory logging system that collects logs from multiple modules and flushes them to a 96 KB flash partition. <span class="muted">(Amazon, 2026-10-11)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">24<br><span class="muted">Sun 27 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design an e-commerce platform (Amazon)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 2x: Walmart, Microsoft</div>
+          <div class="sm"><b>Interviewers probed:</b> shopping cart; overall architecture; api design; data storage; product search; inventory system integration; checkout flow</div>
+          
+          <div class="sm"><b>As asked:</b> Walmart SSE HLD round: design an e-commerce shopping cart system. <span class="muted">(Walmart, 2026-09-24)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">25<br><span class="muted">Mon 28 Dec</span></td>
+          <td><span class="tag MLSD">MLSD</span> <b>Design a content embedding platform</b> <span class="muted">· H</span>
+          <div class="muted">Asked 1x: Meta</div>
+          <div class="sm"><b>Interviewers probed:</b> general-purpose content embeddings; reuse across classification, recommendation and search</div>
+          
+          <div class="sm"><b>As asked:</b> Design an ML platform that generates general-purpose content embeddings for downstream classification, recommendation and search tasks. <span class="muted">(Meta, 2025-12-14)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">26<br><span class="muted">Tue 29 Dec</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design Splitwise</b> <span class="muted">· M</span>
+          <div class="muted">Asked 4x: Swiggy, Rippling, Salesforce, Walmart</div>
+          <div class="sm"><b>Interviewers probed:</b> split types; working code; edge cases; classes and relationships; balance tracking; solid principles; design patterns</div>
+          <div class="sm"><b>Real follow-ups:</b> How would you simplify debts between users? | How would you make the design extensible for new split types?</div>
+          <div class="sm"><b>As asked:</b> Design Splitwise in an LLD round, ending with full working code the interviewer checked for edge cases. <span class="muted">(Swiggy, 2026-11-07)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">27<br><span class="muted">Wed 30 Dec</span></td>
+          <td><span class="tag GenAI">GenAI</span> <b>Design LLM serving at scale</b> <span class="muted">· H</span>
+          <div class="muted">Asked 1x: Amazon</div>
+          <div class="sm"><b>Interviewers probed:</b> requirement gathering; trade-offs</div>
+          
+          <div class="sm"><b>As asked:</b> Design ChatGPT with no explicit requirements given, driving requirement gathering and explaining trade-offs. <span class="muted">(Amazon, 2026-09-16)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">28<br><span class="muted">Thu 31 Dec</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design a web crawler</b> <span class="muted">· M</span>
+          <div class="muted">Asked 2x: Microsoft, Amazon</div>
+          <div class="sm"><b>Interviewers probed:</b> inverted indexing</div>
+          
+          <div class="sm"><b>As asked:</b> Microsoft Azure AA round with a second team (30 minutes): design a web crawler and discuss inverted indexing. <span class="muted">(Microsoft, 2026-08-23)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">29<br><span class="muted">Fri 01 Jan</span></td>
+          <td><span class="tag LLD">LLD</span> <b>Design food ordering (LLD)</b> <span class="muted">· M</span>
+          <div class="muted">Asked 4x: Flipkart (2), Amazon, Zomato</div>
+          <div class="sm"><b>Interviewers probed:</b> entity relationships; api and database design; order state transitions; concurrency and thread safety; idempotency; observer pattern scenarios; strategy, factory and state patterns</div>
+          <div class="sm"><b>Real follow-ups:</b> Cross-questions on the observer pattern across many scenarios | WebSocket vs webhook vs SSE: when would you choose each? | Why these entities and class hierarchy, and where would you use interfaces?</div>
+          <div class="sm"><b>As asked:</b> Low-level design of a pizza ordering system, asked in the phone screen for an L5 front-end developer role. <span class="muted">(Amazon, 2026-12-02)</span></div>
+          </td><td class="c">&#9744;</td></tr><tr><td class="c">30<br><span class="muted">Sat 02 Jan</span></td>
+          <td><span class="tag HLD">HLD</span> <b>Design search autocomplete</b> <span class="muted">· M</span>
+          <div class="muted">Asked 2x: Oracle, Adobe</div>
+          <div class="sm"><b>Interviewers probed:</b> clarifying requirements first; ranking by last-used time; reusing existing search such as elasticsearch; provisioning and deployment in the control plane; trie prefix search; frequency storage; top suggestions</div>
+          <div class="sm"><b>Real follow-ups:</b> How to handle millions of queries? | How to improve the ranking logic? | How to optimize for latency?</div>
+          <div class="sm"><b>As asked:</b> Oracle Health IC4: design the AWS console search bar for finding services, ranked by last use, with emphasis on provisioning and deploying it in the control plane. <span class="muted">(Oracle, 2026-07-29)</span></div>
+          </td><td class="c">&#9744;</td></tr></tbody></table>
+    <h2>High-level design <span class="muted">(70 topics, 125 questions)</span></h2>
+          <table class="lad"><thead><tr><th>#</th><th>Topic · what interviewers probed · as asked</th><th>Asked</th>
+          <th>Companies</th><th>Latest</th><th>Posts</th></tr></thead><tbody><tr><td class="c">1</td><td><b>Design a rate limiter</b> <span class="muted">· E</span>
+            <div class="sm">rate limiter placement; config storage; rate limiting algorithms; trade-offs; fixed window; sliding window; token bucket; distributed rate limiting</div>
+            <div class="sm muted">Teradata HLD round for a Senior Cloud Engineer role: design a rate limiter and answer the interviewer&#x27;s follow-ups.</div></td>
+            <td class="c">10</td><td class="sm">Amazon (3), Walmart (2), Teradata, Atlassian, Oracle +2 more</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8519174">8519174</a> <a href="https://leetcode.com/discuss/post/8537336">8537336</a> <a href="https://leetcode.com/discuss/post/8585621">8585621</a> <a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">2</td><td><b>Design a notification system</b> <span class="muted">· M</span>
+            <div class="sm">scalability; duplicate prevention; priority levels; templates; user preferences; do-not-disturb; resilience; availability</div>
+            <div class="sm muted">Salesforce onsite R2: design a notification service with high/low priority, templates, user preferences and do-not-disturb, plus an in-depth Kafka discussion.</div></td>
+            <td class="c">9</td><td class="sm">Salesforce (3), Zomato (2), Microsoft, Razorpay, Amazon +1 more</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a> <a href="https://leetcode.com/discuss/post/8457154">8457154</a> <a href="https://leetcode.com/discuss/post/8467184">8467184</a> <a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">3</td><td><b>Design ticket booking (BookMyShow)</b> <span class="muted">· M</span>
+            <div class="sm">functional and non-functional requirements; services and responsibilities; apis and data models; database choice; concurrent bookings with limited seats; caching; scaling for traffic spikes; bottlenecks and trade-offs</div>
+            <div class="sm muted">Design an event management system with ticket booking that handles concurrent bookings for limited seats and sudden traffic spikes.</div></td>
+            <td class="c">6</td><td class="sm">Amazon (4), Apple, Zomato</td><td class="c sm">2026-11-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8504935">8504935</a> <a href="https://leetcode.com/discuss/post/8600739">8600739</a> <a href="https://leetcode.com/discuss/post/8601845">8601845</a> <a href="https://leetcode.com/discuss/post/8624146">8624146</a></td></tr><tr><td class="c">4</td><td><b>Design video streaming (YouTube/Netflix)</b> <span class="muted">· M</span>
+            <div class="sm">s3 presigned urls; blob storage; video post-processing; multiple video qualities; manifest files; elasticsearch search; chunked uploads; cdn delivery</div>
+            <div class="sm muted">Design a TikTok-like short-video watching platform.</div></td>
+            <td class="c">5</td><td class="sm">Amazon (5)</td><td class="c sm">2026-12-02</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8438344">8438344</a> <a href="https://leetcode.com/discuss/post/8468910">8468910</a> <a href="https://leetcode.com/discuss/post/8479719">8479719</a> <a href="https://leetcode.com/discuss/post/8631352">8631352</a></td></tr><tr><td class="c">5</td><td><b>Design a calendar and meeting scheduler</b> <span class="muted">· M</span>
+            <div class="sm">architecture; scalability; ap vs cp trade-off; exactly-once vs at-least-once delivery; email invitations; free/busy lookup; justifying each design decision; components</div>
+            <div class="sm muted">Design a calendaring website where users register, create events, invite others by email and see free/busy information of registered invitees.</div></td>
+            <td class="c">4</td><td class="sm">LinkedIn (2), Uber, Zomato</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8359475">8359475</a> <a href="https://leetcode.com/discuss/post/8454718">8454718</a> <a href="https://leetcode.com/discuss/post/8513597">8513597</a> <a href="https://leetcode.com/discuss/post/8617718">8617718</a></td></tr><tr><td class="c">6</td><td><b>Design a distributed job scheduler</b> <span class="muted">· M</span>
+            <div class="sm">scalability; data schema and tables; mongodb vs dynamodb; queue vs in-memory scheduling; kafka integration; error handling; defending choices under pushback; kahn&#x27;s algorithm for dependencies</div>
+            <div class="sm muted">Design a scalable job scheduler for one-time and periodic jobs, covering schema, database choice, queueing and Kafka error handling.</div></td>
+            <td class="c">4</td><td class="sm">Amazon (2), Oracle, PhonePe</td><td class="c sm">2026-10-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8382058">8382058</a> <a href="https://leetcode.com/discuss/post/8477884">8477884</a> <a href="https://leetcode.com/discuss/post/8554896">8554896</a> <a href="https://leetcode.com/discuss/post/8584198">8584198</a></td></tr><tr><td class="c">7</td><td><b>Design a URL shortener</b> <span class="muted">· M</span>
+            <div class="sm">collision handling; url expiration; shorten and redirect apis; unique code generation; database selection; caching for heavy reads; sharding; fault tolerance</div>
+            <div class="sm muted">Design a URL shortener at a high level in the last 15 minutes of the hiring manager round.</div></td>
+            <td class="c">3</td><td class="sm">Uber (2), Adobe</td><td class="c sm">2026-08-26</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8473417">8473417</a> <a href="https://leetcode.com/discuss/post/8473431">8473431</a> <a href="https://leetcode.com/discuss/post/8483965">8483965</a></td></tr><tr><td class="c">8</td><td><b>Design a metrics and logging system</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design a metrics monitoring system, asked in the hiring manager round after a project deep-dive.</div></td>
+            <td class="c">2</td><td class="sm">LinkedIn, Apple</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8354843">8354843</a> <a href="https://leetcode.com/discuss/post/8617718">8617718</a></td></tr><tr><td class="c">9</td><td><b>Design file storage and sync (Dropbox)</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Amazon OpenSearch team HLD round: design a file storage system like Google Drive.</div></td>
+            <td class="c">2</td><td class="sm">Amazon, Walmart</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a> <a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">10</td><td><b>Design an e-commerce platform (Amazon)</b> <span class="muted">· M</span>
+            <div class="sm">shopping cart; overall architecture; api design; data storage; product search; inventory system integration; checkout flow; scalability</div>
+            <div class="sm muted">Walmart SSE HLD round: design an e-commerce shopping cart system.</div></td>
+            <td class="c">2</td><td class="sm">Walmart, Microsoft</td><td class="c sm">2026-09-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8453723">8453723</a> <a href="https://leetcode.com/discuss/post/8537336">8537336</a></td></tr><tr><td class="c">11</td><td><b>Design a web crawler</b> <span class="muted">· M</span>
+            <div class="sm">inverted indexing</div>
+            <div class="sm muted">Microsoft Azure AA round with a second team (30 minutes): design a web crawler and discuss inverted indexing.</div></td>
+            <td class="c">2</td><td class="sm">Microsoft, Amazon</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8363946">8363946</a> <a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">12</td><td><b>Design search autocomplete</b> <span class="muted">· M</span>
+            <div class="sm">clarifying requirements first; ranking by last-used time; reusing existing search such as elasticsearch; provisioning and deployment in the control plane; trie prefix search; frequency storage; top suggestions; ranking improvements</div>
+            <div class="sm muted">Oracle Health IC4: design the AWS console search bar for finding services, ranked by last use, with emphasis on provisioning and deploying it in the control plane.</div></td>
+            <td class="c">2</td><td class="sm">Oracle, Adobe</td><td class="c sm">2026-07-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8317368">8317368</a> <a href="https://leetcode.com/discuss/post/8428653">8428653</a></td></tr><tr><td class="c">13</td><td><b>Design an artifact repository (JFrog)</b> <span class="muted">· M</span>
+            <div class="sm">scalability; metrics and monitoring; reliability; extensibility; malicious artifact handling; each hld component; artifact upload and fetch</div>
+            <div class="sm muted">Design a JFrog-like artifact repository for adding and fetching artifacts, defending each HLD component on scalability, monitoring, reliability and malicious-artifact handling.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-09-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8464434">8464434</a> <a href="https://leetcode.com/discuss/post/8519174">8519174</a></td></tr><tr><td class="c">14</td><td><b>Design a configuration management service</b> <span class="muted">· M</span>
+            <div class="sm">high-level design; partial implementation; hld plus partial implementation</div>
+            <div class="sm muted">Design a configuration management service, then implement a small component of it.</div></td>
+            <td class="c">2</td><td class="sm">Microsoft (2)</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8426715">8426715</a> <a href="https://leetcode.com/discuss/post/8477383">8477383</a></td></tr><tr><td class="c">15</td><td><b>Design a news feed</b> <span class="muted">· H</span>
+            <div class="sm">capacity estimates (qps, latency, storage); database choice; caching layer; bottlenecks; failure handling; trade-off justification; design choice reasoning; api design</div>
+            <div class="sm muted">Design a notification/feed-style system, starting from QPS, latency and storage estimates, then going deep on database choice and caching.</div></td>
+            <td class="c">3</td><td class="sm">Amazon (2), Meta</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8420230">8420230</a> <a href="https://leetcode.com/discuss/post/8536211">8536211</a> <a href="https://leetcode.com/discuss/post/8617675">8617675</a></td></tr><tr><td class="c">16</td><td><b>Design food delivery (Swiggy/Zomato)</b> <span class="muted">· H</span>
+            <div class="sm">database choices; db schema design; delivery partner and order modelling; sql aggregation query; search; recommendations; api design; scaling</div>
+            <div class="sm muted">Zomato SDE-1 HLD + DB schema round: design the database schema for delivery partners and orders.</div></td>
+            <td class="c">3</td><td class="sm">Amazon (2), Zomato</td><td class="c sm">2026-07-05</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8312943">8312943</a> <a href="https://leetcode.com/discuss/post/8375508">8375508</a> <a href="https://leetcode.com/discuss/post/8377019">8377019</a></td></tr><tr><td class="c">17</td><td><b>Design a price alert system</b> <span class="muted">· H</span>
+            <div class="sm">threshold-based price triggers; user notifications; push vs pull; db design; api design; trade-offs; rolling-window price-change detection; justifying architectural choices</div>
+            <div class="sm muted">Design a stock price alert system that notifies users when a stock&#x27;s price moves up or down beyond their chosen threshold.</div></td>
+            <td class="c">3</td><td class="sm">Uber (3)</td><td class="c sm">2026-10-01</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8423796">8423796</a> <a href="https://leetcode.com/discuss/post/8476675">8476675</a> <a href="https://leetcode.com/discuss/post/8549567">8549567</a></td></tr><tr><td class="c">18</td><td><b>Design ride hailing (Uber)</b> <span class="muted">· H</span>
+            <div class="sm">functional and non-functional requirements; driver matching; maps</div>
+            <div class="sm muted">Design Uber from interviewer-provided requirements, with deep dives into driver matching and maps.</div></td>
+            <td class="c">2</td><td class="sm">Salesforce, Flipkart</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8537336">8537336</a> <a href="https://leetcode.com/discuss/post/8617812">8617812</a></td></tr><tr><td class="c">19</td><td><b>Design a digital wallet and ledger</b> <span class="muted">· H</span>
+            <div class="sm">naive approach and why it fails</div>
+            <div class="sm muted">Project44 HLD round for an SSE/SDE-3 role: design a digital wallet.</div></td>
+            <td class="c">2</td><td class="sm">Project44, PhonePe</td><td class="c sm">2026-09-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8359466">8359466</a> <a href="https://leetcode.com/discuss/post/8537336">8537336</a></td></tr><tr><td class="c">20</td><td><b>Design a payment system</b> <span class="muted">· H</span>
+            <div class="sm">request flow; scalability and reliability; consistency; idempotency; failure handling; retry mechanisms; database choices; monitoring and observability</div>
+            <div class="sm muted">Design a large-scale payment processing platform end to end, from request flow through consistency, idempotency, failure handling and retries.</div></td>
+            <td class="c">2</td><td class="sm">Salesforce, Amazon</td><td class="c sm">2026-08-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8452606">8452606</a> <a href="https://leetcode.com/discuss/post/8475325">8475325</a></td></tr><tr><td class="c">21</td><td><b>Design top-K trending</b> <span class="muted">· H</span>
+            <div class="sm">sliding time window counts; top-k most frequent; least-frequent exceptions; non-functional requirements; justifying design decisions; rolling time windows; top-n aggregation; multiple window sizes</div>
+            <div class="sm muted">Design a system that tracks exceptions thrown by a service and reports the top-K most and least frequent exceptions in a sliding time window.</div></td>
+            <td class="c">2</td><td class="sm">LinkedIn (2)</td><td class="c sm">2026-10-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8475477">8475477</a> <a href="https://leetcode.com/discuss/post/8585409">8585409</a></td></tr><tr><td class="c">22</td><td><b>Design inventory management</b> <span class="muted">· H</span>
+            <div class="sm">race conditions; inventory consistency; concurrent updates; preventing overselling; locking vs transaction approaches; locking vs transactions</div>
+            <div class="sm muted">Design Amazon&#x27;s inventory management system, preventing overselling when two users simultaneously order the last unit of a product.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-09-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8512004">8512004</a> <a href="https://leetcode.com/discuss/post/8519174">8519174</a></td></tr><tr><td class="c">23</td><td><b>Design a collaborative editor (Google Docs)</b> <span class="muted">· H</span>
+            <div class="sm">operational transformation (ot); crdts; class design</div>
+            <div class="sm muted">Walmart HLD round: design Google Docs.</div></td>
+            <td class="c">2</td><td class="sm">Walmart (2)</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a> <a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">24</td><td><b>Design a news aggregator (Google News)</b> <span class="muted">· H</span>
+            <div class="sm">feed generation and ranking; personalization; caching and pagination; crawl scheduling; deduplication; parsing and storage; failure handling; article updates</div>
+            <div class="sm muted">Design a Google News-like aggregator covering both the personalized news feed service and the multi-domain news crawling pipeline.</div></td>
+            <td class="c">2</td><td class="sm">Rippling (2)</td><td class="c sm">2026-06-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8351412">8351412</a> <a href="https://leetcode.com/discuss/post/8367124">8367124</a></td></tr><tr><td class="c">25</td><td><b>Design a recommendation system (HLD)</b> <span class="muted">· H</span>
+            <div class="sm">title search; popularity ranking; multiple ranking signals; asynchronous processing; microservices synchronization; redis cluster caching; message queue partitioning; service decoupling</div>
+            <div class="sm muted">Design a Prime Video recommendation system where users search titles and get inventory results ordered by popularity and other rankings.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-06-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8315883">8315883</a> <a href="https://leetcode.com/discuss/post/8353900">8353900</a></td></tr><tr><td class="c">26</td><td><b>Design real-time game stats</b> <span class="muted">· H</span>
+            <div class="sm">api design; high-volume ingestion; real-time stats computation; redis usage; redis failure handling; key design and indices</div>
+            <div class="sm muted">Design a gaming platform that ingests large volumes of game data, computes statistics and displays live game stats in real time.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8618120">8618120</a></td></tr><tr><td class="c">27</td><td><b>Design vaccine appointment booking (CoWIN)</b> <span class="muted">· H</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design CoWIN, India&#x27;s vaccine appointment booking platform, in the hiring manager round.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8575075">8575075</a></td></tr><tr><td class="c">28</td><td><b>Design a flash sale system</b> <span class="muted">· H</span>
+            <div class="sm">inventory consistency; preventing overselling; preventing underselling; handling traffic spikes</div>
+            <div class="sm muted">Design Flipkart&#x27;s flash sale running about 15 minutes under massive traffic, avoiding both overselling and underselling.</div></td>
+            <td class="c">1</td><td class="sm">Flipkart</td><td class="c sm">2026-10-11</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8567797">8567797</a></td></tr><tr><td class="c">29</td><td><b>Design a feature flag service</b> <span class="muted">· H</span>
+            <div class="sm">instant flag propagation; millions of clients</div>
+            <div class="sm muted">Design a feature flag system for PhonePe where any flag change reflects instantly for millions of users.</div></td>
+            <td class="c">1</td><td class="sm">PhonePe</td><td class="c sm">2026-10-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8566190">8566190</a></td></tr><tr><td class="c">30</td><td><b>Design audio recognition (Shazam)</b> <span class="muted">· H</span>
+            <div class="sm">audio processing; converting audio to a matchable representation; binary/blob data storage; matching samples against stored songs; scalability; service architecture</div>
+            <div class="sm muted">Design a Shazam-like system that identifies a song from a short audio sample provided by the user.</div></td>
+            <td class="c">1</td><td class="sm">PhonePe</td><td class="c sm">2026-09-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8547106">8547106</a></td></tr><tr><td class="c">31</td><td><b>Design an ad budget pacing service</b> <span class="muted">· H</span>
+            <div class="sm">hour-weighted token allocation; rate limiting for pacing; kafka consumer groups; master-slave read replicas; read caching; cache sharding with consistent hashing; avoiding cache single point of failure</div>
+            <div class="sm muted">Design Zomato&#x27;s ad pacing service so a restaurant&#x27;s cost-per-click budget lasts the whole campaign day instead of exhausting in the first hours, at Zomato scale.</div></td>
+            <td class="c">1</td><td class="sm">Zomato</td><td class="c sm">2026-09-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8540075">8540075</a></td></tr><tr><td class="c">32</td><td><b>Design an IoT temperature heatmap</b> <span class="muted">· H</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design a system that ingests temperature readings from sensors spread evenly across a continent, renders a heatmap of latest temperatures, and serves historical queries.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8524405">8524405</a></td></tr><tr><td class="c">33</td><td><b>Design an attendance management system</b> <span class="muted">· H</span>
+            <div class="sm">requirement clarification; api design; data model; event flow; scalability; consistency; failure handling; observability</div>
+            <div class="sm muted">Design an attendance management system for hourly employees from almost no constraints, owning requirements, assumptions, APIs, data model and event flow.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-15</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8522985">8522985</a></td></tr><tr><td class="c">34</td><td><b>Design a key-value store</b> <span class="muted">· H</span>
+            <div class="sm">capacity estimation; consistent hashing; caching trade-offs; bloom filters; write-burst queueing; single-node vs distributed</div>
+            <div class="sm muted">Scale a single-node NoSQL key-value store to 50 million key-value pairs at one million queries per second, split evenly between reads and writes.</div></td>
+            <td class="c">1</td><td class="sm">LinkedIn</td><td class="c sm">2026-08-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8480891">8480891</a></td></tr><tr><td class="c">35</td><td><b>Design a workflow orchestrator (Temporal)</b> <span class="muted">· H</span>
+            <div class="sm"></div>
+            <div class="sm muted">Salesforce hiring manager asked for a 10-minute system design of Temporal, the workflow engine the author had worked with.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">36</td><td><b>Design a 1-on-1 video chat platform</b> <span class="muted">· H</span>
+            <div class="sm">user matching; session lifecycle; timers and teardown; two-way video streaming; millions of concurrent sessions; abstractions and their rationale</div>
+            <div class="sm muted">Design session lifecycle management for a short-form 1-on-1 video app: match two users, run a 3-minute two-way video session, tear down, scale to millions.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-06-09</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8323129">8323129</a></td></tr><tr><td class="c">37</td><td><b>Design an online multiplayer game</b> <span class="muted">· M</span>
+            <div class="sm">rating-based matchmaking; game state management; asynchronous turn-based moves; many concurrent games per user; anti-abuse and move rate limiting; multi-region support</div>
+            <div class="sm muted">Design an online multiplayer Battleship game with ranked matchmaking, game management and asynchronous turn-based play.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8624935">8624935</a></td></tr><tr><td class="c">38</td><td><b>Design review of a given architecture</b> <span class="muted">· M</span>
+            <div class="sm">sql vs nosql; caching; bloom filters; kafka offsets; sqs visibility timeouts; dead-letter queues; backpressure; throttling</div>
+            <div class="sm muted">Given the interviewer&#x27;s pre-drawn basic HLD, identify everything wrong with it and explain why, within 15 minutes.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8623926">8623926</a></td></tr><tr><td class="c">39</td><td><b>Design photo sharing (Instagram)</b> <span class="muted">· M</span>
+            <div class="sm">functional and non-functional requirements; back-of-the-envelope estimates; high-level architecture; news feed generation; push vs pull fan-out</div>
+            <div class="sm muted">Design Instagram in the hiring manager round, covering estimates, architecture and news feed generation with push vs pull fan-out trade-offs.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8612260">8612260</a></td></tr><tr><td class="c">40</td><td><b>Design product reviews and ratings</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Amazon HLD round: design a product reviews and ratings system, the domain the hiring team worked on.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr><tr><td class="c">41</td><td><b>Design a financial records dashboard (frontend)</b> <span class="muted">· M</span>
+            <div class="sm">at-a-glance dashboard layout; table search, filter, sort and drill-down; server cache vs component vs url state; derived vs stored data; client vs server pagination; virtualization; partial api failure and retry; accessibility and screen readers</div>
+            <div class="sm muted">Design Microsoft&#x27;s internal web app where employees view personal financial records: an at-a-glance summary plus a long, searchable history table.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-10-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8594551">8594551</a></td></tr><tr><td class="c">42</td><td><b>Design a leave management system</b> <span class="muted">· M</span>
+            <div class="sm">database design; multi-tenant data isolation; approval workflows; leave balance consistency; caching; concurrent leave requests; scaling</div>
+            <div class="sm muted">Design Rippling&#x27;s multi-tenant employee leave management system where companies manage employees, leave policies, approval workflows and leave balances.</div></td>
+            <td class="c">1</td><td class="sm">Rippling</td><td class="c sm">2026-10-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8593377">8593377</a></td></tr><tr><td class="c">43</td><td><b>Design a product review system</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design Amazon&#x27;s product review system.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-27</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8591208">8591208</a></td></tr><tr><td class="c">44</td><td><b>Design a smart meter monitoring system</b> <span class="muted">· M</span>
+            <div class="sm">meter data ingestion; usage dashboard</div>
+            <div class="sm muted">Design a system that collects electricity consumption from household smart meters and displays usage on a dashboard.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8585902">8585902</a></td></tr><tr><td class="c">45</td><td><b>Design a customer support routing system</b> <span class="muted">· M</span>
+            <div class="sm">issue prediction from order history; agent routing; chat service scaling; traffic spikes; auto-scaling; sql vs nosql; database consistency and acid; ec2 hosting choice</div>
+            <div class="sm muted">Design a system that predicts a customer&#x27;s issue from past Amazon orders and routes them to the right support agent over chat.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8584003">8584003</a></td></tr><tr><td class="c">46</td><td><b>Design a smart thermostat (IoT)</b> <span class="muted">· M</span>
+            <div class="sm">software components; input components; over-the-air data transmission</div>
+            <div class="sm muted">Design a smart thermostat that transmits data over the air, starting with software components and then input components.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-11</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8567817">8567817</a></td></tr><tr><td class="c">47</td><td><b>Design an unspecified system</b> <span class="muted">· M</span>
+            <div class="sm">load balancing; horizontal scaling; sharding; practical real-world design depth</div>
+            <div class="sm muted">Short 25-minute system design exercise (system not named): start from a single-client design and scale it out with load balancing, horizontal scaling and sharding.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-10-02</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8551527">8551527</a></td></tr><tr><td class="c">48</td><td><b>Design an employee directory</b> <span class="muted">· M</span>
+            <div class="sm">api design; dynamodb partition key; fast search; org hierarchy modeling; read-heavy workload</div>
+            <div class="sm muted">Design Amazon&#x27;s internal employee directory: search employees by name, email or ID, view profiles, and navigate the org hierarchy (manager and direct reports).</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-18</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8528370">8528370</a></td></tr><tr><td class="c">49</td><td><b>Design configuration sync across devices</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Team-specific custom problem: design syncing of configurations across different devices, answering several design questions.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8519174">8519174</a></td></tr><tr><td class="c">50</td><td><b>Design a device configuration sync service</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design a system that keeps configurations in sync across different devices, a custom problem tied to the hiring manager&#x27;s team.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-03</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8499681">8499681</a></td></tr><tr><td class="c">51</td><td><b>Design a multi-seller book marketplace</b> <span class="muted">· M</span>
+            <div class="sm">best-deal matching across sellers; maximum price constraint; structuring the design; communicating thought process</div>
+            <div class="sm muted">Design a book marketplace where a customer submits a purchase request with a maximum price and the system finds the best deal across registered sellers.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-28</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8488182">8488182</a></td></tr><tr><td class="c">52</td><td><b>Design a subscription service</b> <span class="muted">· M</span>
+            <div class="sm">entity modelling; complete entity attributes; recurring order scheduling; job scheduler design</div>
+            <div class="sm muted">Design a subscription service where users set up recurring orders, like two milk packets every Monday, and the system places orders automatically.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-28</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8487224">8487224</a></td></tr><tr><td class="c">53</td><td><b>Design a chat app (WhatsApp)</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Salesforce hiring manager round also asked for the system design of a messaging system.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">54</td><td><b>Design a malicious content scanner</b> <span class="muted">· M</span>
+            <div class="sm">multiple blob storage providers</div>
+            <div class="sm muted">Walmart HLD: design a system that checks blob storage such as AWS S3 and Azure for malicious content.</div></td>
+            <td class="c">1</td><td class="sm">Walmart</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">55</td><td><b>Design an OTP service</b> <span class="muted">· M</span>
+            <div class="sm">multi-tenancy</div>
+            <div class="sm muted">Microsoft Azure 1.5-hour HLD round: design a multi-tenant OTP service, discussed together with a notification service.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">56</td><td><b>Design a sales management system</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Director-round HLD question on a sales-related system; the author could only complete about half of the design.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-08-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8470010">8470010</a></td></tr><tr><td class="c">57</td><td><b>Design proximity search (nearby places)</b> <span class="muted">· M</span>
+            <div class="sm">radius-based geo search; restaurant discovery for food delivery; coding part of the design</div>
+            <div class="sm muted">Design proximity search to find restaurants within a 10 km radius for a food delivery use case, then code part of the approach.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-08-15</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8462091">8462091</a></td></tr><tr><td class="c">58</td><td><b>Design a PDF search box (frontend)</b> <span class="muted">· M</span>
+            <div class="sm">pub/sub; react context; redux vs zustand vs mobx; state management</div>
+            <div class="sm muted">Frontend system design: build a PDF search box that cycles from one match of the search word to the next across the entire PDF.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-07-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8430934">8430934</a></td></tr><tr><td class="c">59</td><td><b>Design music streaming (Spotify)</b> <span class="muted">· M</span>
+            <div class="sm">api design; efficient audio delivery; cdn strategy across geographies; object storage plus metadata db; database choice for metadata, users and playlists; listening history for recommendations</div>
+            <div class="sm muted">Amazon Prime Video SDE2: design a Spotify-like music streaming app with search, playlists and a liked-songs library for millions of concurrent listeners.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-07-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8420230">8420230</a></td></tr><tr><td class="c">60</td><td><b>Debug a production incident</b> <span class="muted">· M</span>
+            <div class="sm">root-cause analysis; investigating db load spikes; flattening load without scaling or added latency</div>
+            <div class="sm muted">Zomato SDE-1: from a real production database spike graph, identify likely causes and explain how you would investigate the spike.</div></td>
+            <td class="c">1</td><td class="sm">Zomato</td><td class="c sm">2026-07-09</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8385519">8385519</a></td></tr><tr><td class="c">61</td><td><b>Design a device backup and restore service</b> <span class="muted">· M</span>
+            <div class="sm">backup scheduling; backing up settings, files and media; restore onto a new device</div>
+            <div class="sm muted">Amazon SDE-2 HLD: design a device backup scheduler that backs up settings, files and media and restores them onto new devices.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-07-07</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8382886">8382886</a></td></tr><tr><td class="c">62</td><td><b>Design a vending machine system (HLD)</b> <span class="muted">· M</span>
+            <div class="sm">low-stock alerts; operator notifications; multi-machine inventory; nearest machine with stock</div>
+            <div class="sm muted">Design a vending machine backend that alerts operators on low or out-of-stock items, then scales to many machines and desk ordering.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-06-15</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8335287">8335287</a></td></tr><tr><td class="c">63</td><td><b>Design an online judge (LeetCode)</b> <span class="muted">· M</span>
+            <div class="sm">functional and non-functional requirements; schema design; api design; code submission and results; contest live dashboard; writing queries</div>
+            <div class="sm muted">Design a LeetCode-like platform with problem listing, code submission and results, contests and a live dashboard, including schema, APIs and HLD.</div></td>
+            <td class="c">1</td><td class="sm">Flipkart</td><td class="c sm">2026-06-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8331195">8331195</a></td></tr><tr><td class="c">64</td><td><b>Design a file upload service</b> <span class="muted">· M</span>
+            <div class="sm">concurrency handling; failure cases; db design; bottlenecks; horizontal scaling; data consistency</div>
+            <div class="sm muted">Design a file upload system from LLD classes and APIs up to HLD infrastructure, probing failures, consistency and scaling bottlenecks.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-06-06</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8317368">8317368</a></td></tr><tr><td class="c">65</td><td><b>Design an online chess platform</b> <span class="muted">· E</span>
+            <div class="sm">rating-based matchmaking; data modeling (tables, schema); extensibility for tournaments and leaderboards</div>
+            <div class="sm muted">Design a peer-to-peer online chess game matching players with similarly rated opponents, extensible to tournaments and leaderboards, focusing on the data model.</div></td>
+            <td class="c">1</td><td class="sm">Zomato</td><td class="c sm">2026-09-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8540075">8540075</a></td></tr><tr><td class="c">66</td><td><b>Design an event deduplication service</b> <span class="muted">· E</span>
+            <div class="sm">time-window deduplication; time and space complexity; production bottlenecks</div>
+            <div class="sm muted">Deduplicate a stream of device events, dropping repeats of the same event within 10 seconds, then discuss production bottlenecks and how to handle them.</div></td>
+            <td class="c">1</td><td class="sm">Google</td><td class="c sm">2026-09-03</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8500374">8500374</a></td></tr><tr><td class="c">67</td><td><b>Design a fleet insurance registration platform</b> <span class="muted">· E</span>
+            <div class="sm">organization registration; registration notifications; end-to-end design</div>
+            <div class="sm muted">Design end to end a platform where a taxi organization that bulk-bought fleet vehicle insurance registers and gets notified on successful registration.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-05</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8442904">8442904</a></td></tr><tr><td class="c">68</td><td><b>Design a venue rental booking system</b> <span class="muted">· E</span>
+            <div class="sm">core entities; database schema; api design; entity relationships</div>
+            <div class="sm muted">Design a system for renting a ground or venue to schools, societies and event organizers through different rental packages.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-06-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8325797">8325797</a></td></tr><tr><td class="c">69</td><td><b>Design an ads management platform</b> <span class="muted">· M</span>
+            <div class="sm">integrations with external ad platforms; end-to-end service design; working implementation with readme; justifying design choices</div>
+            <div class="sm muted">AtomicAds: from a blank document, design an ads management portal that connects to ad-buying platforms such as DV360, The Trade Desk, Meta and Google Ads.</div></td>
+            <td class="c">1</td><td class="sm">AtomicAds</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">70</td><td><b>Design a parking system (HLD)</b> <span class="muted">· M</span>
+            <div class="sm">clarifying vague requirements; redis in depth; kafka in depth</div>
+            <div class="sm muted">Angel One VP round: a vague high-level parking lot design that moved into an in-depth Redis and Kafka discussion within the problem.</div></td>
+            <td class="c">1</td><td class="sm">Angel One</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr></tbody></table><h2>Low-level design / machine coding <span class="muted">(90 topics, 174 questions)</span></h2>
+          <table class="lad"><thead><tr><th>#</th><th>Topic · what interviewers probed · as asked</th><th>Asked</th>
+          <th>Companies</th><th>Latest</th><th>Posts</th></tr></thead><tbody><tr><td class="c">1</td><td><b>Design a rate limiter (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">sliding window; token bucket; fixed window; running code; test cases; object-oriented code; single-client rate limiting; multi-client scale-up</div>
+            <div class="sm muted">LotusFlare onsite: implement a rate limiter with running test cases, followed by an in-depth resume discussion.</div></td>
+            <td class="c">11</td><td class="sm">Amazon (3), LotusFlare, Atlassian, Uber, PhonePe +4 more</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8535500">8535500</a> <a href="https://leetcode.com/discuss/post/8549567">8549567</a> <a href="https://leetcode.com/discuss/post/8585621">8585621</a> <a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr><tr><td class="c">2</td><td><b>Design an LRU/LFU cache (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">lru eviction; dependency tracking; topological sort; strategy pattern; evictor interface; lru and lfu eviction; class and interface design; hashmap + doubly linked list</div>
+            <div class="sm muted">Turn the LRU cache problem into an object-oriented design: interfaces plus an Evictor with LRU and LFU implementations via the strategy pattern, in 30 minutes.</div></td>
+            <td class="c">11</td><td class="sm">Amazon (5), Microsoft (2), LotusFlare, Salesforce, LinkedIn +1 more</td><td class="c sm">2026-11-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8514030">8514030</a> <a href="https://leetcode.com/discuss/post/8612509">8612509</a> <a href="https://leetcode.com/discuss/post/8618120">8618120</a> <a href="https://leetcode.com/discuss/post/8623926">8623926</a></td></tr><tr><td class="c">3</td><td><b>Design a notification service (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">extensibility; factory pattern; strategy pattern; singleton pattern; key classes, fields and methods; news ingestion; user preferences; matching news to preferences</div>
+            <div class="sm muted">Design classes for a news alert and subscription system covering news ingestion, user preferences, matching news to preferences and notification delivery.</div></td>
+            <td class="c">10</td><td class="sm">Amazon (5), Salesforce, Project44, Microsoft, PhonePe +1 more</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8537336">8537336</a> <a href="https://leetcode.com/discuss/post/8584198">8584198</a> <a href="https://leetcode.com/discuss/post/8612260">8612260</a> <a href="https://leetcode.com/discuss/post/8617812">8617812</a></td></tr><tr><td class="c">4</td><td><b>Design a task scheduler (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">priority-based execution; data structure choice; time complexity optimization; equal-priority tie-breaking; scaling to millions of tasks; delay-based triggering instead of polling; priority-based scheduling; ad hoc vs periodic jobs</div>
+            <div class="sm muted">Design an in-memory task scheduler supporting task insertion, deletion and priority-based execution, scaling to millions of tasks.</div></td>
+            <td class="c">9</td><td class="sm">Amazon (3), Microsoft (2), Rippling, Salesforce, Razorpay +1 more</td><td class="c sm">2026-10-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8452606">8452606</a> <a href="https://leetcode.com/discuss/post/8477383">8477383</a> <a href="https://leetcode.com/discuss/post/8477884">8477884</a> <a href="https://leetcode.com/discuss/post/8593377">8593377</a></td></tr><tr><td class="c">5</td><td><b>Design a parking lot</b> <span class="muted">· E</span>
+            <div class="sm">optimal spot allocation by vehicle size; availability tracking; data structure choice; ticket and receipt generation; extensibility for new features; peak vs off-peak pricing (missed by candidate); slot allocation strategy; pricing strategy</div>
+            <div class="sm muted">Design a parking lot that returns the optimal spot for vehicles of different sizes while tracking spot availability.</div></td>
+            <td class="c">5</td><td class="sm">Amazon (2), Walmart, PhonePe, Uber</td><td class="c sm">2026-10-12</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8521767">8521767</a> <a href="https://leetcode.com/discuss/post/8525216">8525216</a> <a href="https://leetcode.com/discuss/post/8537336">8537336</a> <a href="https://leetcode.com/discuss/post/8568929">8568929</a></td></tr><tr><td class="c">6</td><td><b>Design a pub-sub system (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">event-type based routing; subscribe/unsubscribe; react context api; eventbus subscribe/unsubscribe/emit; pub/sub pattern; context api as dependency injection; redux as pub/sub internally; pub/sub vs observable pattern</div>
+            <div class="sm muted">Tekion LLD round: design a pub/sub system.</div></td>
+            <td class="c">5</td><td class="sm">Amazon (2), Tekion, Adobe, Uber</td><td class="c sm">2026-09-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8430934">8430934</a> <a href="https://leetcode.com/discuss/post/8513742">8513742</a> <a href="https://leetcode.com/discuss/post/8519174">8519174</a> <a href="https://leetcode.com/discuss/post/8537336">8537336</a></td></tr><tr><td class="c">7</td><td><b>Design a logging framework</b> <span class="muted">· M</span>
+            <div class="sm">class structure; in-memory log buffering; flushing to flash; fixed 96 kb capacity; multiple producer modules; class structure and responsibilities; design decisions; edge cases</div>
+            <div class="sm muted">Design an in-memory logging system that collects logs from multiple modules and flushes them to a 96 KB flash partition.</div></td>
+            <td class="c">5</td><td class="sm">Amazon (3), PhonePe, Razorpay</td><td class="c sm">2026-10-11</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8467184">8467184</a> <a href="https://leetcode.com/discuss/post/8523912">8523912</a> <a href="https://leetcode.com/discuss/post/8538192">8538192</a> <a href="https://leetcode.com/discuss/post/8567817">8567817</a></td></tr><tr><td class="c">8</td><td><b>Design Splitwise</b> <span class="muted">· M</span>
+            <div class="sm">split types; working code; edge cases; classes and relationships; balance tracking; solid principles; design patterns; extensibility</div>
+            <div class="sm muted">Design Splitwise in an LLD round, ending with full working code the interviewer checked for edge cases.</div></td>
+            <td class="c">4</td><td class="sm">Swiggy, Rippling, Salesforce, Walmart</td><td class="c sm">2026-11-07</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8310700">8310700</a> <a href="https://leetcode.com/discuss/post/8461169">8461169</a> <a href="https://leetcode.com/discuss/post/8593377">8593377</a> <a href="https://leetcode.com/discuss/post/8604140">8604140</a></td></tr><tr><td class="c">9</td><td><b>Design food ordering (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">entity relationships; api and database design; order state transitions; concurrency and thread safety; idempotency; observer pattern scenarios; strategy, factory and state patterns; solid principles</div>
+            <div class="sm muted">Low-level design of a pizza ordering system, asked in the phone screen for an L5 front-end developer role.</div></td>
+            <td class="c">4</td><td class="sm">Flipkart (2), Amazon, Zomato</td><td class="c sm">2026-12-02</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8411392">8411392</a> <a href="https://leetcode.com/discuss/post/8477884">8477884</a> <a href="https://leetcode.com/discuss/post/8586085">8586085</a> <a href="https://leetcode.com/discuss/post/8631352">8631352</a></td></tr><tr><td class="c">10</td><td><b>Design a Buy Now Pay Later system</b> <span class="muted">· M</span>
+            <div class="sm">extensibility; in-memory store; credit limit management; dues with 30-day delay status; concurrent purchase of last unit; consistent credit limits; locking strategy; clean oop with interfaces</div>
+            <div class="sm muted">Build a working in-memory Buy Now Pay Later system for Flipkart with inventory, BNPL credit limits, dues tracking and defaulter blacklisting.</div></td>
+            <td class="c">4</td><td class="sm">Flipkart (4)</td><td class="c sm">2026-10-11</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8331479">8331479</a> <a href="https://leetcode.com/discuss/post/8402409">8402409</a> <a href="https://leetcode.com/discuss/post/8455829">8455829</a> <a href="https://leetcode.com/discuss/post/8567797">8567797</a></td></tr><tr><td class="c">11</td><td><b>Design a rule engine</b> <span class="muted">· M</span>
+            <div class="sm">extensibility for new resolution types; rules per product, category and marketplace; price-based eligibility rules; extensible design; adding new rules easily; clean oop principles; optimal time and space complexity; expense-level rules</div>
+            <div class="sm muted">Design Amazon&#x27;s extensible return resolution system that decides which resolutions (Return, Refund, later Gift Card) a customer&#x27;s return qualifies for under business rules.</div></td>
+            <td class="c">3</td><td class="sm">Rippling (2), Amazon</td><td class="c sm">2026-11-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8351412">8351412</a> <a href="https://leetcode.com/discuss/post/8367124">8367124</a> <a href="https://leetcode.com/discuss/post/8624935">8624935</a></td></tr><tr><td class="c">12</td><td><b>Design a music player (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">class relationships; interfaces; responsibilities; implementing actual methods; design patterns; modular, maintainable code; requirements gathering; entities and class design</div>
+            <div class="sm muted">Design a music player system with OOP and implement a few of its functionalities in code, in a combined DSA + LLD round.</div></td>
+            <td class="c">3</td><td class="sm">Amazon (2), Microsoft</td><td class="c sm">2026-11-20</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8363946">8363946</a> <a href="https://leetcode.com/discuss/post/8572881">8572881</a> <a href="https://leetcode.com/discuss/post/8619095">8619095</a></td></tr><tr><td class="c">13</td><td><b>Design movie ticket booking (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">entities and relationships; seat locking to prevent double booking; failed payments; expired seat holds; writing every class in the shared doc; thread safety; double-booking prevention</div>
+            <div class="sm muted">Design a BookMyShow-like movie ticket booking system where users pick city, movie, show and seats, then pay, with seat locking.</div></td>
+            <td class="c">3</td><td class="sm">Salesforce (2), PhonePe</td><td class="c sm">2026-10-31</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8354296">8354296</a> <a href="https://leetcode.com/discuss/post/8521767">8521767</a> <a href="https://leetcode.com/discuss/post/8596242">8596242</a></td></tr><tr><td class="c">14</td><td><b>Design a shopping cart (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">design patterns; core entities and responsibilities; classes, interfaces and relationships; oop principles; business rules and extensibility; production readiness; multiple discount types; applicable discount selection</div>
+            <div class="sm muted">Low-level design of an Amazon eKart-style e-commerce system: core entities, classes, interfaces and relationships, with extensible business rules.</div></td>
+            <td class="c">3</td><td class="sm">Amazon (3)</td><td class="c sm">2026-11-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8568929">8568929</a> <a href="https://leetcode.com/discuss/post/8601845">8601845</a> <a href="https://leetcode.com/discuss/post/8624146">8624146</a></td></tr><tr><td class="c">15</td><td><b>Design an in-memory file system</b> <span class="muted">· E</span>
+            <div class="sm">entity identification; file-directory relationships; mkdir flow; ls flow; class diagram; file and directory entities; directory hierarchy; parent-child relationships</div>
+            <div class="sm muted">Design the entities and class diagram for a basic file system supporting mkdir and ls, with no working code required.</div></td>
+            <td class="c">3</td><td class="sm">Uber (3)</td><td class="c sm">2026-08-21</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8454718">8454718</a> <a href="https://leetcode.com/discuss/post/8473417">8473417</a> <a href="https://leetcode.com/discuss/post/8473431">8473431</a></td></tr><tr><td class="c">16</td><td><b>Design a song playlist mixer</b> <span class="muted">· M</span>
+            <div class="sm">merging two song sources; configurable mixing ratio; user-preference filters; production-ready classes; handwritten code on paper</div>
+            <div class="sm muted">Design classes that build a playlist by mixing songs from a DJ service and a recommendation service in equal or custom proportions with user-preference filters.</div></td>
+            <td class="c">3</td><td class="sm">Amazon (3)</td><td class="c sm">2026-08-18</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8438344">8438344</a> <a href="https://leetcode.com/discuss/post/8443351">8443351</a> <a href="https://leetcode.com/discuss/post/8468910">8468910</a></td></tr><tr><td class="c">17</td><td><b>Design a REST API service</b> <span class="muted">· E</span>
+            <div class="sm">api creation; api best practices</div>
+            <div class="sm muted">Adobe asked the author to create an API within a nearly two-hour round that also covered DSA and resume questions.</div></td>
+            <td class="c">2</td><td class="sm">Adobe, Licious</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a> <a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr><tr><td class="c">18</td><td><b>Design a workflow engine</b> <span class="muted">· M</span>
+            <div class="sm">journey and stage modelling; event-driven stage transitions; stage criteria evaluation; concurrency</div>
+            <div class="sm muted">Build PhonePe&#x27;s journey service where users move through multi-stage journeys as incoming events satisfy each stage&#x27;s criteria.</div></td>
+            <td class="c">2</td><td class="sm">PhonePe, Tekion</td><td class="c sm">2026-10-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a> <a href="https://leetcode.com/discuss/post/8566190">8566190</a></td></tr><tr><td class="c">19</td><td><b>Design a payment wallet (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">classes and objects; extensibility; tax application; thread safety; concurrent debits on one balance</div>
+            <div class="sm muted">Design classes for a money account system where users deposit and credit money, tax is applied, and summaries are generated, extensible for future features.</div></td>
+            <td class="c">2</td><td class="sm">Amazon, PhonePe</td><td class="c sm">2026-09-27</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8521767">8521767</a> <a href="https://leetcode.com/discuss/post/8542502">8542502</a></td></tr><tr><td class="c">20</td><td><b>Design inventory management (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">reserve-confirm-release lifecycle; reservation expiry; thread safety with locks; preventing overselling; multi-user stock depletion; race conditions in flash sales; inventory locks; modular class separation</div>
+            <div class="sm muted">Design Blinkit&#x27;s store inventory service with availability checks, temporary per-order reservations, confirmation on order placement and release when payment fails.</div></td>
+            <td class="c">2</td><td class="sm">Salesforce, Swiggy</td><td class="c sm">2026-09-02</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8314817">8314817</a> <a href="https://leetcode.com/discuss/post/8497172">8497172</a></td></tr><tr><td class="c">21</td><td><b>Design a meeting room booking system</b> <span class="muted">· E</span>
+            <div class="sm"></div>
+            <div class="sm muted">Flipkart SDE-2 system design round: low-level design of a meeting room booking system.</div></td>
+            <td class="c">2</td><td class="sm">Flipkart, Amazon</td><td class="c sm">2026-07-17</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8382886">8382886</a> <a href="https://leetcode.com/discuss/post/8402409">8402409</a></td></tr><tr><td class="c">22</td><td><b>Design a Unix file search (find)</b> <span class="muted">· M</span>
+            <div class="sm">design patterns; observer/notification pattern; requirements and entities; class design; facade pattern; singleton pattern; composite pattern; solid principles</div>
+            <div class="sm muted">Design a Linux find-command-like file search utility, applying design patterns such as an observer/notification pattern.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-12-02</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8623926">8623926</a> <a href="https://leetcode.com/discuss/post/8631352">8631352</a></td></tr><tr><td class="c">23</td><td><b>Design a file search utility</b> <span class="muted">· M</span>
+            <div class="sm">clean oop; extensibility; specification pattern; composite pattern; and/or filter composition; extensible filters; filter combinations</div>
+            <div class="sm muted">Design an extensible terminal-based file search utility filtering by name, size, extension and more, supporting complex queries that combine filters with AND/OR.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-09-15</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8519174">8519174</a> <a href="https://leetcode.com/discuss/post/8522985">8522985</a></td></tr><tr><td class="c">24</td><td><b>Design Amazon Locker (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">requirement clarification; slot booking; nearest-store lookup; geosharding / geospatial indexing; nearest store lookup; geosharding</div>
+            <div class="sm muted">Code a reverse Amazon Locker: customers book a slot at the nearest drop store to hand in return packages; then explain finding the nearest store.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-09-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8499681">8499681</a> <a href="https://leetcode.com/discuss/post/8519174">8519174</a></td></tr><tr><td class="c">25</td><td><b>Design a playlist mixer (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">configurable mixing proportion; user-preference filters; production-ready class design; custom vs equal mixing ratios; user preference filters; multiple song sources; production-ready classes</div>
+            <div class="sm muted">Write production-ready classes that build a playlist by mixing songs from a DJ service and a recommendation service in custom or equal proportions, with user-preference filters.</div></td>
+            <td class="c">2</td><td class="sm">Amazon (2)</td><td class="c sm">2026-09-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8479719">8479719</a> <a href="https://leetcode.com/discuss/post/8519174">8519174</a></td></tr><tr><td class="c">26</td><td><b>Design a thread pool / blocking queue / producer-consumer</b> <span class="muted">· M</span>
+            <div class="sm">condition variables; synchronization; handling waiting threads; thread lifecycle; graceful shutdown; deadlock avoidance</div>
+            <div class="sm muted">Design a thread-safe producer-consumer queue in C++.</div></td>
+            <td class="c">2</td><td class="sm">Adobe (2)</td><td class="c sm">2026-08-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8452812">8452812</a></td></tr><tr><td class="c">27</td><td><b>Design search autocomplete (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">debouncing; caching vs no caching; local cache and backend mediation; prefix-search data structures; typeahead; caching</div>
+            <div class="sm muted">Implement a mobile search bar with backend-served suggestions, discussing caching, input debouncing, local/remote data mediation and prefix search structures.</div></td>
+            <td class="c">2</td><td class="sm">Adobe (2)</td><td class="c sm">2026-08-09</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8430934">8430934</a> <a href="https://leetcode.com/discuss/post/8450838">8450838</a></td></tr><tr><td class="c">28</td><td><b>Design a delivery driver payment tracker</b> <span class="muted">· E</span>
+            <div class="sm">clean class design; efficient data structures; optimal time and space complexity; hourly-rate cost calculation; paid vs unpaid deliveries</div>
+            <div class="sm muted">Implement Rippling&#x27;s food delivery payment system with AddDelivery, RecordDelivery and PayUpto methods using clean classes and efficient data structures.</div></td>
+            <td class="c">2</td><td class="sm">Rippling (2)</td><td class="c sm">2026-06-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8351412">8351412</a> <a href="https://leetcode.com/discuss/post/8367124">8367124</a></td></tr><tr><td class="c">29</td><td><b>Design an article voting system</b> <span class="muted">· E</span>
+            <div class="sm">data structure selection; efficient updates; production-quality code; vote flip tracking; per-user vote state; score-based ordering</div>
+            <div class="sm muted">Implement an article management system with AddArticle, UpvoteArticle, DownvoteArticle and PrintLastKFlippedArticles, choosing data structures for efficient updates.</div></td>
+            <td class="c">2</td><td class="sm">Rippling (2)</td><td class="c sm">2026-06-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8351412">8351412</a> <a href="https://leetcode.com/discuss/post/8367124">8367124</a></td></tr><tr><td class="c">30</td><td><b>Design cab booking (LLD)</b> <span class="muted">· H</span>
+            <div class="sm">cab allocation logic; clean code; multithreading; running solution; fully functional code; design patterns; concurrency handling; hld-level failure handling</div>
+            <div class="sm muted">Build a premium cab-hailing service for Uber as running code, focusing on cab allocation logic and multithreaded scenarios.</div></td>
+            <td class="c">2</td><td class="sm">Uber (2)</td><td class="c sm">2026-08-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8423796">8423796</a> <a href="https://leetcode.com/discuss/post/8476675">8476675</a></td></tr><tr><td class="c">31</td><td><b>Design a CompletableFuture</b> <span class="muted">· H</span>
+            <div class="sm">multi-threading architecture; concurrency concepts; array splitting in data processing; coding fluency on basics</div>
+            <div class="sm muted">Design and implement a custom variant of Java&#x27;s CompletableFuture under the hood, including a data-processing phase that splits arrays.</div></td>
+            <td class="c">1</td><td class="sm">Google</td><td class="c sm">2026-06-09</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8323418">8323418</a></td></tr><tr><td class="c">32</td><td><b>Design an in-memory vector index</b> <span class="muted">· M</span>
+            <div class="sm">insert/update/delete apis; embedding generation; chunking; time-boxed implementation</div>
+            <div class="sm muted">Amazon bar raiser LLD round: implement a vector index with insert(), update() and delete(), handling embeddings and chunking, within 30 minutes.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">33</td><td><b>Design a timer queue (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">delta list vs min-heap; race conditions with interrupts; new timer expiring before the pending one; edge cases</div>
+            <div class="sm muted">Implement a timer queue that multiplexes many software timers onto a single hardware timer in a simple embedded OS.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-11</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8608674">8608674</a></td></tr><tr><td class="c">34</td><td><b>Design the Linux find command</b> <span class="muted">· M</span>
+            <div class="sm">object-oriented design; file search filters</div>
+            <div class="sm muted">Design an API that works like the Linux find command for searching files, asked in Amazon&#x27;s OOP design round.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-27</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8591208">8591208</a></td></tr><tr><td class="c">35</td><td><b>Design an agentic chatbot (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">end-to-end query-response flow; extensible functionality; time management</div>
+            <div class="sm muted">Design and implement an agentic chatbot that accepts user queries and generates responses, in Amazon&#x27;s LLD round.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8585902">8585902</a></td></tr><tr><td class="c">36</td><td><b>Design apartment view tracking</b> <span class="muted">· M</span>
+            <div class="sm">working in an existing codebase; rest api design; justifying ai-generated code; writing test cases; mern stack</div>
+            <div class="sm muted">In an AI-enabled coding round, add apartment view tracking with per-apartment view counts to an existing MERN booking-service codebase.</div></td>
+            <td class="c">1</td><td class="sm">Atlassian</td><td class="c sm">2026-10-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8585621">8585621</a></td></tr><tr><td class="c">37</td><td><b>Design an examination system</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design an examination system in Amazon&#x27;s system design round.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8584003">8584003</a></td></tr><tr><td class="c">38</td><td><b>Design a package delivery system (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">package-to-agent assignment; delivery status tracking; failed delivery attempts; prime order priority; rating-based agent assignment</div>
+            <div class="sm muted">Design Amazon&#x27;s package delivery system: create packages from orders, assign them to agents, track delivery status and handle failed delivery attempts.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-17</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8575909">8575909</a></td></tr><tr><td class="c">39</td><td><b>Design a delivery slot booking system</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design a delivery slot booking system for Amazon Fresh.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8575075">8575075</a></td></tr><tr><td class="c">40</td><td><b>Design a CSS selector engine</b> <span class="muted">· M</span>
+            <div class="sm">dom tree traversal (dfs); ancestor matching; recursive backtracking vs greedy; class abstractions; oop concepts; maintainable code</div>
+            <div class="sm muted">Build a mini CSS query selector engine that matches selectors against an HTML DOM tree, using clean class abstractions and OOP design.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-10-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8572881">8572881</a></td></tr><tr><td class="c">41</td><td><b>Design a smart pointer (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">smart pointers; raii; constructors; c++ memory management</div>
+            <div class="sm muted">Implement the low-level design of smart pointers in C++ in a C++-focused interview round.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-10-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8569781">8569781</a></td></tr><tr><td class="c">42</td><td><b>Design a paginated transaction history API</b> <span class="muted">· M</span>
+            <div class="sm">offset vs cursor pagination; cursor on createdat + transactionid; composite indexes; api contract; join vs union all; application-layer merge; pagination across sources; behaviour at scale</div>
+            <div class="sm muted">Design and implement an API returning a user&#x27;s District Money transaction history with pagination, later merged from three independent tables.</div></td>
+            <td class="c">1</td><td class="sm">Zomato</td><td class="c sm">2026-10-06</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8559623">8559623</a></td></tr><tr><td class="c">43</td><td><b>Design a database migration</b> <span class="muted">· M</span>
+            <div class="sm">unchanged api contract; user data migration</div>
+            <div class="sm muted">Migrate users from an old database to a new database while keeping the same API for clients.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-04</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8554896">8554896</a></td></tr><tr><td class="c">44</td><td><b>Design a delivery estimation service (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">functional requirements; non-functional requirements; problem understanding</div>
+            <div class="sm muted">Design Amazon&#x27;s delivery estimation service, starting by identifying its functional and non-functional requirements.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-04</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8554896">8554896</a></td></tr><tr><td class="c">45</td><td><b>Design a saga orchestrator (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">saga pattern; saga steps; saga context; orchestrator class design</div>
+            <div class="sm muted">Explain the Saga pattern and design classes for saga steps, the saga context and the orchestrator.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-04</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8554896">8554896</a></td></tr><tr><td class="c">46</td><td><b>Design a subscription system (LLD)</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design a Netflix-like subscription system in an additional, long LLD round.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-04</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8554896">8554896</a></td></tr><tr><td class="c">47</td><td><b>Design a security attack-path graph</b> <span class="muted">· M</span>
+            <div class="sm">class hierarchy and inheritance; graph modeling of nodes and edges; criticality and severity attributes; path validation algorithm</div>
+            <div class="sm muted">Model a security attack-path system in classes (nodes such as VMs and databases, edges, attack paths with severity), then implement attack-path validation or construction.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-10-02</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8551527">8551527</a></td></tr><tr><td class="c">48</td><td><b>Design a social network (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">follow and post operations; per-user feed customization; user-defined post ranking; running code</div>
+            <div class="sm muted">Build running code for a Twitter-style news feed where users follow others and post, each user customizes how their feed looks, and users can rank posts.</div></td>
+            <td class="c">1</td><td class="sm">Uber</td><td class="c sm">2026-10-01</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8549567">8549567</a></td></tr><tr><td class="c">49</td><td><b>Design an unspecified system (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">implementation and design decisions; why it was implemented that way</div>
+            <div class="sm muted">LLD round (system not named): design and code a system, then justify the implementation and design decisions in depth.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-28</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8545250">8545250</a></td></tr><tr><td class="c">50</td><td><b>Design a quick-commerce app (Flipkart Minutes)</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Flipkart machine coding round: build Flipkart Minutes, Flipkart&#x27;s quick-commerce delivery app.</div></td>
+            <td class="c">1</td><td class="sm">Flipkart</td><td class="c sm">2026-09-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8537336">8537336</a></td></tr><tr><td class="c">51</td><td><b>Design Ludo</b> <span class="muted">· M</span>
+            <div class="sm">board representation; movement path as list of cells; player, token and dice classes; uml class diagram; identifying dependencies before class design</div>
+            <div class="sm muted">Design the classes and UML for a Ludo game, covering board representation, players, tokens, dice and movement along the path.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-09-08</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8508596">8508596</a></td></tr><tr><td class="c">52</td><td><b>Design an order validation flow</b> <span class="muted">· M</span>
+            <div class="sm">validation logic design; multiple payment methods; delivery detail checks; reporting validation failures</div>
+            <div class="sm muted">Design clean validation logic for an e-commerce purchase, checking payment method, order and delivery details before handing the order to a downstream service.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-28</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8488182">8488182</a></td></tr><tr><td class="c">53</td><td><b>Design an elevator system</b> <span class="muted">· M</span>
+            <div class="sm">object identification; class responsibilities; elevator state; request handling; elevator assignment algorithm; minimising wait time</div>
+            <div class="sm muted">Design an elevator system&#x27;s classes plus the controller&#x27;s scheduling algorithm that assigns elevators to requests to minimise customer wait time.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-08-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8480387">8480387</a></td></tr><tr><td class="c">54</td><td><b>Design an audio buffer pipeline</b> <span class="muted">· M</span>
+            <div class="sm">audio buffers across stages; fixed frames-per-second rate; entity breakdown; end-to-end data flow; class implementation</div>
+            <div class="sm muted">Design a system that moves audio buffers through multiple processing stages at X frames per second, a real problem from the interviewer&#x27;s team.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-12</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8457154">8457154</a></td></tr><tr><td class="c">55</td><td><b>Design a text editor with undo/redo</b> <span class="muted">· M</span>
+            <div class="sm">extensibility for new formatting; separation of responsibilities; undo/redo; text formatting model; embedded images</div>
+            <div class="sm muted">Design a simplified Microsoft Word supporting font types, styles and sizes, bold/italic formatting, images and undo/redo, extensible to new features.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-08-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8452812">8452812</a></td></tr><tr><td class="c">56</td><td><b>Design a multi-user heart rate monitor</b> <span class="muted">· M</span>
+            <div class="sm">class and object design; entity relationships; data structure choice; minimizing message delay; linked list vs array; clarifying questions; edge cases</div>
+            <div class="sm muted">Design a multi-user heart rate monitor: classes, their relationships and data structures that minimize message delay.</div></td>
+            <td class="c">1</td><td class="sm">Google</td><td class="c sm">2026-07-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8429955">8429955</a></td></tr><tr><td class="c">57</td><td><b>Design a replica rolling-update manager</b> <span class="muted">· M</span>
+            <div class="sm">class design; balanced update strategy; replica group health during rollout; edge cases; scoping an open-ended problem quickly</div>
+            <div class="sm muted">Apple LLD: given a Replica class and server-status/update APIs, design a function that rolls out replica updates evenly across regions while keeping replica groups healthy.</div></td>
+            <td class="c">1</td><td class="sm">Apple</td><td class="c sm">2026-07-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428721">8428721</a></td></tr><tr><td class="c">58</td><td><b>Design an access control system</b> <span class="muted">· M</span>
+            <div class="sm">rbac; abac; rebac; db data modelling</div>
+            <div class="sm muted">Walmart Staff LLD round: design an access control layer for a SaaS tool covering RBAC, ABAC and ReBAC plus the DB data model.</div></td>
+            <td class="c">1</td><td class="sm">Walmart</td><td class="c sm">2026-07-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a></td></tr><tr><td class="c">59</td><td><b>Design a spreadsheet autofill engine</b> <span class="muted">· M</span>
+            <div class="sm">solid principles; open/closed extensibility; pluggable fill strategies; prompting the ai model; auditing ai-generated code</div>
+            <div class="sm muted">Microsoft AI-assisted LLD: architect an Excel-like autofill engine, prompt an AI model to generate it, then critically audit the generated code.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-07-28</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8426189">8426189</a></td></tr><tr><td class="c">60</td><td><b>Design a hackathon platform</b> <span class="muted">· M</span>
+            <div class="sm">design patterns; extensibility; implementation choices</div>
+            <div class="sm muted">PhonePe machine coding: build a hackathon platform in 90 minutes, then defend implementation, design patterns and extensibility in a follow-up call.</div></td>
+            <td class="c">1</td><td class="sm">PhonePe</td><td class="c sm">2026-07-07</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8382058">8382058</a></td></tr><tr><td class="c">61</td><td><b>Design a trading fee calculator</b> <span class="muted">· M</span>
+            <div class="sm">extensibility; adding new instrument types; pluggable fee rules; global rules across types</div>
+            <div class="sm muted">Design an extensible fee calculator for stocks, bonds and other equities, each with its own rate and conditions, plus rules applying to all types.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-06-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8364677">8364677</a></td></tr><tr><td class="c">62</td><td><b>Design a spreadsheet (Google Sheets)</b> <span class="muted">· M</span>
+            <div class="sm">feature scoping; implementation details; scalability considerations; architecture and design decisions</div>
+            <div class="sm muted">Design Google Sheets in vanilla JavaScript with no framework or library, covering features, implementation details, scalability and architecture decisions.</div></td>
+            <td class="c">1</td><td class="sm">LinkedIn</td><td class="c sm">2026-06-26</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8359456">8359456</a></td></tr><tr><td class="c">63</td><td><b>Design a product category hierarchy</b> <span class="muted">· M</span>
+            <div class="sm">core product entity design; nested category hierarchy; extensible filters</div>
+            <div class="sm muted">Design a category hierarchy where categories contain subcategories and products, with a method to fetch products by extensible filters like category and name.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-06-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8353900">8353900</a></td></tr><tr><td class="c">64</td><td><b>Design a box packing system</b> <span class="muted">· M</span>
+            <div class="sm">3d dimension fitting; smallest box selection</div>
+            <div class="sm muted">Given items and boxes with length, width and height, design a solution that picks the smallest box that can fit all items.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-06-15</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8335287">8335287</a></td></tr><tr><td class="c">65</td><td><b>Design a gym management system</b> <span class="muted">· M</span>
+            <div class="sm">object-oriented design; design patterns; solid principles; mandatory vs bonus requirements</div>
+            <div class="sm muted">Flipkart machine coding: build a gym management system showing strong OOD, relevant design patterns and SOLID principles, with optional bonus features.</div></td>
+            <td class="c">1</td><td class="sm">Flipkart</td><td class="c sm">2026-06-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8331195">8331195</a></td></tr><tr><td class="c">66</td><td><b>Design a watch party system</b> <span class="muted">· M</span>
+            <div class="sm">room creation and join by id; synchronized playback state; real-time playback controls</div>
+            <div class="sm muted">Design a Watch Party where a host creates a room, users join by room ID, and Play, Pause, Seek and Speed changes stay synchronized for everyone.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-06-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8325797">8325797</a></td></tr><tr><td class="c">67</td><td><b>Design a content tagging knowledge graph</b> <span class="muted">· M</span>
+            <div class="sm">property graph model; node and edge types; indexes for fast traversal; shared-tag similarity query; embedding vs graph similarity</div>
+            <div class="sm muted">Model a knowledge graph for Adobe&#x27;s content tagging system relating assets, tags and users, then query similar assets by shared tags.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-06-06</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8317558">8317558</a></td></tr><tr><td class="c">68</td><td><b>Design a thread-safe component</b> <span class="muted">· M</span>
+            <div class="sm">race conditions; multi-threading; concurrency mechanics; design patterns and structural choices</div>
+            <div class="sm muted">Design a scalable component vulnerable to race conditions, going beyond the class diagram into multithreading and concurrency control.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-06-05</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8315883">8315883</a></td></tr><tr><td class="c">69</td><td><b>Design a shipping cost calculator</b> <span class="muted">· M</span>
+            <div class="sm">strategy pattern for pricing rules; separating rule evaluation from orchestration; avoiding if-else chains; adding new pricing rules; maintainability; extensibility</div>
+            <div class="sm muted">Design an extensible shipping cost calculator driven by weight, distance, delivery type, priority shipping, regional pricing and special handling rules.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-06-04</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8312943">8312943</a></td></tr><tr><td class="c">70</td><td><b>Design a failure alerting service</b> <span class="muted">· E</span>
+            <div class="sm">requirement gathering; thinking through edge cases; consecutive vs windowed failure rules</div>
+            <div class="sm muted">For a Microsoft DevOps role, build a service that receives good/bad requests and notifies on 3 consecutive bad requests or 3 bad within a window of 5.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">71</td><td><b>Design a recently watched list (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">most-recent-first ordering; implementing core functions</div>
+            <div class="sm muted">Design Amazon Prime Video&#x27;s &#x27;recently watched&#x27; tab returning videos most-recent-first, implementing two or three of its functions.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-11-08</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8605534">8605534</a></td></tr><tr><td class="c">72</td><td><b>Design a top-K songs tracker (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">ordered set per artist; o(log k) updates; top-k retrieval</div>
+            <div class="sm muted">Implement upvoteSongByOne(song, artist) and getTopKSongs(artist) with an efficient set-based O(log K) design in the bar raiser round.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-10-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8584198">8584198</a></td></tr><tr><td class="c">73</td><td><b>Design a to-do list app (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">design rationale; logic and edge cases; optimizing brute-force functions; trade-offs; code walkthrough</div>
+            <div class="sm muted">Machine coding take-home: design and implement a To-Do List application with a proper low-level design, then defend and optimize it in a code review.</div></td>
+            <td class="c">1</td><td class="sm">PhonePe</td><td class="c sm">2026-09-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8547106">8547106</a></td></tr><tr><td class="c">74</td><td><b>Design a cloud billing service (LLD)</b> <span class="muted">· E</span>
+            <div class="sm">justifying each design choice</div>
+            <div class="sm muted">Design an AWS billing service that computes a single user&#x27;s bill from the given usage and rates of every service used.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8520348">8520348</a></td></tr><tr><td class="c">75</td><td><b>Design pattern code review</b> <span class="muted">· E</span>
+            <div class="sm">design pattern identification; code review; refactoring</div>
+            <div class="sm muted">Review a given piece of code and identify which design pattern would improve its design.</div></td>
+            <td class="c">1</td><td class="sm">Apple</td><td class="c sm">2026-09-06</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8504935">8504935</a></td></tr><tr><td class="c">76</td><td><b>Design a train fare calculator</b> <span class="muted">· E</span>
+            <div class="sm">route and stop modelling; adding stops to a route; fare calculation; weekend fare cap; spotting the oop aspect early</div>
+            <div class="sm muted">Model a train route of ordered stops and implement calculateFare(start, stop), then cap the total fare on weekends.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-03</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8500377">8500377</a></td></tr><tr><td class="c">77</td><td><b>Design Connect Four</b> <span class="muted">· E</span>
+            <div class="sm"></div>
+            <div class="sm muted">Salesforce onsite round 1: low-level design of the Connect 4 game, alongside a DSA problem.</div></td>
+            <td class="c">1</td><td class="sm">Salesforce</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">78</td><td><b>Design a job portal (Naukri)</b> <span class="muted">· E</span>
+            <div class="sm">person-job many-to-many mapping; jpa @manytomany; entity modelling</div>
+            <div class="sm muted">Walmart LLD + Java round: design a Naukri-style job portal in 30 minutes, focusing on the Person-Job many-to-many relationship.</div></td>
+            <td class="c">1</td><td class="sm">Walmart</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">79</td><td><b>Design a device capability model</b> <span class="muted">· E</span>
+            <div class="sm">capability interfaces; interface segregation; composition over inheritance; avoiding duplicated implementations</div>
+            <div class="sm muted">Design interfaces and classes for devices with mix-and-match capabilities such as power status, display and speaker, then implement a tablet supporting all of them.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-22</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8476269">8476269</a></td></tr><tr><td class="c">80</td><td><b>Design a Unix file search API</b> <span class="muted">· E</span>
+            <div class="sm">extensible filter design; combining filters; api design</div>
+            <div class="sm muted">Design a Unix file search API that is extensible to support various filters and combinations of filters.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-08-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8464434">8464434</a></td></tr><tr><td class="c">81</td><td><b>Design a library management system</b> <span class="muted">· E</span>
+            <div class="sm">core entities; class responsibilities; entity relationships; borrow/return flow; user and book types; extensibility; implementation-level decisions</div>
+            <div class="sm muted">Design a library management system covering entities, class responsibilities, borrowing and returning, different user and book types, and implementation decisions.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-08-11</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8453723">8453723</a></td></tr><tr><td class="c">82</td><td><b>Design an infinite scroll list</b> <span class="muted">· E</span>
+            <div class="sm">next-page fetch trigger; dynamic data changes; page-number vs cursor pagination; storage and mediation to upper layers</div>
+            <div class="sm muted">Implement infinite scroll, deciding when to fetch the next page, handling newly inserted rows, choosing page numbers vs cursors and storing data.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-08-09</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8450838">8450838</a></td></tr><tr><td class="c">83</td><td><b>Design a hospital management system</b> <span class="muted">· E</span>
+            <div class="sm">class diagram; small implementation; logic discussion</div>
+            <div class="sm muted">Walmart Senior Engineer LLD round: design a hospital management system with a class diagram, a small implementation and a logic discussion.</div></td>
+            <td class="c">1</td><td class="sm">Walmart</td><td class="c sm">2026-07-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a></td></tr><tr><td class="c">84</td><td><b>Design a vending machine</b> <span class="muted">· E</span>
+            <div class="sm"></div>
+            <div class="sm muted">Amazon SDE II bar raiser round: low-level design of a vending machine alongside deep leadership-principle questions.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-07-28</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8426283">8426283</a></td></tr><tr><td class="c">85</td><td><b>Design an expression evaluator (calculator)</b> <span class="muted">· E</span>
+            <div class="sm">operator interface; extensibility for new operators; expression parsing</div>
+            <div class="sm muted">Amazon SDE-2: build a basic calculator that evaluates an arithmetic expression string to an integer, designed so new operators plug in via an operator interface.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-07-26</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8421102">8421102</a></td></tr><tr><td class="c">86</td><td><b>Design an LLM gateway (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">routing on real-time performance metrics; graceful fallback on failure; fully runnable code; test cases; fitting design patterns</div>
+            <div class="sm muted">Observe AI machine coding: build a runnable in-memory LLM gateway that routes prompts to the best model by real-time performance metrics, with graceful fallback on failure.</div></td>
+            <td class="c">1</td><td class="sm">Observe AI</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">87</td><td><b>Design a payment gateway (LLD)</b> <span class="muted">· M</span>
+            <div class="sm">transaction holds; clean code; test cases</div>
+            <div class="sm muted">Addepar machine coding: build a payment-gateway-like system that can hold transactions, with clean code and test cases.</div></td>
+            <td class="c">1</td><td class="sm">Addepar</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr><tr><td class="c">88</td><td><b>Design a portfolio management system</b> <span class="muted">· M</span>
+            <div class="sm">logical thinking; portfolio trade calculations</div>
+            <div class="sm muted">Angel One LLD round: design portfolio management; the staff engineer spent about 30 minutes on mathematical calculations around portfolio trades.</div></td>
+            <td class="c">1</td><td class="sm">Angel One</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr><tr><td class="c">89</td><td><b>Design a rewards service</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">FirstClub Tech Lead take-home assignment: build a rewards microservice for FirstClub.</div></td>
+            <td class="c">1</td><td class="sm">FirstClub</td><td class="c sm">2026-07-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8428653">8428653</a></td></tr><tr><td class="c">90</td><td><b>Design a HashMap</b> <span class="muted">· E</span>
+            <div class="sm">hashmap internals; variations on the base design</div>
+            <div class="sm muted">AQR LLD round: design a HashMap and then two or three variations of it.</div></td>
+            <td class="c">1</td><td class="sm">AQR</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr></tbody></table><h2>ML system design <span class="muted">(5 topics, 11 questions)</span></h2>
+          <table class="lad"><thead><tr><th>#</th><th>Topic · what interviewers probed · as asked</th><th>Asked</th>
+          <th>Companies</th><th>Latest</th><th>Posts</th></tr></thead><tbody><tr><td class="c">1</td><td><b>Design a recommendation system</b> <span class="muted">· M</span>
+            <div class="sm">co-purchase associations from order history; order events to aggregation pipeline; precomputed recommendation store; caching; scalable storage (nosql/elasticsearch); clarifying requirements before fr/nfr; depth on each component via side questions; cold start</div>
+            <div class="sm muted">In the managerial round, explain how you would improve eBay&#x27;s recommendation system.</div></td>
+            <td class="c">6</td><td class="sm">LinkedIn (2), eBay, Amazon, Atlassian, Meta</td><td class="c sm">2026-06-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/7413972">7413972</a> <a href="https://leetcode.com/discuss/post/7505865">7505865</a> <a href="https://leetcode.com/discuss/post/7638107">7638107</a> <a href="https://leetcode.com/discuss/post/8325645">8325645</a></td></tr><tr><td class="c">2</td><td><b>Design search ranking</b> <span class="muted">· M</span>
+            <div class="sm">ingestion and indexing; inverted index plus geo index; semantic matching; hybrid retrieval (bm25 + embeddings); ranking; personalization signals</div>
+            <div class="sm muted">Director-round discussion on designing search and ranking for eBay&#x27;s marketplace.</div></td>
+            <td class="c">2</td><td class="sm">eBay, Microsoft</td><td class="c sm">2026-06-10</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/7748215">7748215</a> <a href="https://leetcode.com/discuss/post/8325645">8325645</a></td></tr><tr><td class="c">3</td><td><b>Design feed ranking</b> <span class="muted">· H</span>
+            <div class="sm">ranking vs retrieval model choice; dlrm / wide &amp; deep for ranking; two-tower suits retrieval, not ranking; multi-task heads (like, comment, share); multi-label sigmoid vs softmax loss; no pre-existing embeddings</div>
+            <div class="sm muted">Design a second-pass ranker for LinkedIn&#x27;s feed serving billions of users, with no pre-existing embeddings available.</div></td>
+            <td class="c">1</td><td class="sm">LinkedIn</td><td class="c sm">2025-12-18</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/7421217">7421217</a></td></tr><tr><td class="c">4</td><td><b>Design a content embedding platform</b> <span class="muted">· H</span>
+            <div class="sm">general-purpose content embeddings; reuse across classification, recommendation and search</div>
+            <div class="sm muted">Design an ML platform that generates general-purpose content embeddings for downstream classification, recommendation and search tasks.</div></td>
+            <td class="c">1</td><td class="sm">Meta</td><td class="c sm">2025-12-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/7413972">7413972</a></td></tr><tr><td class="c">5</td><td><b>Design house price prediction</b> <span class="muted">· E</span>
+            <div class="sm">regression vs classification; baseline feature selection; model equation in business terms; negative-impact features; categorical location encoding; target/mean encoding; external domain scores</div>
+            <div class="sm muted">For a Bangalore flat broker, design an ML system that predicts a flat&#x27;s price today and its trajectory over the next 10 years.</div></td>
+            <td class="c">1</td><td class="sm">Virtusa</td><td class="c sm">2026-07-13</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8393570">8393570</a></td></tr></tbody></table><h2>GenAI / LLM system design <span class="muted">(8 topics, 19 questions)</span></h2>
+          <table class="lad"><thead><tr><th>#</th><th>Topic · what interviewers probed · as asked</th><th>Asked</th>
+          <th>Companies</th><th>Latest</th><th>Posts</th></tr></thead><tbody><tr><td class="c">1</td><td><b>Design an AI agent with tools</b> <span class="muted">· M</span>
+            <div class="sm">multi-source enterprise retrieval; agentic reasoning over retrieved context; reliable, useful answers; blocker and dependency detection; production genai use cases; agentic workflow design; google ads automation; llm deployment challenges at scale</div>
+            <div class="sm muted">Design a LangGraph multi-agent healthcare management system covering appointments, prescriptions, billing, patient records and insurance eligibility verification.</div></td>
+            <td class="c">5</td><td class="sm">Atlassian, Google, Hallmark Global Technologies, Solytics Partners, Tekion</td><td class="c sm">2026-11-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8542635">8542635</a> <a href="https://leetcode.com/discuss/post/8584474">8584474</a> <a href="https://leetcode.com/discuss/post/8617166">8617166</a> <a href="https://leetcode.com/discuss/post/8622649">8622649</a></td></tr><tr><td class="c">2</td><td><b>Design a RAG document chatbot</b> <span class="muted">· M</span>
+            <div class="sm">company document knowledge base; retrieval-augmented generation; chunking strategy; embedding model and vector db; cross-encoder re-ranking; multi-tenant namespace isolation; hallucination mitigation; citations</div>
+            <div class="sm muted">Act as architect and design an end-to-end RAG system over one million documents of about 50 MB each, justifying every tool and technology choice.</div></td>
+            <td class="c">5</td><td class="sm">Teradata (2), Adobe, Hallmark Global Technologies, Nike</td><td class="c sm">2026-11-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8454639">8454639</a> <a href="https://leetcode.com/discuss/post/8559932">8559932</a> <a href="https://leetcode.com/discuss/post/8617905">8617905</a> <a href="https://leetcode.com/discuss/post/8622649">8622649</a></td></tr><tr><td class="c">3</td><td><b>Design an LLM evaluation system</b> <span class="muted">· M</span>
+            <div class="sm">testing strategy for ai products; functional and non-functional testing; quality and reliability validation; usability; rag testing; llm validation points; ai testing challenges; response quality evaluation</div>
+            <div class="sm muted">Build an evaluation (eval) pipeline to measure the quality of a RAG system.</div></td>
+            <td class="c">3</td><td class="sm">Quantum Capital AI Labs (2), Tekion</td><td class="c sm">2026-09-27</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8337180">8337180</a> <a href="https://leetcode.com/discuss/post/8542635">8542635</a></td></tr><tr><td class="c">4</td><td><b>Design a ChatGPT-style chat app</b> <span class="muted">· H</span>
+            <div class="sm">new chat sessions; resuming previous chats; conversation history; token-by-token streaming; multi-tenant data isolation; conversation persistence; search across chat history; message editing</div>
+            <div class="sm muted">Design a multi-tenant ChatGPT-style platform where AI responses stream token by token, conversations persist, users can edit messages and search their chat history.</div></td>
+            <td class="c">2</td><td class="sm">Uber, Tekion</td><td class="c sm">2026-09-27</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8509983">8509983</a> <a href="https://leetcode.com/discuss/post/8542635">8542635</a></td></tr><tr><td class="c">5</td><td><b>Design LLM serving at scale</b> <span class="muted">· H</span>
+            <div class="sm">requirement gathering; trade-offs</div>
+            <div class="sm muted">Design ChatGPT with no explicit requirements given, driving requirement gathering and explaining trade-offs.</div></td>
+            <td class="c">1</td><td class="sm">Amazon</td><td class="c sm">2026-09-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8523912">8523912</a></td></tr><tr><td class="c">6</td><td><b>Design a multi-domain LLM system</b> <span class="muted">· M</span>
+            <div class="sm">golden datasets per task; prompt enhancement vs fine-tuning; single model vs per-domain models; cross-domain evaluation; iterating with stakeholders; agentic evaluation on top of golden datasets</div>
+            <div class="sm muted">Design a multi-task system on a new Gemini model that handles varying domains under limited resources, and explain how you would evaluate and improve it.</div></td>
+            <td class="c">1</td><td class="sm">Google</td><td class="c sm">2026-04-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/7936329">7936329</a></td></tr><tr><td class="c">7</td><td><b>Design text-to-SQL</b> <span class="muted">· M</span>
+            <div class="sm"></div>
+            <div class="sm muted">Design a chatbot that converts natural-language questions into SQL queries.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-03-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/7692689">7692689</a></td></tr><tr><td class="c">8</td><td><b>Design an AI salary reality checker</b> <span class="muted">· M</span>
+            <div class="sm">input normalization; tax and cost-of-living calculation; salary benchmark percentiles (p25/p50/p75); quantile regression for salary ranges; llm explains computed results, never guesses them; explainable ai output; privacy of financial data</div>
+            <div class="sm muted">Design a salary reality checker that rates a salary against market pay and cost of living, and explain how its AI layer works under the hood.</div></td>
+            <td class="c">1</td><td class="sm">PayPay</td><td class="c sm">2026-05-16</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8245536">8245536</a></td></tr></tbody></table><h2>Concepts asked in design rounds <span class="muted">(18 topics, 119 questions)</span></h2>
+          <table class="lad"><thead><tr><th>#</th><th>Topic · what interviewers probed · as asked</th><th>Asked</th>
+          <th>Companies</th><th>Latest</th><th>Posts</th></tr></thead><tbody><tr><td class="c">1</td><td><b>LLM and transformer concepts</b> <span class="muted">· E</span>
+            <div class="sm">ai agents; mcp servers; tokenization; llm basics; transformers; transformer architecture; architecture diagram; encoder vs decoder</div>
+            <div class="sm muted">Explain the latest MCP (2.0) developments, the JEV concept and the problem it solves, and Small Language Models: where they help and which LLM components they could replace.</div></td>
+            <td class="c">26</td><td class="sm">Amazon (14), Microsoft (2), LinkedIn (2), Adobe, Hallmark Global Technologies +6 more</td><td class="c sm">2026-11-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8584474">8584474</a> <a href="https://leetcode.com/discuss/post/8596937">8596937</a> <a href="https://leetcode.com/discuss/post/8619266">8619266</a> <a href="https://leetcode.com/discuss/post/8622649">8622649</a></td></tr><tr><td class="c">2</td><td><b>RAG and retrieval concepts</b> <span class="muted">· E</span>
+            <div class="sm">rag basics; vector databases; rag fundamentals; applying rag to your projects; llm integration; using llm models; prompt engineering; role in genai applications</div>
+            <div class="sm muted">Answer agentic AI theory questions, such as what retrieval-augmented generation (RAG) is, during a resume and design cross-question round.</div></td>
+            <td class="c">18</td><td class="sm">Amazon (3), IBM (2), Razorpay, Gupshup, Other +10 more</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8599085">8599085</a> <a href="https://leetcode.com/discuss/post/8603010">8603010</a> <a href="https://leetcode.com/discuss/post/8605534">8605534</a> <a href="https://leetcode.com/discuss/post/8617830">8617830</a></td></tr><tr><td class="c">3</td><td><b>Distributed systems concepts</b> <span class="muted">· M</span>
+            <div class="sm">scalability; availability; sharding; chunked processing; not loading the whole file into memory; heap-based top-k; what a distributed system is; why distributed systems</div>
+            <div class="sm muted">After a top-K most frequent user IDs coding problem, explain how to process a 300 GB file efficiently without loading it all into memory.</div></td>
+            <td class="c">13</td><td class="sm">Salesforce (6), Microsoft (3), Adobe (2), Amazon, Flipkart</td><td class="c sm">2026-11-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8488321">8488321</a> <a href="https://leetcode.com/discuss/post/8514030">8514030</a> <a href="https://leetcode.com/discuss/post/8617143">8617143</a> <a href="https://leetcode.com/discuss/post/8624274">8624274</a></td></tr><tr><td class="c">4</td><td><b>ML fundamentals</b> <span class="muted">· M</span>
+            <div class="sm">cnn architecture; bagging vs boosting; deep learning basics; architecture diagram; encoder and decoder roles; transfer learning; model selection (resnet50); model evaluation</div>
+            <div class="sm muted">Explain how CNNs work, draw their architecture, and describe the role of encoders and decoders in them.</div></td>
+            <td class="c">12</td><td class="sm">Amazon (3), LinkedIn (2), Solytics Partners, SanDisk, WWT +4 more</td><td class="c sm">2026-11-01</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8565302">8565302</a> <a href="https://leetcode.com/discuss/post/8581834">8581834</a> <a href="https://leetcode.com/discuss/post/8584474">8584474</a> <a href="https://leetcode.com/discuss/post/8596937">8596937</a></td></tr><tr><td class="c">5</td><td><b>OOP and design pattern concepts</b> <span class="muted">· E</span>
+            <div class="sm">solid principles; design patterns; production examples; purpose of design patterns; implementation; practical use cases; scenario-based design; applicable design patterns</div>
+            <div class="sm muted">Name and explain the SOLID principles and design patterns, giving examples of where you applied them in production code.</div></td>
+            <td class="c">12</td><td class="sm">Amazon (5), Adobe (4), Swiggy, Walmart, Salesforce</td><td class="c sm">2026-11-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8584003">8584003</a> <a href="https://leetcode.com/discuss/post/8604140">8604140</a> <a href="https://leetcode.com/discuss/post/8619095">8619095</a> <a href="https://leetcode.com/discuss/post/8623926">8623926</a></td></tr><tr><td class="c">6</td><td><b>Concurrency concepts</b> <span class="muted">· E</span>
+            <div class="sm">thread safety; thread-printing problems; thread coordination; java concurrency; asynchronous operations; min/max stack; race conditions; distributed database concurrency control</div>
+            <div class="sm muted">DE Shaw&#x27;s two-hour-plus round included a concurrency question, thread-printing problems and Java concurrency alongside DSA.</div></td>
+            <td class="c">10</td><td class="sm">Adobe (3), DE Shaw, Microsoft, Amazon, Apple +3 more</td><td class="c sm">2026-11-14</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8504935">8504935</a> <a href="https://leetcode.com/discuss/post/8542502">8542502</a> <a href="https://leetcode.com/discuss/post/8572881">8572881</a> <a href="https://leetcode.com/discuss/post/8612509">8612509</a></td></tr><tr><td class="c">7</td><td><b>Databases and storage concepts</b> <span class="muted">· E</span>
+            <div class="sm">acid properties; indexing; star vs snowflake schema; database internals; read replica creation; database locking mechanisms; cassandra as database choice; design decisions</div>
+            <div class="sm muted">DigitalOcean&#x27;s resume and DB-concepts round probed database internals, especially how read replicas are created and how database locking mechanisms work.</div></td>
+            <td class="c">10</td><td class="sm">Zomato (2), Adobe (2), Amazon (2), DigitalOcean, LinkedIn +2 more</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8513477">8513477</a> <a href="https://leetcode.com/discuss/post/8586085">8586085</a> <a href="https://leetcode.com/discuss/post/8617718">8617718</a> <a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">8</td><td><b>Messaging and streaming concepts</b> <span class="muted">· M</span>
+            <div class="sm">rabbitmq vs sqs vs kafka trade-offs; kafka vs rabbitmq; redis use cases; role of each in a distributed system; etl workflow design; batch vs event-driven incremental ingestion; idempotency; change data capture</div>
+            <div class="sm muted">Compare RabbitMQ, Amazon SQS and Kafka in depth under bar-raiser grilling.</div></td>
+            <td class="c">4</td><td class="sm">Amazon (2), Adobe, Salesforce</td><td class="c sm">2026-11-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8372399">8372399</a> <a href="https://leetcode.com/discuss/post/8401103">8401103</a> <a href="https://leetcode.com/discuss/post/8425488">8425488</a> <a href="https://leetcode.com/discuss/post/8623926">8623926</a></td></tr><tr><td class="c">9</td><td><b>Networking and API concepts</b> <span class="muted">· M</span>
+            <div class="sm">signaling vs webrtc; sdp and ice candidates; stun vs turn; nat traversal and p2p; udp for real-time media; websocket vs webrtc; websocket vs webhook vs sse; jwt</div>
+            <div class="sm muted">Explain WebRTC architecture (signaling, SDP, ICE, STUN/TURN, NAT traversal) and when to use WebSocket, WebRTC, webhooks or SSE.</div></td>
+            <td class="c">3</td><td class="sm">Zomato, Razorpay, Oracle</td><td class="c sm">2026-10-24</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a> <a href="https://leetcode.com/discuss/post/8513477">8513477</a> <a href="https://leetcode.com/discuss/post/8586085">8586085</a></td></tr><tr><td class="c">10</td><td><b>AI-assisted development concepts</b> <span class="muted">· E</span>
+            <div class="sm">genai in the sdlc; effective prompts; token constraints; ai productivity</div>
+            <div class="sm muted">Discuss Generative AI and how it can be used across the software development lifecycle, after two DSA problems.</div></td>
+            <td class="c">2</td><td class="sm">Amazon, Salesforce</td><td class="c sm">2026-09-04</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8488321">8488321</a> <a href="https://leetcode.com/discuss/post/8501565">8501565</a></td></tr><tr><td class="c">11</td><td><b>Caching concepts</b> <span class="muted">· E</span>
+            <div class="sm">caching strategy for product data; lru vs lfu vs hybrid eviction; performance, scalability and memory trade-offs; caching</div>
+            <div class="sm muted">Scenario-based assessment on caching frequently accessed product information and choosing LRU, LFU or hybrid eviction strategies.</div></td>
+            <td class="c">2</td><td class="sm">Amazon, Adobe</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8483965">8483965</a> <a href="https://leetcode.com/discuss/post/8618307">8618307</a></td></tr><tr><td class="c">12</td><td><b>Cloud and infrastructure concepts</b> <span class="muted">· M</span>
+            <div class="sm">vps; kubernetes; multi-cloud setups</div>
+            <div class="sm muted">Teradata&#x27;s resume round for a Senior Cloud Engineer role mostly probed cloud knowledge such as VPS, Kubernetes and multi-cloud setups.</div></td>
+            <td class="c">1</td><td class="sm">Teradata</td><td class="c sm">2026-11-19</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8617905">8617905</a></td></tr><tr><td class="c">13</td><td><b>Frontend and JavaScript concepts</b> <span class="muted">· M</span>
+            <div class="sm">event loop; microtask vs macrotask queues; debouncing vs throttling; react fiber reconciliation; batched updates and priorities; starttransition/usetransition; this binding via bind/call/apply/arrow</div>
+            <div class="sm muted">Explain the JS event loop and micro/macrotask queues, debouncing vs throttling, React Fiber reconciliation, and ways to control the this keyword.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-07-30</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8430934">8430934</a></td></tr><tr><td class="c">14</td><td><b>Java and Spring Boot concepts</b> <span class="muted">· E</span>
+            <div class="sm">hashmap internals; multithreading; dependency injection; rest apis; spring boot annotations</div>
+            <div class="sm muted">Answer Java and Spring Boot questions on HashMap internals, multithreading, dependency injection, REST APIs and Spring Boot annotations.</div></td>
+            <td class="c">1</td><td class="sm">Rippling</td><td class="c sm">2026-10-29</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8593377">8593377</a></td></tr><tr><td class="c">15</td><td><b>Mobile app architecture and performance concepts</b> <span class="muted">· E</span>
+            <div class="sm">memory leaks; ui jank; anr; crashes; crashlytics and app inspection; androidviewmodel vs viewmodel; app layering</div>
+            <div class="sm muted">Explain how to measure and diagnose app performance (memory leaks, UI jank, ANRs, crashes, slow IO), AndroidViewModel vs ViewModel, and app layering.</div></td>
+            <td class="c">1</td><td class="sm">Adobe</td><td class="c sm">2026-08-09</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8450838">8450838</a></td></tr><tr><td class="c">16</td><td><b>Operating system concepts</b> <span class="muted">· M</span>
+            <div class="sm">paging; virtual memory; physical vs virtual addressing; ram vs ssd vs hard disk</div>
+            <div class="sm muted">Microsoft Azure loop repeatedly probed OS concepts: paging, virtual memory, and physical vs virtual addressing across RAM, SSD and hard disk.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-08-23</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8477884">8477884</a></td></tr><tr><td class="c">17</td><td><b>Operating systems concepts</b> <span class="muted">· M</span>
+            <div class="sm">linux cp implementation; operating system internals; c++ low-level concepts</div>
+            <div class="sm muted">Explain how you would implement the Linux cp command, leading into deep OS and C++ low-level concept questions.</div></td>
+            <td class="c">1</td><td class="sm">Microsoft</td><td class="c sm">2026-08-15</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8462091">8462091</a></td></tr><tr><td class="c">18</td><td><b>Reliability and observability concepts</b> <span class="muted">· M</span>
+            <div class="sm">golden signals; monitoring parameters; incident troubleshooting; 99.99% availability; reliability parameters</div>
+            <div class="sm muted">Given a system&#x27;s architecture, discuss monitoring metrics and golden signals, incident troubleshooting steps, and reliability measures to sustain 99.99% availability.</div></td>
+            <td class="c">1</td><td class="sm">Atlassian</td><td class="c sm">2026-08-25</td>
+            <td class="sm"><a href="https://leetcode.com/discuss/post/8482394">8482394</a></td></tr></tbody></table>
+    </body></html>

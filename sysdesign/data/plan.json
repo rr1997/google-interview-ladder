@@ -1,0 +1,1794 @@
+{
+ "start": "2026-12-04",
+ "quota": {
+  "HLD": 12,
+  "LLD": 9,
+  "MLSD": 4,
+  "GenAI": 5
+ },
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-12-04",
+   "track": "HLD",
+   "topic": "Design a rate limiter",
+   "difficulty": "E",
+   "count": 10,
+   "companies": {
+    "Amazon": 3,
+    "Walmart": 2,
+    "Teradata": 1,
+    "Atlassian": 1,
+    "Oracle": 1,
+    "Flipkart": 1,
+    "Adobe": 1
+   },
+   "focus": [
+    "rate limiter placement",
+    "config storage",
+    "rate limiting algorithms",
+    "trade-offs",
+    "fixed window",
+    "sliding window",
+    "token bucket",
+    "distributed rate limiting"
+   ],
+   "follow_ups": [
+    "Where will you place the rate limiter?",
+    "Where will the config files be stored?",
+    "What if you want to avoid the network latency of calling a Redis cluster?"
+   ],
+   "samples": [
+    {
+     "q": "Teradata HLD round for a Senior Cloud Engineer role: design a rate limiter and answer the interviewer's follow-ups.",
+     "company": "Teradata",
+     "date": "2026-11-19",
+     "level": "Senior Cloud Engineer",
+     "post": 8617905,
+     "details": null
+    },
+    {
+     "q": "Design a rate limiter: where to place it, where to store its configuration, which algorithms to use, and their trade-offs.",
+     "company": "Atlassian",
+     "date": "2026-10-23",
+     "level": "Backend Engineer II",
+     "post": 8585621,
+     "details": "Remaining ~20 minutes of a 45-minute technical screen."
+    },
+    {
+     "q": "Walmart SSE managerial round, which was fully technical, included a rate limiter design alongside a tree question and project architecture.",
+     "company": "Walmart",
+     "date": "2026-09-24",
+     "level": "SSE",
+     "post": 8537336,
+     "details": null
+    },
+    {
+     "q": "Design a rate limiter, comparing fixed window, sliding window and token bucket, and making it work across multiple application instances.",
+     "company": "Amazon",
+     "date": "2026-09-13",
+     "level": "SDE2",
+     "post": 8519174,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8317368,
+    8426283,
+    8428653,
+    8477884,
+    8519174,
+    8537336,
+    8585621,
+    8617905
+   ]
+  },
+  {
+   "day": 2,
+   "date": "2026-12-05",
+   "track": "LLD",
+   "topic": "Design an LRU/LFU cache (LLD)",
+   "difficulty": "E",
+   "count": 11,
+   "companies": {
+    "Amazon": 5,
+    "Microsoft": 2,
+    "LotusFlare": 1,
+    "Salesforce": 1,
+    "LinkedIn": 1,
+    "Adobe": 1
+   },
+   "focus": [
+    "lru eviction",
+    "dependency tracking",
+    "topological sort",
+    "strategy pattern",
+    "evictor interface",
+    "lru and lfu eviction",
+    "class and interface design",
+    "hashmap + doubly linked list"
+   ],
+   "follow_ups": [
+    "How would you support a TTL on entries?",
+    "Extend the design to an LFU cache",
+    "Must a moved node be deleted and recreated, or can it be repositioned?",
+    "Should the cache store only file path/name or the content?",
+    "Modify the cache to store the file content itself"
+   ],
+   "samples": [
+    {
+     "q": "Turn the LRU cache problem into an object-oriented design: interfaces plus an Evictor with LRU and LFU implementations via the strategy pattern, in 30 minutes.",
+     "company": "Amazon",
+     "date": "2026-11-24",
+     "level": "SDE 1",
+     "post": 8623926,
+     "details": "30 minutes after LP questions; multiple classes and interfaces expected."
+    },
+    {
+     "q": "In a low-level design round, implement an LRU cache with a hash map and doubly linked list, then extend it to support TTL.",
+     "company": "Amazon",
+     "date": "2026-11-19",
+     "level": "SDE II",
+     "post": 8618120,
+     "details": null
+    },
+    {
+     "q": "LotusFlare onsite: implement an LRU cache with test cases, in a round that also had detailed Java questions and system design.",
+     "company": "LotusFlare",
+     "date": "2026-11-14",
+     "level": null,
+     "post": 8612509,
+     "details": null
+    },
+    {
+     "q": "Implement a production-ready LRU cache from scratch using clean OOP design, then extend the solution to an LFU cache.",
+     "company": "Salesforce",
+     "date": "2026-09-10",
+     "level": "AMTS",
+     "post": 8514030,
+     "details": "Emphasis on production-ready, maintainable code using OOP concepts; a working implementation was expected by the end of the round."
+    }
+   ],
+   "post_ids": [
+    8376181,
+    8426715,
+    8428653,
+    8457154,
+    8470010,
+    8477383,
+    8513597,
+    8514030,
+    8612509,
+    8618120,
+    8623926
+   ]
+  },
+  {
+   "day": 3,
+   "date": "2026-12-06",
+   "track": "GenAI",
+   "topic": "Design an AI agent with tools",
+   "difficulty": "M",
+   "count": 5,
+   "companies": {
+    "Atlassian": 1,
+    "Google": 1,
+    "Hallmark Global Technologies": 1,
+    "Solytics Partners": 1,
+    "Tekion": 1
+   },
+   "focus": [
+    "multi-source enterprise retrieval",
+    "agentic reasoning over retrieved context",
+    "reliable, useful answers",
+    "blocker and dependency detection",
+    "production genai use cases",
+    "agentic workflow design",
+    "google ads automation",
+    "llm deployment challenges at scale"
+   ],
+   "follow_ups": [
+    "What agents would you create, and how many?",
+    "How would you orchestrate the agents?",
+    "What would the overall architecture look like?"
+   ],
+   "samples": [
+    {
+     "q": "Design a LangGraph multi-agent healthcare management system covering appointments, prescriptions, billing, patient records and insurance eligibility verification.",
+     "company": "Hallmark Global Technologies",
+     "date": "2026-11-23",
+     "level": "Senior AI Engineer",
+     "post": 8622649,
+     "details": "Modules: patient appointment management, prescription management, billing management, patient management and insurance eligibility verification; implement with LangGraph."
+    },
+    {
+     "q": "Design an agentic enterprise assistant answering natural-language questions about project and team status by retrieving and reasoning over data from multiple enterprise tools.",
+     "company": "Atlassian",
+     "date": "2026-11-18",
+     "level": "Forward Deployed Engineer",
+     "post": 8617166,
+     "details": "New customer's information is scattered across many enterprise tools; questions cover recent developments across business/product areas, risks to upcoming releases, and blocked work with dependencies and reasons."
+    },
+    {
+     "q": "Given three APIs where each output feeds the next, decide how to automate the chain: an XGBoost model, an LLM, or an n8n workflow.",
+     "company": "Solytics Partners",
+     "date": "2026-10-23",
+     "level": "Data Scientist (GenAI, campus)",
+     "post": 8584474,
+     "details": "Three APIs called in sequence; the output of one API is the input to the next."
+    },
+    {
+     "q": "Design a multi-tenant platform that runs long-lived AI agents for other applications, with tool calls, human approval, chained workflows, sandboxing and crash-safe execution.",
+     "company": "Tekion",
+     "date": "2026-09-27",
+     "level": "Staff Software Engineer (AI)",
+     "post": 8542635,
+     "details": "Agents call tools, run minutes to hours and may pause for human approval; steps chain into workflows with branches, loops and fan-out; isolated sandboxes on a shared limited compute pool; fire-and-forget or live step-by-step watching; no data loss on crashes."
+    }
+   ],
+   "post_ids": [
+    8438763,
+    8542635,
+    8584474,
+    8617166,
+    8622649
+   ]
+  },
+  {
+   "day": 4,
+   "date": "2026-12-07",
+   "track": "MLSD",
+   "topic": "Design a recommendation system",
+   "difficulty": "M",
+   "count": 6,
+   "companies": {
+    "LinkedIn": 2,
+    "eBay": 1,
+    "Amazon": 1,
+    "Atlassian": 1,
+    "Meta": 1
+   },
+   "focus": [
+    "co-purchase associations from order history",
+    "order events to aggregation pipeline",
+    "precomputed recommendation store",
+    "caching",
+    "scalable storage (nosql/elasticsearch)",
+    "clarifying requirements before fr/nfr",
+    "depth on each component via side questions",
+    "cold start"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "In the managerial round, explain how you would improve eBay's recommendation system.",
+     "company": "eBay",
+     "date": "2026-06-10",
+     "level": "Data Science",
+     "post": 8325645,
+     "details": null
+    },
+    {
+     "q": "Design Amazon's 'people who bought this also bought that' product recommendation system using order history.",
+     "company": "Amazon",
+     "date": "2026-03-10",
+     "level": "SDE 2",
+     "post": 7638107,
+     "details": null
+    },
+    {
+     "q": "Design a recommendation-style ML system while answering many side questions that test depth on each topic.",
+     "company": "Atlassian",
+     "date": "2026-01-19",
+     "level": "MLE P40",
+     "post": 7505865,
+     "details": null
+    },
+    {
+     "q": "Design a video recommendation system for Instagram.",
+     "company": "Meta",
+     "date": "2025-12-14",
+     "level": "IC6 MLE",
+     "post": 7413972,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    7405614,
+    7413972,
+    7505865,
+    7638107,
+    8325645
+   ]
+  },
+  {
+   "day": 5,
+   "date": "2026-12-08",
+   "track": "HLD",
+   "topic": "Design a notification system",
+   "difficulty": "M",
+   "count": 9,
+   "companies": {
+    "Salesforce": 3,
+    "Zomato": 2,
+    "Microsoft": 1,
+    "Razorpay": 1,
+    "Amazon": 1,
+    "Oracle": 1
+   },
+   "focus": [
+    "scalability",
+    "duplicate prevention",
+    "priority levels",
+    "templates",
+    "user preferences",
+    "do-not-disturb",
+    "resilience",
+    "availability"
+   ],
+   "follow_ups": [
+    "Why MySQL vs PostgreSQL for this design?",
+    "What happens if a poison message enters the stream, and how do you debug and fix it?",
+    "Where would you add a circuit breaker?",
+    "How would you prevent race conditions among consumers?",
+    "How would you implement a DLQ pattern for Kafka?"
+   ],
+   "samples": [
+    {
+     "q": "Salesforce onsite R2: design a notification service with high/low priority, templates, user preferences and do-not-disturb, plus an in-depth Kafka discussion.",
+     "company": "Salesforce",
+     "date": "2026-08-23",
+     "level": "Senior Software Engineer",
+     "post": 8477884,
+     "details": "NotificationPriority high/low, templates, user preferences and user DND; discuss scalability, resilience and availability."
+    },
+    {
+     "q": "In the same Microsoft Azure HLD round, design the notification service alongside the multi-tenant OTP service.",
+     "company": "Microsoft",
+     "date": "2026-08-23",
+     "level": "Senior Software Engineer",
+     "post": 8477884,
+     "details": null
+    },
+    {
+     "q": "Design part of a notification delivery service.",
+     "company": "Razorpay",
+     "date": "2026-08-18",
+     "level": null,
+     "post": 8467184,
+     "details": null
+    },
+    {
+     "q": "Design a system letting third-party services like Spotify broadcast or notify users about newly launched features through Amazon Alexa.",
+     "company": "Amazon",
+     "date": "2026-08-12",
+     "level": "SDE II",
+     "post": 8457154,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8372399,
+    8377019,
+    8385519,
+    8428080,
+    8428653,
+    8457154,
+    8467184,
+    8477884
+   ]
+  },
+  {
+   "day": 6,
+   "date": "2026-12-09",
+   "track": "LLD",
+   "topic": "Design a rate limiter (LLD)",
+   "difficulty": "E",
+   "count": 11,
+   "companies": {
+    "Amazon": 3,
+    "LotusFlare": 1,
+    "Atlassian": 1,
+    "Uber": 1,
+    "PhonePe": 1,
+    "Adobe": 1,
+    "LinkedIn": 1,
+    "Razorpay": 1,
+    "Zomato": 1
+   },
+   "focus": [
+    "sliding window",
+    "token bucket",
+    "fixed window",
+    "running code",
+    "test cases",
+    "object-oriented code",
+    "single-client rate limiting",
+    "multi-client scale-up"
+   ],
+   "follow_ups": [
+    "How would you rate-limit multiple clients?",
+    "What happens when concurrent requests arrive at the same instant?",
+    "How do you rate limit across multiple application instances?",
+    "How do you keep limits consistent in a distributed setup?",
+    "Extension round: implement a sliding-window rate limiter in a concurrent environment"
+   ],
+   "samples": [
+    {
+     "q": "LotusFlare onsite: implement a rate limiter with running test cases, followed by an in-depth resume discussion.",
+     "company": "LotusFlare",
+     "date": "2026-11-14",
+     "level": null,
+     "post": 8612509,
+     "details": null
+    },
+    {
+     "q": "Write object-oriented code for a single-client rate limiter, then explain extending it to multiple clients, within a strict 45-minute screen.",
+     "company": "Atlassian",
+     "date": "2026-10-23",
+     "level": "Backend Engineer II",
+     "post": 8585621,
+     "details": "45-minute screen with about 20-25 minutes for this coding part; the multi-client scale-up was discussed as an approach only."
+    },
+    {
+     "q": "Coding screen: implement the working core of a rate limiter (candidate built it in C++ using a queue).",
+     "company": "Uber",
+     "date": "2026-10-01",
+     "level": "L5A",
+     "post": 8549567,
+     "details": null
+    },
+    {
+     "q": "Design a rate limiter as an object-oriented low-level design (candidate used C++) in a 45-minute slot.",
+     "company": "Amazon",
+     "date": "2026-09-23",
+     "level": "SDE1",
+     "post": 8535500,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8377019,
+    8382736,
+    8464434,
+    8475477,
+    8483965,
+    8512004,
+    8521767,
+    8535500,
+    8549567,
+    8585621,
+    8612509
+   ]
+  },
+  {
+   "day": 7,
+   "date": "2026-12-10",
+   "track": "HLD",
+   "topic": "Design ticket booking (BookMyShow)",
+   "difficulty": "M",
+   "count": 6,
+   "companies": {
+    "Amazon": 4,
+    "Apple": 1,
+    "Zomato": 1
+   },
+   "focus": [
+    "functional and non-functional requirements",
+    "services and responsibilities",
+    "apis and data models",
+    "database choice",
+    "concurrent bookings with limited seats",
+    "caching",
+    "scaling for traffic spikes",
+    "bottlenecks and trade-offs"
+   ],
+   "follow_ups": [
+    "How does the architecture handle sudden traffic spikes?",
+    "How would you improve booking UX for a high-traffic popular event?",
+    "How does the system handle two customers selecting the same seat at the same time?"
+   ],
+   "samples": [
+    {
+     "q": "Design an event management system with ticket booking that handles concurrent bookings for limited seats and sudden traffic spikes.",
+     "company": "Amazon",
+     "date": "2026-11-25",
+     "level": "SDE-2",
+     "post": 8624146,
+     "details": null
+    },
+    {
+     "q": "Design an event management system with ticket booking that handles concurrent bookings for limited seats and sudden traffic spikes.",
+     "company": "Amazon",
+     "date": "2026-11-04",
+     "level": "SDE-2",
+     "post": 8601845,
+     "details": null
+    },
+    {
+     "q": "Design an event management system where users search events, view details and book or cancel tickets, without double booking during demand spikes.",
+     "company": "Amazon",
+     "date": "2026-11-03",
+     "level": null,
+     "post": 8600739,
+     "details": "Search by location, category, date and popularity; organizers create and manage events; read-heavy (about 1M searches, 100K detail views, 10K bookings); strong consistency for bookings; low-latency discovery; 100x spikes for popular events."
+    },
+    {
+     "q": "Design a ticket booking system at a high level, in the same round as the design-pattern code review.",
+     "company": "Apple",
+     "date": "2026-09-06",
+     "level": null,
+     "post": 8504935,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8331559,
+    8423184,
+    8504935,
+    8600739,
+    8601845,
+    8624146
+   ]
+  },
+  {
+   "day": 8,
+   "date": "2026-12-11",
+   "track": "GenAI",
+   "topic": "Design a RAG document chatbot",
+   "difficulty": "M",
+   "count": 5,
+   "companies": {
+    "Teradata": 2,
+    "Adobe": 1,
+    "Hallmark Global Technologies": 1,
+    "Nike": 1
+   },
+   "focus": [
+    "company document knowledge base",
+    "retrieval-augmented generation",
+    "chunking strategy",
+    "embedding model and vector db",
+    "cross-encoder re-ranking",
+    "multi-tenant namespace isolation",
+    "hallucination mitigation",
+    "citations"
+   ],
+   "follow_ups": [
+    "Which tools and technologies would you choose, and why?"
+   ],
+   "samples": [
+    {
+     "q": "Act as architect and design an end-to-end RAG system over one million documents of about 50 MB each, justifying every tool and technology choice.",
+     "company": "Hallmark Global Technologies",
+     "date": "2026-11-23",
+     "level": "Senior AI Engineer",
+     "post": 8622649,
+     "details": "1 million documents, each roughly 50 MB; design the full end-to-end RAG architecture as the architect and justify the tools and technologies chosen."
+    },
+    {
+     "q": "Teradata Senior AI Engineer round: design a service that answers user queries from a knowledge base of company documents, essentially a RAG chatbot.",
+     "company": "Teradata",
+     "date": "2026-11-19",
+     "level": "Senior AI Engineer",
+     "post": 8617905,
+     "details": null
+    },
+    {
+     "q": "Design a RAG system over an organization's internal data, including integration with external tools.",
+     "company": "Teradata",
+     "date": "2026-10-06",
+     "level": "Cloud AI Engineer",
+     "post": 8559932,
+     "details": "Corpus is the organization's internal data; the system must integrate with external tools."
+    },
+    {
+     "q": "Design a RAG pipeline that ingests and processes PDF documents for retrieval-augmented question answering.",
+     "company": "Nike",
+     "date": "2026-08-11",
+     "level": "SWE AI",
+     "post": 8454639,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8317558,
+    8454639,
+    8559932,
+    8617905,
+    8622649
+   ]
+  },
+  {
+   "day": 9,
+   "date": "2026-12-12",
+   "track": "LLD",
+   "topic": "Design a notification service (LLD)",
+   "difficulty": "M",
+   "count": 10,
+   "companies": {
+    "Amazon": 5,
+    "Salesforce": 1,
+    "Project44": 1,
+    "Microsoft": 1,
+    "PhonePe": 1,
+    "Adobe": 1
+   },
+   "focus": [
+    "extensibility",
+    "factory pattern",
+    "strategy pattern",
+    "singleton pattern",
+    "key classes, fields and methods",
+    "news ingestion",
+    "user preferences",
+    "matching news to preferences"
+   ],
+   "follow_ups": [
+    "If a user changes preferences, which services or components are affected?",
+    "How would you support new notification types in future?",
+    "How would you add more delivery channels?",
+    "What if we need to support a new channel like WhatsApp in 3 months?"
+   ],
+   "samples": [
+    {
+     "q": "Design classes for a news alert and subscription system covering news ingestion, user preferences, matching news to preferences and notification delivery.",
+     "company": "Salesforce",
+     "date": "2026-11-19",
+     "level": "SMTS",
+     "post": 8617812,
+     "details": null
+    },
+    {
+     "q": "Extra LLD round requested by HR: design a notification system's entities, classes and relationships using object-oriented design.",
+     "company": "Amazon",
+     "date": "2026-11-14",
+     "level": "SDE-2",
+     "post": 8612260,
+     "details": "Only about 30 minutes of design after 10-15 minutes were lost to CoderPad issues."
+    },
+    {
+     "q": "Design a notification system where users have configured channels such as SMS and email, emphasising design patterns, error handling and extensibility.",
+     "company": "Amazon",
+     "date": "2026-10-22",
+     "level": "L5",
+     "post": 8584198,
+     "details": "Multiple channels (SMS, email); multiple users, each with configured channels."
+    },
+    {
+     "q": "Project44 LLD round for an SSE/SDE-3 role: design a notification system.",
+     "company": "Project44",
+     "date": "2026-09-24",
+     "level": "SSE/SDE-3",
+     "post": 8537336,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8315111,
+    8317558,
+    8382058,
+    8423184,
+    8462091,
+    8536211,
+    8537336,
+    8584198,
+    8612260,
+    8617812
+   ]
+  },
+  {
+   "day": 10,
+   "date": "2026-12-13",
+   "track": "HLD",
+   "topic": "Design video streaming (YouTube/Netflix)",
+   "difficulty": "M",
+   "count": 5,
+   "companies": {
+    "Amazon": 5
+   },
+   "focus": [
+    "s3 presigned urls",
+    "blob storage",
+    "video post-processing",
+    "multiple video qualities",
+    "manifest files",
+    "elasticsearch search",
+    "chunked uploads",
+    "cdn delivery"
+   ],
+   "follow_ups": [
+    "How would you scale it?"
+   ],
+   "samples": [
+    {
+     "q": "Design a TikTok-like short-video watching platform.",
+     "company": "Amazon",
+     "date": "2026-12-02",
+     "level": "L5 Front End Dev",
+     "post": 8631352,
+     "details": null
+    },
+    {
+     "q": "Design a YouTube-like video storage system supporting uploading, downloading, watching and searching videos.",
+     "company": "Amazon",
+     "date": "2026-08-24",
+     "level": "SDE 2",
+     "post": 8479719,
+     "details": "Functional requirements: upload, download, watch and search videos; designed on the Bluescape whiteboard."
+    },
+    {
+     "q": "Design a YouTube-like video storage system supporting upload, download, watch and search, then explain how to scale it.",
+     "company": "Amazon",
+     "date": "2026-08-18",
+     "level": "SDE 2",
+     "post": 8468910,
+     "details": "Functional requirements: upload, download, watch and search videos; drawn on the Bluescape whiteboard in a senior engineering manager round."
+    },
+    {
+     "q": "Design a YouTube-like video storage system supporting upload, download, watch and search, then explain how to scale it.",
+     "company": "Amazon",
+     "date": "2026-08-03",
+     "level": "SDE 2",
+     "post": 8438344,
+     "details": "Functional requirements: upload, download, watch and search videos; drawn on the Bluescape whiteboard in a senior engineering manager round."
+    }
+   ],
+   "post_ids": [
+    8315111,
+    8438344,
+    8468910,
+    8479719,
+    8631352
+   ]
+  },
+  {
+   "day": 11,
+   "date": "2026-12-14",
+   "track": "MLSD",
+   "topic": "Design search ranking",
+   "difficulty": "M",
+   "count": 2,
+   "companies": {
+    "eBay": 1,
+    "Microsoft": 1
+   },
+   "focus": [
+    "ingestion and indexing",
+    "inverted index plus geo index",
+    "semantic matching",
+    "hybrid retrieval (bm25 + embeddings)",
+    "ranking",
+    "personalization signals"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Director-round discussion on designing search and ranking for eBay's marketplace.",
+     "company": "eBay",
+     "date": "2026-06-10",
+     "level": "Data Science",
+     "post": 8325645,
+     "details": null
+    },
+    {
+     "q": "Design a local search API for queries like 'plumbers near X', covering ingestion, geo-aware indexing, hybrid BM25 plus embedding retrieval, and personalized ranking.",
+     "company": "Microsoft",
+     "date": "2026-04-02",
+     "level": "Senior",
+     "post": 7748215,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    7748215,
+    8325645
+   ]
+  },
+  {
+   "day": 12,
+   "date": "2026-12-15",
+   "track": "HLD",
+   "topic": "Design a calendar and meeting scheduler",
+   "difficulty": "M",
+   "count": 4,
+   "companies": {
+    "LinkedIn": 2,
+    "Uber": 1,
+    "Zomato": 1
+   },
+   "focus": [
+    "architecture",
+    "scalability",
+    "ap vs cp trade-off",
+    "exactly-once vs at-least-once delivery",
+    "email invitations",
+    "free/busy lookup",
+    "justifying each design decision",
+    "components"
+   ],
+   "follow_ups": [
+    "What if a user can create events under multiple calendars (work, personal)?"
+   ],
+   "samples": [
+    {
+     "q": "Design a calendaring website where users register, create events, invite others by email and see free/busy information of registered invitees.",
+     "company": "LinkedIn",
+     "date": "2026-11-19",
+     "level": "IC2",
+     "post": 8617718,
+     "details": "Invites go by email address; free/busy information is shown only for invitees whose email is already registered."
+    },
+    {
+     "q": "Design Google Calendar, discussing the overall architecture, key components, scalability and design decisions.",
+     "company": "LinkedIn",
+     "date": "2026-09-10",
+     "level": "IC2",
+     "post": 8513597,
+     "details": null
+    },
+    {
+     "q": "Design Google Calendar where users create, update and delete events with invitees, who can accept or decline invites.",
+     "company": "Uber",
+     "date": "2026-08-11",
+     "level": "SWE III",
+     "post": 8454718,
+     "details": "Scale to 10M DAU and 10k QPS."
+    },
+    {
+     "q": "Design Google Calendar for a UI role, explaining architecture, data flow, event management, scalability, user interactions and frontend design decisions.",
+     "company": "Zomato",
+     "date": "2026-06-26",
+     "level": "SDE-1 (UI)",
+     "post": 8359475,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8359475,
+    8454718,
+    8513597,
+    8617718
+   ]
+  },
+  {
+   "day": 13,
+   "date": "2026-12-16",
+   "track": "LLD",
+   "topic": "Design a task scheduler (LLD)",
+   "difficulty": "M",
+   "count": 9,
+   "companies": {
+    "Amazon": 3,
+    "Microsoft": 2,
+    "Rippling": 1,
+    "Salesforce": 1,
+    "Razorpay": 1,
+    "Walmart": 1
+   },
+   "focus": [
+    "priority-based execution",
+    "data structure choice",
+    "time complexity optimization",
+    "equal-priority tie-breaking",
+    "scaling to millions of tasks",
+    "delay-based triggering instead of polling",
+    "priority-based scheduling",
+    "ad hoc vs periodic jobs"
+   ],
+   "follow_ups": [
+    "How do you handle tasks with equal priority?",
+    "Can you optimize the time complexity?",
+    "How would this work for millions of tasks?",
+    "Why PriorityBlockingQueue rather than a DelayQueue or a normal queue?"
+   ],
+   "samples": [
+    {
+     "q": "Design an in-memory task scheduler supporting task insertion, deletion and priority-based execution, scaling to millions of tasks.",
+     "company": "Rippling",
+     "date": "2026-10-29",
+     "level": "SDE Intern",
+     "post": 8593377,
+     "details": "Insert, delete and execute tasks by priority; asked in the DSA round and solved in Java."
+    },
+    {
+     "q": "Salesforce LLD round: design a job scheduler that triggers jobs using delays instead of polling.",
+     "company": "Salesforce",
+     "date": "2026-08-23",
+     "level": "Senior Software Engineer",
+     "post": 8477884,
+     "details": null
+    },
+    {
+     "q": "Design and implement a job scheduler.",
+     "company": "Microsoft",
+     "date": "2026-08-23",
+     "level": "SDE-2 (L61/L62)",
+     "post": 8477383,
+     "details": null
+    },
+    {
+     "q": "Design a job scheduler that executes jobs by priority (LOW/MEDIUM/HIGH) and type (ad hoc or periodic), accepting both background and foreground requests.",
+     "company": "Amazon",
+     "date": "2026-08-10",
+     "level": "SDE II",
+     "post": 8452606,
+     "details": "Pen-and-paper round in the Amazon office; interviewer reduced scope and accepted an oral explanation of the scheduling logic."
+    }
+   ],
+   "post_ids": [
+    8310700,
+    8334514,
+    8363946,
+    8382736,
+    8426715,
+    8452606,
+    8477383,
+    8477884,
+    8593377
+   ]
+  },
+  {
+   "day": 14,
+   "date": "2026-12-17",
+   "track": "GenAI",
+   "topic": "Design an LLM evaluation system",
+   "difficulty": "M",
+   "count": 3,
+   "companies": {
+    "Quantum Capital AI Labs": 2,
+    "Tekion": 1
+   },
+   "focus": [
+    "testing strategy for ai products",
+    "functional and non-functional testing",
+    "quality and reliability validation",
+    "usability",
+    "rag testing",
+    "llm validation points",
+    "ai testing challenges",
+    "response quality evaluation"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Build an evaluation (eval) pipeline to measure the quality of a RAG system.",
+     "company": "Tekion",
+     "date": "2026-09-27",
+     "level": "Staff Software Engineer (AI)",
+     "post": 8542635,
+     "details": null
+    },
+    {
+     "q": "How would you test an internal ChatGPT-like product, and what test scenarios would you consider for an AI-powered conversational application?",
+     "company": "Quantum Capital AI Labs",
+     "date": "2026-06-16",
+     "level": "Founding QA (7 YoE)",
+     "post": 8337180,
+     "details": null
+    },
+    {
+     "q": "How would you test a RAG system, what are the key validation points and challenges for LLM apps, and how do you evaluate response quality and accuracy?",
+     "company": "Quantum Capital AI Labs",
+     "date": "2026-06-16",
+     "level": "Founding QA (7 YoE)",
+     "post": 8337180,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8337180,
+    8542635
+   ]
+  },
+  {
+   "day": 15,
+   "date": "2026-12-18",
+   "track": "HLD",
+   "topic": "Design a distributed job scheduler",
+   "difficulty": "M",
+   "count": 4,
+   "companies": {
+    "Amazon": 2,
+    "Oracle": 1,
+    "PhonePe": 1
+   },
+   "focus": [
+    "scalability",
+    "data schema and tables",
+    "mongodb vs dynamodb",
+    "queue vs in-memory scheduling",
+    "kafka integration",
+    "error handling",
+    "defending choices under pushback",
+    "kahn's algorithm for dependencies"
+   ],
+   "follow_ups": [
+    "Why MongoDB vs DynamoDB?",
+    "Queue-based system or in-memory system?",
+    "How do you handle errors in the Kafka integration?"
+   ],
+   "samples": [
+    {
+     "q": "Design a scalable job scheduler for one-time and periodic jobs, covering schema, database choice, queueing and Kafka error handling.",
+     "company": "Amazon",
+     "date": "2026-10-22",
+     "level": "L5",
+     "post": 8584198,
+     "details": "Single-run and periodic jobs; data schema and tables; high-level design for scalability."
+    },
+    {
+     "q": "Design a job scheduler that runs jobs with dependencies, covering ordering, queues, partitioning, failure handling and retries.",
+     "company": "Amazon",
+     "date": "2026-10-04",
+     "level": "SDE 2",
+     "post": 8554896,
+     "details": null
+    },
+    {
+     "q": "Oracle Cloud HLD: design a message scheduler, similar to a job scheduler, delivering each scheduled message to up to 10k users within one second.",
+     "company": "Oracle",
+     "date": "2026-08-23",
+     "level": "Senior Software Engineer",
+     "post": 8477884,
+     "details": "At the scheduled time a message may go to 1-10k users; delivery must happen within 1 second of the scheduled time."
+    },
+    {
+     "q": "PhonePe system design: design a job scheduler, with deep dives on latency, scalability and trade-offs.",
+     "company": "PhonePe",
+     "date": "2026-07-07",
+     "level": "Software Engineer (3-5 YOE)",
+     "post": 8382058,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8382058,
+    8477884,
+    8554896,
+    8584198
+   ]
+  },
+  {
+   "day": 16,
+   "date": "2026-12-19",
+   "track": "LLD",
+   "topic": "Design a parking lot",
+   "difficulty": "E",
+   "count": 5,
+   "companies": {
+    "Amazon": 2,
+    "Walmart": 1,
+    "PhonePe": 1,
+    "Uber": 1
+   },
+   "focus": [
+    "optimal spot allocation by vehicle size",
+    "availability tracking",
+    "data structure choice",
+    "ticket and receipt generation",
+    "extensibility for new features",
+    "peak vs off-peak pricing (missed by candidate)",
+    "slot allocation strategy",
+    "pricing strategy"
+   ],
+   "follow_ups": [
+    "Add new functionality to the basic design",
+    "Two cars arrive at once with one compact slot left: what happens?",
+    "Where exactly would you add synchronized?",
+    "What happens to the other nine gates while that lock is held?"
+   ],
+   "samples": [
+    {
+     "q": "Design a parking lot that returns the optimal spot for vehicles of different sizes while tracking spot availability.",
+     "company": "Amazon",
+     "date": "2026-10-12",
+     "level": "SDE-1",
+     "post": 8568929,
+     "details": "Asked as a basic LLD + DSA question in the hiring manager round."
+    },
+    {
+     "q": "Walmart SSE LLD round: design a parking lot.",
+     "company": "Walmart",
+     "date": "2026-09-24",
+     "level": "SSE",
+     "post": 8537336,
+     "details": null
+    },
+    {
+     "q": "Design a parking ticketing and receipt system, then extend it with new functionality such as peak vs off-peak hour pricing.",
+     "company": "Amazon",
+     "date": "2026-09-16",
+     "level": "SDE-I",
+     "post": 8525216,
+     "details": null
+    },
+    {
+     "q": "Machine-code a parking lot (floors, slots, allocation and pricing strategies, ticket issue and exit), then explain concurrent entry when two gates race for the last slot.",
+     "company": "PhonePe",
+     "date": "2026-09-14",
+     "level": null,
+     "post": 8521767,
+     "details": "Running code with a demo in main; follow-up scenario: ten entry gates, two cars arrive at the same instant, only one compact slot left."
+    }
+   ],
+   "post_ids": [
+    8423796,
+    8521767,
+    8525216,
+    8537336,
+    8568929
+   ]
+  },
+  {
+   "day": 17,
+   "date": "2026-12-20",
+   "track": "HLD",
+   "topic": "Design a URL shortener",
+   "difficulty": "M",
+   "count": 3,
+   "companies": {
+    "Uber": 2,
+    "Adobe": 1
+   },
+   "focus": [
+    "collision handling",
+    "url expiration",
+    "shorten and redirect apis",
+    "unique code generation",
+    "database selection",
+    "caching for heavy reads",
+    "sharding",
+    "fault tolerance"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Design a URL shortener at a high level in the last 15 minutes of the hiring manager round.",
+     "company": "Adobe",
+     "date": "2026-08-26",
+     "level": "MTS-2",
+     "post": 8483965,
+     "details": "Time-boxed to about 15 minutes at the end of the HM round."
+    },
+    {
+     "q": "Design a distributed URL shortener that works reliably at large scale.",
+     "company": "Uber",
+     "date": "2026-08-21",
+     "level": "SWE III",
+     "post": 8473431,
+     "details": null
+    },
+    {
+     "q": "Design a distributed URL shortener with shorten and redirect APIs that scales to very high redirect traffic.",
+     "company": "Uber",
+     "date": "2026-08-21",
+     "level": "SWE3",
+     "post": 8473417,
+     "details": "Cover shortening and redirect APIs, very high redirect traffic, read/write scalability, availability and fault tolerance, URL expiration and collision handling."
+    }
+   ],
+   "post_ids": [
+    8473417,
+    8473431,
+    8483965
+   ]
+  },
+  {
+   "day": 18,
+   "date": "2026-12-21",
+   "track": "MLSD",
+   "topic": "Design feed ranking",
+   "difficulty": "H",
+   "count": 1,
+   "companies": {
+    "LinkedIn": 1
+   },
+   "focus": [
+    "ranking vs retrieval model choice",
+    "dlrm / wide & deep for ranking",
+    "two-tower suits retrieval, not ranking",
+    "multi-task heads (like, comment, share)",
+    "multi-label sigmoid vs softmax loss",
+    "no pre-existing embeddings"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Design a second-pass ranker for LinkedIn's feed serving billions of users, with no pre-existing embeddings available.",
+     "company": "LinkedIn",
+     "date": "2025-12-18",
+     "level": "AI Engineer (IC2)",
+     "post": 7421217,
+     "details": "Feed serves billions of users; second-pass ranking stage over roughly 500 candidates; constraint: no pre-existing embeddings."
+    }
+   ],
+   "post_ids": [
+    7421217
+   ]
+  },
+  {
+   "day": 19,
+   "date": "2026-12-22",
+   "track": "LLD",
+   "topic": "Design a pub-sub system (LLD)",
+   "difficulty": "M",
+   "count": 5,
+   "companies": {
+    "Amazon": 2,
+    "Tekion": 1,
+    "Adobe": 1,
+    "Uber": 1
+   },
+   "focus": [
+    "event-type based routing",
+    "subscribe/unsubscribe",
+    "react context api",
+    "eventbus subscribe/unsubscribe/emit",
+    "pub/sub pattern",
+    "context api as dependency injection",
+    "redux as pub/sub internally",
+    "pub/sub vs observable pattern"
+   ],
+   "follow_ups": [
+    "Extend it to work across multiple monorepos",
+    "How does pub/sub differ from the observable pattern?"
+   ],
+   "samples": [
+    {
+     "q": "Tekion LLD round: design a pub/sub system.",
+     "company": "Tekion",
+     "date": "2026-09-24",
+     "level": "SSE/SDE-3",
+     "post": 8537336,
+     "details": null
+    },
+    {
+     "q": "Design a publish-subscribe system where publishers emit events by event type and every subscriber of that type receives them; subscribers can subscribe and unsubscribe.",
+     "company": "Amazon",
+     "date": "2026-09-13",
+     "level": "SDE2",
+     "post": 8519174,
+     "details": null
+    },
+    {
+     "q": "Design a publish-subscribe system where publishers send events of an event type to all subscribers of that type, with subscribe and unsubscribe support.",
+     "company": "Amazon",
+     "date": "2026-09-10",
+     "level": "SDE 2 (L5)",
+     "post": 8513742,
+     "details": null
+    },
+    {
+     "q": "Build a React feature to add books to a shared list from anywhere in the app, then extend it across multiple monorepos via an event bus.",
+     "company": "Adobe",
+     "date": "2026-07-30",
+     "level": "MTS-II",
+     "post": 8430934,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8351633,
+    8430934,
+    8513742,
+    8519174,
+    8537336
+   ]
+  },
+  {
+   "day": 20,
+   "date": "2026-12-23",
+   "track": "HLD",
+   "topic": "Design a metrics and logging system",
+   "difficulty": "M",
+   "count": 2,
+   "companies": {
+    "LinkedIn": 1,
+    "Apple": 1
+   },
+   "focus": [],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Design a metrics monitoring system, asked in the hiring manager round after a project deep-dive.",
+     "company": "LinkedIn",
+     "date": "2026-11-19",
+     "level": "IC2",
+     "post": 8617718,
+     "details": null
+    },
+    {
+     "q": "Design a logs monitoring system in the system design round of Apple's full-stack engineer loop.",
+     "company": "Apple",
+     "date": "2026-06-24",
+     "level": "Full Stack Software Engineer",
+     "post": 8354843,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8354843,
+    8617718
+   ]
+  },
+  {
+   "day": 21,
+   "date": "2026-12-24",
+   "track": "GenAI",
+   "topic": "Design a ChatGPT-style chat app",
+   "difficulty": "H",
+   "count": 2,
+   "companies": {
+    "Uber": 1,
+    "Tekion": 1
+   },
+   "focus": [
+    "new chat sessions",
+    "resuming previous chats",
+    "conversation history",
+    "token-by-token streaming",
+    "multi-tenant data isolation",
+    "conversation persistence",
+    "search across chat history",
+    "message editing"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Design a multi-tenant ChatGPT-style platform where AI responses stream token by token, conversations persist, users can edit messages and search their chat history.",
+     "company": "Tekion",
+     "date": "2026-09-27",
+     "level": "Staff Software Engineer (AI)",
+     "post": 8542635,
+     "details": "Many organizations (tenants) with isolated data; AI replies stream token by token; conversations are saved; users search across chat history and can edit previously sent messages."
+    },
+    {
+     "q": "Design a ChatGPT-like chat application where users can start new chats and continue previous conversations.",
+     "company": "Uber",
+     "date": "2026-09-08",
+     "level": "SDE 2",
+     "post": 8509983,
+     "details": "Requirements included starting a new chat, continuing a previous chat and other similar features."
+    }
+   ],
+   "post_ids": [
+    8509983,
+    8542635
+   ]
+  },
+  {
+   "day": 22,
+   "date": "2026-12-25",
+   "track": "HLD",
+   "topic": "Design file storage and sync (Dropbox)",
+   "difficulty": "M",
+   "count": 2,
+   "companies": {
+    "Amazon": 1,
+    "Walmart": 1
+   },
+   "focus": [],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Amazon OpenSearch team HLD round: design a file storage system like Google Drive.",
+     "company": "Amazon",
+     "date": "2026-11-19",
+     "level": null,
+     "post": 8617905,
+     "details": null
+    },
+    {
+     "q": "Walmart Senior Engineer system design round: design Google Drive.",
+     "company": "Walmart",
+     "date": "2026-07-29",
+     "level": "Senior Engineer",
+     "post": 8428653,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8428653,
+    8617905
+   ]
+  },
+  {
+   "day": 23,
+   "date": "2026-12-26",
+   "track": "LLD",
+   "topic": "Design a logging framework",
+   "difficulty": "M",
+   "count": 5,
+   "companies": {
+    "Amazon": 3,
+    "PhonePe": 1,
+    "Razorpay": 1
+   },
+   "focus": [
+    "class structure",
+    "in-memory log buffering",
+    "flushing to flash",
+    "fixed 96 kb capacity",
+    "multiple producer modules",
+    "class structure and responsibilities",
+    "design decisions",
+    "edge cases"
+   ],
+   "follow_ups": [
+    "Incorporate the interviewer's suggested improvements into the code"
+   ],
+   "samples": [
+    {
+     "q": "Design an in-memory logging system that collects logs from multiple modules and flushes them to a 96 KB flash partition.",
+     "company": "Amazon",
+     "date": "2026-10-11",
+     "level": "SDE2",
+     "post": 8567817,
+     "details": "Logs arrive from multiple modules and are flushed to a flash partition of 96 KB."
+    },
+    {
+     "q": "Machine coding: design and implement a logger library as a 6-hour take-home, then review it with the interviewer and add the suggested improvements.",
+     "company": "PhonePe",
+     "date": "2026-09-24",
+     "level": "Software Engineer (Backend, 3-5 YOE)",
+     "post": 8538192,
+     "details": "About 6 hours to code, submitted as a ZIP to HR; ~1-hour discussion afterwards; final deliverable is runnable code including the discussed improvements."
+    },
+    {
+     "q": "Design a logging framework with no explicit requirements, gathering requirements and laying out the class structure.",
+     "company": "Amazon",
+     "date": "2026-09-16",
+     "level": "SDE-2",
+     "post": 8523912,
+     "details": null
+    },
+    {
+     "q": "Build a logger that routes each log level to different destinations based on configuration, explicitly using design patterns rather than just working code.",
+     "company": "Razorpay",
+     "date": "2026-08-18",
+     "level": null,
+     "post": 8467184,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8430457,
+    8467184,
+    8523912,
+    8538192,
+    8567817
+   ]
+  },
+  {
+   "day": 24,
+   "date": "2026-12-27",
+   "track": "HLD",
+   "topic": "Design an e-commerce platform (Amazon)",
+   "difficulty": "M",
+   "count": 2,
+   "companies": {
+    "Walmart": 1,
+    "Microsoft": 1
+   },
+   "focus": [
+    "shopping cart",
+    "overall architecture",
+    "api design",
+    "data storage",
+    "product search",
+    "inventory system integration",
+    "checkout flow",
+    "scalability"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Walmart SSE HLD round: design an e-commerce shopping cart system.",
+     "company": "Walmart",
+     "date": "2026-09-24",
+     "level": "SSE",
+     "post": 8537336,
+     "details": null
+    },
+    {
+     "q": "Design an e-commerce shopping system with product search, filtering and sorting, product details, secure checkout and API integration with an existing inventory system.",
+     "company": "Microsoft",
+     "date": "2026-08-11",
+     "level": "L62",
+     "post": 8453723,
+     "details": "10M products; 1M users/day (~11 req/s); 10K orders/hour (~2.5 orders/s); 5-10 products per order."
+    }
+   ],
+   "post_ids": [
+    8453723,
+    8537336
+   ]
+  },
+  {
+   "day": 25,
+   "date": "2026-12-28",
+   "track": "MLSD",
+   "topic": "Design a content embedding platform",
+   "difficulty": "H",
+   "count": 1,
+   "companies": {
+    "Meta": 1
+   },
+   "focus": [
+    "general-purpose content embeddings",
+    "reuse across classification, recommendation and search"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Design an ML platform that generates general-purpose content embeddings for downstream classification, recommendation and search tasks.",
+     "company": "Meta",
+     "date": "2025-12-14",
+     "level": "IC6 MLE",
+     "post": 7413972,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    7413972
+   ]
+  },
+  {
+   "day": 26,
+   "date": "2026-12-29",
+   "track": "LLD",
+   "topic": "Design Splitwise",
+   "difficulty": "M",
+   "count": 4,
+   "companies": {
+    "Swiggy": 1,
+    "Rippling": 1,
+    "Salesforce": 1,
+    "Walmart": 1
+   },
+   "focus": [
+    "split types",
+    "working code",
+    "edge cases",
+    "classes and relationships",
+    "balance tracking",
+    "solid principles",
+    "design patterns",
+    "extensibility"
+   ],
+   "follow_ups": [
+    "How would you simplify debts between users?",
+    "How would you make the design extensible for new split types?"
+   ],
+   "samples": [
+    {
+     "q": "Design Splitwise in an LLD round, ending with full working code the interviewer checked for edge cases.",
+     "company": "Swiggy",
+     "date": "2026-11-07",
+     "level": "SDE-2",
+     "post": 8604140,
+     "details": "1 hour; interviewer first said code need not run, then midway required runnable code."
+    },
+    {
+     "q": "Design a Splitwise-like expense sharing system with users, groups, equal or percentage splits and balances between users, implemented in Java.",
+     "company": "Rippling",
+     "date": "2026-10-29",
+     "level": "SDE Intern",
+     "post": 8593377,
+     "details": "Add users, create groups, split expenses equally or by percentage, and track balances between users."
+    },
+    {
+     "q": "Gather requirements, identify entities and write clean production-level Splitwise code where one user's payment is split among others by a split type.",
+     "company": "Salesforce",
+     "date": "2026-08-14",
+     "level": "MTS",
+     "post": 8461169,
+     "details": "Input like 'USER1 1000 User2 User3 User4 User5 SplitType'; output what everyone owes whom and how much A owes B; working code not expected."
+    },
+    {
+     "q": "Design Splitwise in an IDE with users, groups, shared expenses, automatic splitting and balance settlement, implementing only the equal-split strategy.",
+     "company": "Walmart",
+     "date": "2026-06-03",
+     "level": "SDE III",
+     "post": 8310700,
+     "details": "Users manage profiles, create groups and add members, add expenses with amount, description and participants; expenses auto-split; view pairwise balances and settle up. Equal, percentage and exact splits should be supported, but only equal split implemented. Classes, interfaces and services expected, not fully working code."
+    }
+   ],
+   "post_ids": [
+    8310700,
+    8461169,
+    8593377,
+    8604140
+   ]
+  },
+  {
+   "day": 27,
+   "date": "2026-12-30",
+   "track": "GenAI",
+   "topic": "Design LLM serving at scale",
+   "difficulty": "H",
+   "count": 1,
+   "companies": {
+    "Amazon": 1
+   },
+   "focus": [
+    "requirement gathering",
+    "trade-offs"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Design ChatGPT with no explicit requirements given, driving requirement gathering and explaining trade-offs.",
+     "company": "Amazon",
+     "date": "2026-09-16",
+     "level": "SDE-2",
+     "post": 8523912,
+     "details": null
+    }
+   ],
+   "post_ids": [
+    8523912
+   ]
+  },
+  {
+   "day": 28,
+   "date": "2026-12-31",
+   "track": "HLD",
+   "topic": "Design a web crawler",
+   "difficulty": "M",
+   "count": 2,
+   "companies": {
+    "Microsoft": 1,
+    "Amazon": 1
+   },
+   "focus": [
+    "inverted indexing"
+   ],
+   "follow_ups": [],
+   "samples": [
+    {
+     "q": "Microsoft Azure AA round with a second team (30 minutes): design a web crawler and discuss inverted indexing.",
+     "company": "Microsoft",
+     "date": "2026-08-23",
+     "level": "Senior Software Engineer",
+     "post": 8477884,
+     "details": null
+    },
+    {
+     "q": "Design a web crawler in depth within only 20 minutes during a combined hiring-manager and HLD round.",
+     "company": "Amazon",
+     "date": "2026-06-28",
+     "level": "SDE-2",
+     "post": 8363946,
+     "details": "Only about 20 minutes were available, yet an in-depth design was expected."
+    }
+   ],
+   "post_ids": [
+    8363946,
+    8477884
+   ]
+  },
+  {
+   "day": 29,
+   "date": "2027-01-01",
+   "track": "LLD",
+   "topic": "Design food ordering (LLD)",
+   "difficulty": "M",
+   "count": 4,
+   "companies": {
+    "Flipkart": 2,
+    "Amazon": 1,
+    "Zomato": 1
+   },
+   "focus": [
+    "entity relationships",
+    "api and database design",
+    "order state transitions",
+    "concurrency and thread safety",
+    "idempotency",
+    "observer pattern scenarios",
+    "strategy, factory and state patterns",
+    "solid principles"
+   ],
+   "follow_ups": [
+    "Cross-questions on the observer pattern across many scenarios",
+    "WebSocket vs webhook vs SSE: when would you choose each?",
+    "Why these entities and class hierarchy, and where would you use interfaces?",
+    "How would you support multiple restaurants and multiple items per order?",
+    "How would you persist data with a database and redesign for production?",
+    "Two users order the last item simultaneously: how do you prevent negative inventory?"
+   ],
+   "samples": [
+    {
+     "q": "Low-level design of a pizza ordering system, asked in the phone screen for an L5 front-end developer role.",
+     "company": "Amazon",
+     "date": "2026-12-02",
+     "level": "L5 Front End Dev",
+     "post": 8631352,
+     "details": null
+    },
+    {
+     "q": "Design a Zomato-style food delivery system: entities, relationships, APIs, database schema and order state transitions, justifying every design choice.",
+     "company": "Zomato",
+     "date": "2026-10-24",
+     "level": "SDE-1",
+     "post": 8586085,
+     "details": "Entities: user, restaurant, menu, menu item, cart, order, order item, payment, delivery, delivery partner and order status."
+    },
+    {
+     "q": "Flipkart 90-minute machine coding: build a food delivery service supporting place, cancel and pickup order, with ratings and delivery-partner ranking as extras.",
+     "company": "Flipkart",
+     "date": "2026-08-23",
+     "level": "Senior Software Engineer",
+     "post": 8477884,
+     "details": "90 minutes; place/cancel/pickup order and a few more functions required; good to have: rating and delivery partner ranking."
+    },
+    {
+     "q": "Cleartrip (Flipkart group) machine coding: build an in-memory food ordering system with registration, catalog, price-sorted search, orders, history and cancellation.",
+     "company": "Flipkart",
+     "date": "2026-07-21",
+     "level": "SDE (Backend Engineer)",
+     "post": 8411392,
+     "details": "90 minutes; register users and restaurants, manage catalogs, search items sorted by price, place orders, fetch order history; bonus cancelOrder with inventory restoration. In-memory data structures only; a driver program demonstrating multiple test cases was mandatory."
+    }
+   ],
+   "post_ids": [
+    8411392,
+    8477884,
+    8586085,
+    8631352
+   ]
+  },
+  {
+   "day": 30,
+   "date": "2027-01-02",
+   "track": "HLD",
+   "topic": "Design search autocomplete",
+   "difficulty": "M",
+   "count": 2,
+   "companies": {
+    "Oracle": 1,
+    "Adobe": 1
+   },
+   "focus": [
+    "clarifying requirements first",
+    "ranking by last-used time",
+    "reusing existing search such as elasticsearch",
+    "provisioning and deployment in the control plane",
+    "trie prefix search",
+    "frequency storage",
+    "top suggestions",
+    "ranking improvements"
+   ],
+   "follow_ups": [
+    "How to handle millions of queries?",
+    "How to improve the ranking logic?",
+    "How to optimize for latency?",
+    "What are the scaling concerns?"
+   ],
+   "samples": [
+    {
+     "q": "Oracle Health IC4: design the AWS console search bar for finding services, ranked by last use, with emphasis on provisioning and deploying it in the control plane.",
+     "company": "Oracle",
+     "date": "2026-07-29",
+     "level": "IC4",
+     "post": 8428653,
+     "details": "Users search AWS services and results are ranked by when each was last used. The real ask was provisioning and deployment in Amazon's control plane, not building search from scratch."
+    },
+    {
+     "q": "Build YouTube-style search autocomplete with a frequency-aware trie, then scale it to millions of queries with better ranking and low latency.",
+     "company": "Adobe",
+     "date": "2026-06-06",
+     "level": "MTS-2",
+     "post": 8317368,
+     "details": "Started as a DSA question solved with a trie (prefix search, stored frequencies, top suggestions), then shifted to system-level scaling."
+    }
+   ],
+   "post_ids": [
+    8317368,
+    8428653
+   ]
+  }
+ ]
+}

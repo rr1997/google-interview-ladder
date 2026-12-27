@@ -1,0 +1,79 @@
+  Google: tag 183
+  Amazon: tag 285
+  Meta: tag 16
+  Apple: tag 31
+  Microsoft: tag 73
+  Netflix: tag 0
+  Uber: tag 17
+  PhonePe: tag 11
+  Flipkart: tag 22
+  Atlassian: tag 30
+  Salesforce: tag 68
+  Adobe: tag 15
+  LinkedIn: tag 18
+  Walmart: tag 20
+  Swiggy: tag 6
+  Zomato: tag 13
+  Razorpay: tag 2
+  CRED: tag 2
+  Stripe: tag 8
+  Airbnb: tag 5
+  Databricks: tag 4
+  Rippling: tag 16
+  OpenAI: tag 1
+  Anthropic: tag 2
+  keyword 'system design': 1495
+  keyword 'low level design': 1977
+  keyword 'high level design': 2000
+  keyword 'HLD': 385
+  keyword 'LLD': 488
+  keyword 'machine coding': 1679
+  keyword 'design round': 2000
+  keyword 'ML system design': 1603
+  keyword 'machine learning interview': 2000
+  keyword 'GenAI interview': 2000
+  keyword 'LLM interview': 2000
+  keyword 'AI engineer interview': 2000
+  keyword 'applied scientist interview': 2000
+candidates: 1361 found, 1154 interview posts for target companies
+  fetched 100/1154
+  fetched 200/1154
+  fetched 300/1154
+  fetched 400/1154
+  fetched 500/1154
+  fetched 600/1154
+  fetched 700/1154
+  fetched 800/1154
+  fetched 900/1154
+  fetched 1000/1154
+  fetched 1100/1154
+{
+ "posts_fetched": 1154,
+ "fetch_errors": 0,
+ "design_posts": 344,
+ "design_by_company": {
+  "Amazon": 135,
+  "Google": 53,
+  "Salesforce": 33,
+  "Microsoft": 30,
+  "Uber": 15,
+  "Adobe": 15,
+  "Flipkart": 15,
+  "Apple": 12,
+  "LinkedIn": 11,
+  "Atlassian": 11,
+  "Zomato": 9,
+  "Walmart": 9,
+  "Rippling": 8,
+  "PhonePe": 8,
+  "Meta": 5,
+  "Razorpay": 5,
+  "Swiggy": 5,
+  "Stripe": 3,
+  "Databricks": 2,
+  "CRED": 2,
+  "Anthropic": 1,
+  "Netflix": 1,
+  "Airbnb": 1
+ }
+}
