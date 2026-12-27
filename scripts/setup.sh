@@ -40,5 +40,5 @@ print(f'     voice works: {len(pcm) / 48000:.1f} s of audio')"
 
 echo
 echo "Done. Start the room:  scripts/run_room.sh"
-echo "Then, in the Copilot CLI:  \"start google interview\"  or  \"start system design interview\""
+echo "Then start the Copilot CLI in this folder and say:  \"start google interview\"  or  \"start system design interview\""
 echo "Check everything:      python3 tests/run_all.py"

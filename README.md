@@ -14,8 +14,8 @@ progress.
 
 ## In one minute
 
-- **Every day is one coding mock plus one system design session.** The planner (`daily.py`) picks the next one, and
-  the GitHub Copilot CLI starts the interviewer and opens it in Chrome.
+- **Every day is one coding mock plus one system design session.** In the Copilot CLI, say *"start google
+  interview"* or *"start system design interview"*, and the next session opens in Chrome.
 - **Everything comes from real interviews:** 3,659 Google interview posts and 1,288 big-tech and AI posts from
   LeetCode Discuss, sorted from easy to hard.
 - **The interviewer is Claude Opus 5.5 (max), running in GitHub Copilot.** It speaks with a free, natural voice that
@@ -132,10 +132,9 @@ No API key is needed: the interviewer runs inside your Copilot CLI session.
 
 ## Every day
 
-In the Copilot CLI, ask: **"run `python3 daily.py start dsa` and follow its steps"** (or `start design` for system
-design). It prints the helper's prompt file, the link and the steps; Copilot starts the interviewer or mentor (Claude
-Opus 5.5, max) and opens Chrome. Click **Join**. Tip: add a line to your Copilot custom instructions so that "start
-google interview" and "start system design interview" do this for you.
+In the Copilot CLI, started in this folder, say **"start google interview"** or **"start system design interview"**.
+[AGENTS.md](AGENTS.md) tells Copilot to run `python3 daily.py start dsa` (or `start design`) and follow its steps: it
+starts the interviewer or mentor (Claude Opus 5.5, max) and opens Chrome. Click **Join**.
 
 The planner by hand:
 
@@ -185,6 +184,7 @@ Every test server uses its own port and a temporary sessions folder, so tests ne
 
 ```
 daily.py, daily.json      the 30-day plan and your progress (start here)
+AGENTS.md                 what Copilot does when you say "start google interview"
 sheets/                   all PDF sheets
 interview_room/           the voice interview room
   server.py               HTTP server, sessions, grading, the bridge to the Copilot helper
