@@ -1,0 +1,34 @@
+direction: right
+
+phone: "Your phone\n8 pm sale: Buy" {shape: person}
+lb: "Load balancer\nround robin"
+
+gws: "80 gateway servers (no counter inside)" {
+  g1: "gateway 1"
+  g2: "gateway 2"
+  gdots: "..." {shape: text}
+  g80: "gateway 80"
+}
+
+redis: "Redis cluster (40 shards)\nONE shared counter per user\nrl:{u42} = 37 of 100" {
+  shape: cylinder
+  style.stroke: "#e8710a"
+  style.bold: true
+}
+
+orders: "Orders service"
+
+phone -> lb: "your requests"
+lb -> gws.g1
+lb -> gws.g2
+lb -> gws.g80
+gws.g1 -> redis: "add 1 to rl:{u42}\n(~0.5 ms)" {style.stroke: "#e8710a"}
+gws.g2 -> redis {style.stroke: "#e8710a"}
+gws.g80 -> redis {style.stroke: "#e8710a"}
+gws -> orders: "allowed"
+
+why: "Own counters: 80 x 100 = 8,000 / min\nShared counter: 100 / min, any number of gateways\n\nShop analogy: 80 ticket windows, max 2 tickets each.\nEach window keeps its own list? You buy 160.\nOne shared list? You buy 2." {
+  shape: page
+  style.stroke: "#e8710a"
+  style.bold: true
+}

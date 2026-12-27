@@ -1,0 +1,24 @@
+direction: right
+
+op: "Operator\n10 am: search 100 -> 50" {shape: person}
+rs: "Rules service\nadmin API\nvalidates + logs who changed what"
+db: "Rules DB (MySQL) or YAML in Git\n= source of truth (the backup)\n10k rules, 5 MB" {shape: cylinder}
+
+gws: "80 gateways" {
+  g1: "gateway 1\nrules copy in its OWN memory\n(a hash map, ~100 ns lookup)" {
+    style.stroke: "#e8710a"
+    style.bold: true
+  }
+  g2: "gateway 2\nrules copy in memory"
+  g80: "gateway 80\nrules copy in memory"
+}
+
+op -> rs: "PUT /v1/rules/search-free\nlimit: 50"
+rs -> db: "save as version 42"
+rs -> gws.g1: "push change (live in ~5 s)" {style.stroke: "#e8710a"}
+rs -> gws.g2: "push" {style.stroke: "#e8710a"}
+rs -> gws.g80: "push" {style.stroke: "#e8710a"}
+
+shop: "Shop analogy: head office keeps the master price list;\nevery shop keeps a printed copy and gets updates.\nNo redeploy. Per request: 0 network calls for rules." {
+  shape: page
+}

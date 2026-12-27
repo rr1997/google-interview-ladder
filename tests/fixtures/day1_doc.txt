@@ -1,0 +1,44 @@
+Problem: Valid words first
+
+An autocomplete server keeps the words it can suggest in an array, for example
+["ad", "awe", "cat", "apple", "dog"]. You are also given an API, bool isValid(string s).
+It internally holds a constant string P, which you cannot see, and returns true if P is
+a prefix of s. For example, with P = "a":
+isValid("ad") -> true, isValid("awe") -> true, isValid("apple") -> true,
+isValid("cat") -> false, isValid("dog") -> false.
+
+Rearrange the array so that all valid words appear at the beginning, while minimizing
+the number of moves in the memory where the array is stored. The relative order of the
+valid words does not need to be preserved. Also give the time and space complexity,
+accounting for the calls to isValid.
+
+Example: words = ["ad", "awe", "cat", "apple", "dog"] with P = "a"
+One correct result: ["ad", "awe", "apple", "cat", "dog"]
+
+Implement: move_valid_first(words)
+
+>>> Test case T1 (from interviewer) >>>
+P = "a"
+words = ["cat", "ad", "awe", "apple"]
+<<< end of test case <<<
+
+------------------------------------------------------------
+Your code (this doc does not run code):
+
+// Two pointers from both ends. Everything left of `left` is valid and
+// everything right of `right` is not, so each swap fixes two words at once.
+void move_valid_first(vector<string>& words) {
+    int left = 0, right = (int)words.size() - 1;
+    while (left < right) {
+        if (left + 1 == right) break;  // the pointers have met
+        if (isValid(words[left])) {
+            left++;
+        } else if (!isValid(words[right])) {
+            right--;
+        } else {
+            swap(words[left], words[right]);
+            left++;
+            right--;
+        }
+    }
+}

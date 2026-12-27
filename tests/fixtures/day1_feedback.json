@@ -1,0 +1,75 @@
+{
+ "overall": "Leaning No Hire",
+ "level_signal": "Below the L4 bar for now: the right two-pointer partition and a clear explanation, but one wrong line breaks correct inputs and the candidate did not test the smallest cases.",
+ "summary": "Sample feedback used by the automated tests (not a real interview). The candidate asked whether the order of valid words matters and whether the array can be changed in place, then proposed sorting by validity. After a hint about the number of moves, they reached the two-pointer partition and coded it quickly. An early exit when the pointers become neighbours skips the last swap, so inputs such as [\"cat\", \"ad\"] stay unchanged. Complexity was stated correctly, including the calls to isValid.",
+ "attributes": {
+  "algorithms": {
+   "score": 3,
+   "evidence": "Moved from sorting (O(n log n) calls) to the two-pointer partition at 09:40 and explained why every swap fixes two misplaced words."
+  },
+  "coding": {
+   "score": 2,
+   "evidence": "Clean, readable C++ written in about 8 minutes, but the early exit (break when left + 1 == right) stops one step early and was not caught by a dry run."
+  },
+  "communication": {
+   "score": 3,
+   "evidence": "Thought aloud throughout and answered questions about moves and complexity directly."
+  },
+  "problem_solving": {
+   "score": 2,
+   "evidence": "Asked useful clarifying questions, but tested only the example; two-word and one-word inputs would have exposed the bug."
+  }
+ },
+ "strengths": [
+  "09:40 Found the optimal two-pointer partition and justified the minimum number of moves.",
+  "18:05 Stated O(n * |P|) time and O(1) extra space, counting the isValid calls.",
+  "Clear names and a short comment explaining the invariant."
+ ],
+ "concerns": [
+  "The early exit skips the last swap: [\"cat\", \"ad\"] is returned unchanged.",
+  "Dry-ran only the given example; no tests for 0, 1 or 2 words.",
+  "Needed a hint to drop the sorting idea."
+ ],
+ "hints": [
+  {
+   "time": "07:30",
+   "hint": "Asked how many moves sorting makes compared with the minimum.",
+   "impact": "minor"
+  }
+ ],
+ "bugs": [
+  {
+   "bug": "The early exit if (left + 1 == right) break; stops when the pointers are neighbours, so a final (invalid, valid) pair is never swapped.",
+   "found_by": "hidden tests",
+   "fixed": false
+  }
+ ],
+ "edge_cases": {
+  "handled": [
+   "empty array",
+   "every word valid",
+   "no word valid"
+  ],
+  "missed": [
+   "two words: invalid then valid",
+   "the last swap between neighbouring pointers"
+  ]
+ },
+ "complexity": {
+  "stated": "O(n * |P|) time, O(1) extra space",
+  "actual": "O(n * |P|) time, O(1) extra space",
+  "correct": true
+ },
+ "follow_ups": "The follow-up (keep the valid words in order) was not reached.",
+ "next_rating": [
+  "Dry-run the smallest inputs (0, 1 and 2 words) before saying the code is done.",
+  "Check every early exit in a loop against the invariant.",
+  "Reach the two-pointer idea without the hint."
+ ],
+ "practice": [
+  "LeetCode 905 Sort Array By Parity",
+  "LeetCode 75 Sort Colors",
+  "LeetCode 283 Move Zeroes (the stable version)",
+  "Two pointers: write the invariant before the loop"
+ ]
+}
