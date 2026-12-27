@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+
+# Runtime state and logs (recreated on every run)
+interview_room/server.log
+tests/out/
+
+# Your practice sessions stay on your machine (transcripts, code, notes, verdicts)
+interview_room/sessions/*
+!interview_room/sessions/.gitkeep
+
+# Third-party data that is not redistributed: scripts/fetch_data.py and the collectors rebuild it locally
+dsa_ladder/data/gh_*.csv
+dsa_ladder/data/google_discuss_posts.json
+dsa_ladder/out/discuss/
+sysdesign/data/posts.json
+sysdesign/data/design_posts.json
+sysdesign/data/ml_posts.json
+sysdesign/data/candidates.json
+sysdesign/work/
+
+# The voice engine: downloaded and built by scripts/setup.sh (about 460 MB)
+tools/sherpa-onnx-*/
+tools/kokoro-multi-lang-*/
+tools/kokoro_worker
+tools/kokoro_espeak_cache.json
+tools/samples/
+
+# macOS
+.DS_Store
+
+# Scratch builds of the validators
+tests/validators/_scratch*/
